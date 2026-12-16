@@ -13,6 +13,9 @@ When a question is answered, move it to **Answered** with the answer and date, a
 8. Would anyone miss the current count tiles if they were removed?
 9. Do users go to locations after the dashboard to set them up or to understand how they are doing? (Insight 2.) Next step: watch the remaining 16 recordings, or ask PostHog what users do on location pages.
 10. Do users use "View all" on Pending Replies (which opens the reviews inbox filtered to unreplied)? The PM has seen it; it did not appear in the 4 recordings watched.
+11. Will trial users approve AI-drafted review replies, or edit/ignore them? Cheapest test: drafted replies for half of new trials (feature flag), compare reply rate and upgrades.
+12. Will one goal question at signup put people off, and does the goal chosen predict the plan bought?
+13. Does a brief outside the app (email, later WhatsApp) bring trial users back and lead to approvals?
 
 ## Answered
 _None yet._

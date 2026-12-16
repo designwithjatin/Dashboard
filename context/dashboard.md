@@ -37,3 +37,24 @@ Working statement [Proposed]: *"When I open the product, show me in about 10 sec
 ## Open design problem
 
 What is the minimum set of to-dos we can always produce on day 1, for any account? An account with few reviews and none negative could end up with an empty list again. Setup to-dos (finish the listing, connect another source, set up auto-reply) are always available but feel like chores. We need at least one to-do that feels like an **insight**. See open-questions.md.
+
+## Three directions from competitor research [Proposed]
+
+Drawn lo-fi on the canvas "Trial dashboard: three directions" (https://claude.ai/artifact/Dhc8n23sdoty7Uquq54uDg). Background: Market Research.md.
+
+- **A · Podium-style:** one goal; the AI prepares the work; the user approves in batches ("Waiting for your OK"); results and a short "done" log.
+- **B · Birdeye-style:** features grouped into three helpers (Reviews, Listings, Feedback), each owning one job; users turn on only the ones they need.
+- **C · Yext-style:** show where you lose customers first (listings, reviews, rivals, AI answers), one-tap fixes, then "Did it work?".
+
+All three follow the decision that nothing changes without the user's approval (decisions.md, 2026-12-15).
+
+## Trial journey beyond the dashboard [Proposed]
+
+1. Free scan before signup (later).
+2. One question at signup: what do you want most?
+3. First win, prepared: drafted replies and listing fixes, one "Approve all". Strongest bet: replying to a review is linked to upgrading (9.4% vs 1.8%), but only 5.6% of trials reply today.
+4. Turn on one review-request engine in days 1–3.
+5. Brief by email/WhatsApp with approve-by-reply.
+6. Trial-end receipt, then a right-sized plan.
+
+Leading signals to watch: % of trials approving a first action on day 1, replying to at least one review, getting a new review within 7 days.

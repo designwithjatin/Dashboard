@@ -27,3 +27,9 @@ As seen from the trial user's side:
 1. **What's happening?** What changed across my locations. *Main job of the dashboard.*
 2. **What should I do?** A to-do list in order of priority. *Main job of the dashboard.*
 3. **What do I tell my client?** Specific reporting. *Secondary; belongs in Reports / Analytics.*
+
+## Plans and pricing (not live yet) [PM]
+
+- Reputation $10, Listings $20, Bundle $30, each per location per month.
+- All trials start on the Bundle plan.
+- Features available today: auto-replies, listing publishers, feedback forms, custom reports, QR codes, Twilio and WhatsApp integration, campaigns, widget, quick review request.

@@ -14,6 +14,7 @@ For any new coding agent or person joining the project.
 8. `open-questions.md`: what is not settled.
 9. `tasks.md`: what to work on.
 10. `changelog.md`: recent changes to this folder.
+11. `Market Research.md`: competitor research (Podium, Yext, Birdeye) for context when designing the trial experience.
 
 ## Your first 15 minutes
 
@@ -38,4 +39,5 @@ Follow section 2 of `AGENTS.md`: update every context file your work touched and
 | decisions.md | Log of decisions |
 | open-questions.md | Unresolved questions |
 | tasks.md | Tasks: in progress, up next, on hold, rejected, done |
+| Market Research.md | Competitor research on Podium, Yext and Birdeye: growth, AI products, user complaints, lessons for our trial |
 | changelog.md | Log of changes to this folder |
