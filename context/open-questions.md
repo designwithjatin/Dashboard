@@ -16,6 +16,23 @@ When a question is answered, move it to **Answered** with the answer and date, a
 11. Will trial users approve AI-drafted review replies, or edit/ignore them? Cheapest test: drafted replies for half of new trials (feature flag), compare reply rate and upgrades.
 12. Will one goal question at signup put people off, and does the goal chosen predict the plan bought?
 13. Does a brief outside the app (email, later WhatsApp) bring trial users back and lead to approvals?
+14. How many locations does a typical trial user have? With 2-3, approving by hand is fine; with 30 or more, bulk approval is essential and the case for automation is much stronger.
+15. How many trials end with no location, and do they return or convert? This decides how much to design for them.
+16. Do the four first-job choices (get reviews, reply, fix listing, just looking) match why people sign up?
+17. In the live product, is a location created when a user picks their business but skips connecting Google?
+
+18. Which prototype page goes forward: morning brief, day 1 first look, or tasks + Locations overview? Or are they stages of one dashboard?
+19. Can the product read the full review history at connect time, group it into themes with counts, pick a quote per theme, and give weekly new-review and reply counts?
+20. Can AI drafts really be written "in your voice"? The copy promises it.
+21. Do we know listing accuracy on day 1 (for example wrong hours on Bing), and can a trial user fix it? Are the three publisher opt-ins free in the trial?
+22. Which review goal do we show: 4.0 (about 75 more 5★) or a first step of 3.85★ (16)?
+23. What should "Locations overview" show for more than one location?
+24. What is the one story a trial user should get from this page?
+25. Which metrics can a user add, which show by default, and is there a limit? Does the choice apply per location or across all?
+26. What does hovering or clicking a stat do: a mini prompt with suggested questions, an explanation, or an action? (Hover doesn't exist on touch screens.)
+27. Should the suggestion pills follow the story of the page, change with what the user clicks, or both?
+28. Can the product measure reply time and reply rate before and after automation, and tell which new reviews came from a campaign? What do we show when a campaign brought none?
+29. Is there enough time inside a trial for these benefits to be visible?
 
 ## Answered
 _None yet._

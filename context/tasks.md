@@ -3,10 +3,21 @@
 Update this file whenever work starts, changes status or finishes. Format: `- [ ] Task (owner, date) — note`.
 
 ## In progress
+
+- [ ] Connected trial user's dashboard prototypes in `prototype/` (morning brief, day 1 first look, tasks + Locations overview). PM to pick a direction (Claude, 2026-12-23).
 - [ ] Brainstorm a trial dashboard that gives value on day 1 (PM + Claude, 2026-12-14). Main job and principles are set out in dashboard.md.
 - [ ] Set up agent context for the project (Claude, 2026-12-14): CLAUDE.md, AGENTS.md, context/.
 
 ## Up next
+- [ ] Rework the story told to trial users on the dashboard (PM, 2026-12-23). See dashboard.md, "PM thoughts for the next round".
+- [ ] Let users remove a metric and add one they want to watch (PM, 2026-12-23).
+- [ ] Redesign the stat cards so they invite hover or click and can open a mini prompt (PM, 2026-12-23).
+- [ ] Align the suggestion pills with the story (PM, 2026-12-23).
+- [ ] Show users what their campaigns and automated replies are giving them (PM, 2026-12-23). See dashboard.md, point 5.
+- [ ] [Proposed] Multi-location view for "Locations overview".
+- [ ] [Proposed] Keep the chat input to one line until focused, so it covers less of the page.
+- [ ] [Proposed] "What do you want to do first?" screen for users with no location, replacing the empty "Add location" state (PM + Claude, 2026-12-22). See dashboard.md.
+- [ ] [Proposed] Morning brief that ends in actions, plus bulk drafting and approval of review replies (PM + Claude, 2026-12-22). See dashboard.md.
 - [ ] [Proposed] Test a "prepared first win": after connecting Google, show drafted replies to unreplied reviews and found listing fixes, with one "Approve all" (PM + Claude, 2026-12-16). Feature flag, half of new trials. See dashboard.md, "Trial journey".
 - [ ] [Proposed] Trial-end receipt (what happened in the trial) plus a suggested plan that fits what the user used ($10 / $20 / $30).
 - [ ] [Proposed] One question at signup: "What do you want most?" (more reviews / reply to reviews / correct listings) to set the user's path.
@@ -27,6 +38,10 @@ Update this file whenever work starts, changes status or finishes. Format: `- [ 
 _None yet. When something is rejected, add it here with the reason and date._
 
 ## Done
+- [x] Research page on the agentic story, patterns and references, private: https://claude.ai/artifact/XR645r4Nrj6iPQriMQpKwY (source in `research/agentic-dashboard.html`) (Claude, 2026-12-23).
+- [x] Draft 1 and draft 2 of the brief built as HTML on localhost (Claude, 2026-12-23).
+- [x] Mobbin references for the daily brief and review goal ideas, private: https://claude.ai/artifact/G5ELWVjFeMBGkctV4AH4oD (Claude, 2026-12-23).
+- [x] Dashboard reference gallery (AI-native and review/listing products, plus search keywords), private: https://claude.ai/artifact/NFR1WBpP2LNiX4PpnZboR3 (Claude, 2026-12-23).
 - [x] Competitor research on Podium, Yext and Birdeye written up in Market Research.md (2026-12-16).
 - [x] Three lo-fi dashboard directions drawn (Podium-, Birdeye- and Yext-style) on the canvas "Trial dashboard: three directions": https://claude.ai/artifact/Dhc8n23sdoty7Uquq54uDg (2026-12-16).
 - [x] Baseline trial funnel reviewed: 2.27% trial → paid over 12 months, median time to convert 3.2 days (2026-12-14).

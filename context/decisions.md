@@ -2,6 +2,58 @@
 
 Add new entries at the top. Format: date, decision, who decided, why. Record reversals here too; don't delete old entries.
 
+## 2026-12-23: Tasks move to the bottom (perspective shift)
+- **Decided by:** PM
+- **Decision:** show what is happening first (locations overview, what customers keep mentioning) and put the tasks below it, above the chat. Applied to `first-visit.html`.
+- **Reverses:** "tasks first, overview below" (entry below), and it differs from "Actions before metrics" in AGENTS.md §4, which has not been edited.
+- **Not final:** "can be at the bottom"; the other prototype pages are unchanged.
+
+## 2026-12-23: Locations overview below the tasks (prototype direction being tried)
+- **Decided by:** PM
+- **Decision:** try Square's approach: priority tasks on top, then an overview below, with the AI chat that is already there. The section is headed "Locations overview" and has three cards: new reviews this week, replies this week, overall rating. No graphs in them. Below: "What customers love" and "What needs attention", without progress bars.
+- **Reverses:** the 3.8 rating card parked earlier the same day; the rating is back as "Overall rating".
+- **Not final:** which of the three prototype pages goes forward is still open.
+
+## 2026-12-23: Look of the brief (draft 2 refinements)
+- **Decided by:** PM
+- **Decision:**
+  - Greet by name ("Hey Sarah,", sample name) with the insight as one sentence in secondary text. No highlight, no "AI Suggestions" label.
+  - Actions are stacked vertically as separate white cards with a `#f2f2f2` border. Only the icon container has a subtle background; icons use `icon/secondary`; one consistent icon size; reuse product icons (Quick Request has its own).
+  - AI icon is the filled one supplied by the PM, in the `Icon-AI` gradient.
+  - The input floats, outlined in the design system's `Border-AI` colour at reduced opacity, with suggestion chips below it.
+- **Reverses:** "one container headed AI Suggestions" (now separate cards, no heading), and "no gradients" for two places only: the input border and the AI icon.
+
+## 2026-12-23: Blue is for actions only; no drop shadow on cards
+- **Decided by:** PM
+- **Decision:** reserve blue for CTAs (links and buttons), and don't use drop shadows on cards.
+
+## 2026-12-23: Draft 2 — minimal brief under the greeting, then an LLM-style chat
+- **Decided by:** PM
+- **Decision:** start again from scratch and keep draft 1 aside. The brief sits right below the greeting, kept minimal (less descriptive than the reference mockup), followed by a chat experience like any LLM.
+
+## 2026-12-23: Home opens with a greeting and a large chat box; no gradients
+- **Decided by:** PM
+- **Decision:** show the intro and chat box like Productboard's home (two-line greeting, large input, starting cards below). No gradients.
+
+## 2026-12-23: AI Suggestions sit in one container; rating card parked
+- **Decided by:** PM
+- **Decision:** all suggestions live in a single container (reference: Yext Action Center review card), headed "AI Suggestions" with no description. The 3.8 rating card is removed for now, to be revisited later.
+
+## 2026-12-23: First dashboard draft is a new design inside the existing shell
+- **Decided by:** PM
+- **Decision:** draft the "morning brief" first, shown so it feels like AI suggestions. Build it as HTML on localhost. Reuse only the product's sidebar and top nav; use our design language, not the existing page designs.
+- **Also decided:** AI chat should work like an LLM product (one conversation in the main area), not a chatbot at the side.
+
+## 2026-12-23: A metric must earn its place and be interactive
+- **Decided by:** PM
+- **Decision:** no metrics that sit at the top and do nothing. A metric is shown only with a very good reason, and it must be interactive.
+- **Why:** generic dashboards open with numbers that lead nowhere.
+
+## 2026-12-22: Don't guess the user's business
+- **Decided by:** PM
+- **Decision:** for users with no location, don't infer their business from sign-up details and ask "Is this you?".
+- **Why:** "guess work is not the right way."
+
 ## 2026-12-15: AI acts only on the user's intent; nothing changes without approval
 - **Decided by:** PM
 - **Decision:** an AI layer may prepare work (draft replies, find listing fixes, set up campaigns) but must not change anything on its own. Changes happen only after the user approves. Automations run only when the user turns them on; no default-on actions.

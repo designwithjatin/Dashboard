@@ -33,3 +33,42 @@ Status labels: **[PM]** decided by the PM, **[Proposed]** not yet confirmed. Not
 - Not a dashboard component. Belongs in Reports / Analytics.
 - Example need: "how many 5-star reviews I replied to last week".
 - Options to explore later: saved filters (rating × replied × date range), a weekly recap to share with clients, questions asked in plain language.
+
+## Prototype components (2026-12-23)
+
+Seen in `prototype/`. **[PM]** rules: blue only for actions; no drop shadow on cards; link actions, no secondary buttons; regular weight; no gradients except the input border and AI icon.
+
+| Component | Spec |
+|---|---|
+| Action card | White, 1px `#f2f2f2`, 8px radius. 36px icon container with subtle surface (danger / success / warning, **[Proposed]** colour choice), 20px icon in `icon/secondary` `#5f6166`, title, one grey line, link |
+| AI icon | Filled, PM-supplied SVG, `Icon-AI` gradient: `#0f67ea` → `#ffcb00` (32%) → `#d97f02` |
+| Chat input | Floating (soft shadow), `Border-AI` `#ffcb00` → `#0f67ea` at 45%, "+" attach, round send |
+| Suggestion chip | Pill below the input, tinted icon circle, short label, chevron |
+| Metric card | Label, value, one context line, link. No graph |
+| Mentions table | Topic, mention count with trend %, sentiment face, summary phrases; 4–5 rows; no review text |
+
+Surface values: `danger-subtle #feefed`, `success-subtle #edffee`, `warning-subtle #fff8ed` (Figma "Design System - Web").
+
+**Suggestion pills [PM]:** follow the Figma AI-Pills component (file "AI - Location Report", node 4555:239843): white, no border (PM, differs from the Figma component), 16px radius, 4px 16px padding, 14/18 primary text, 16px AI icon, content width. Pills use the grey outline AI icon from that component (`prototype/assets/ai-outline.svg`) and sit centred under the input; the filled gradient icon stays on the greeting and chat replies.
+
+**Borders [PM]:** metric cards and the mentions table have no outer border (white on the page background); table row dividers stay.
+
+**Icons [PM]:** trends use the Material Design trending icons; the rating uses the Material star.
+
+**Task cards [PM, reverses earlier]:** no border (was 1px #f2f2f2); icon tile is surface primary `#f8f9f8` for all three (was danger / success / warning subtle).
+
+**Task list [PM, reverses earlier]:** the tasks are rows in one white card with dividers, not separate cards. On the first visit page the heading "Here’s what you can do next" **[PM wording]** sits inside the card.
+
+**Task copy [PM]:** one sentence saying what happened and what we did, The reply task reads "Drafted replies to 4 reviews mentioning weekend wait." **[PM wording]**. Only this task is rewritten so far.
+
+**Reply task link [PM]:** "View Inbox". In the prototype it still opens the drafts in the chat, not an inbox.
+
+**Listings task [PM]:** "Opt in to more platforms like Waze, Gemini and Google Assistant."
+
+**Task rows [PM]:** one line each, no subtitle (first-visit.html).
+
+**Invite task [PM]:** "Ask your recent customers for a review".
+
+**Invite task link [PM]:** "Quick Request", the product's feature name (PM also floated "Send Review Request"). It opens the request in the chat for a recipient; nothing sends until confirmed.
+
+**Content width [PM asked, value proposed]:** 960px column (was 720px). **[PM]** the chat input stays at 720px.

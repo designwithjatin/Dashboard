@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reviews dashboard: day 1, first look</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{--nav:#293545;--yellow:#ffcb00;--brand:#0f67ea;--ink:#18181a;--ink2:#5f6166;--ink3:#777a80;--bg:#f8f9fa;--line:#d8d8d8;--soft:#f2f2f2;--ai:#0f67ea;--aiwash:#ecf3fd}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:14px/18px "Source Sans 3","Source Sans Pro",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* Sidebar: 90px rail, 180px on hover or keyboard focus */
+.side{position:fixed;inset:0 auto 0 0;width:90px;background:var(--nav);color:#fff;display:flex;flex-direction:column;overflow:hidden;z-index:30;transition:width .18s ease;font-size:12px}
+.side:hover,.side:focus-within{width:180px;box-shadow:0 2px 9px #25324540}
+.brandrow{display:flex;align-items:center;padding:16px 0 16px 24px;width:180px}
+.brandrow img:first-child{width:40px;height:40px}
+.side a{display:flex;align-items:center;gap:8px;width:180px;height:48px;padding-left:32px;color:#fff;text-decoration:none;white-space:nowrap;flex:none}
+.side a img{width:24px;height:24px;flex:none}
+.side a span,.brandrow .word{opacity:0;transition:opacity .15s}
+.side:hover a span,.side:hover .word,.side:focus-within a span,.side:focus-within .word{opacity:1}
+.side a.on{color:var(--yellow);font-weight:600}
+.side a:not(.on):hover{background:#ffffff12}
+.side hr{border:0;height:1px;background:#ffffff1f;margin:4px 0;width:100%}
+.lib img{transform:rotate(-90deg)}
+.side .grow{flex:1}
+
+/* Top nav */
+main{margin-left:90px;min-height:100vh;display:flex;flex-direction:column}
+.tabs{height:38px;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;padding:0 24px}
+.tabs .t{display:flex;gap:8px;color:var(--ink2)}
+.tabs .t span{padding:0 8px;height:26px}
+.tabs .t .cur{color:var(--ink);border-bottom:4px solid var(--yellow)}
+.acts{display:flex;align-items:center;gap:12px;height:37px}
+.acts i{width:2px;height:16px;background:var(--line)}
+.link{border:0;background:none;color:var(--brand);padding:0;display:inline-flex;align-items:center;gap:4px}
+.ib{border:0;background:none;width:32px;height:32px;padding:6px}
+.ib img{width:20px;height:20px}
+.send{position:relative;width:18px;height:18px;display:inline-block}
+.send img{position:absolute}
+.crumbs{background:#fff;border-bottom:1px solid var(--soft);display:flex;align-items:center;gap:8px;padding:16px 24px}
+.pill{height:32px;border:1px solid var(--soft);border-radius:40px;background:#fff;display:flex;align-items:center;gap:6px;padding:0 6px 0 10px;color:var(--ink2)}
+.pill img{width:16px;height:16px}
+.pill img:last-child{width:24px;height:24px}
+.chev{transform:rotate(-90deg);width:24px;height:24px}
+.crumbs .help{margin-left:auto}
+
+
+.page{width:100%;max-width:1008px;margin:0 auto;padding:20px 24px 240px;font-size:15px;line-height:23px}
+h1{display:flex;align-items:center;gap:10px;font-size:20px;line-height:28px;margin:0 0 4px}
+h1 svg{width:20px;height:20px;fill:url(#aig);flex:none}
+main .page .lead{color:var(--ink2);margin:0 0 20px;font-size:16px;line-height:24px}
+main .page h1,main .page h2,main .page p,main .page strong,main .page button{font-weight:400}
+.tiles{display:flex;flex-direction:column;gap:12px}
+.tile{display:grid;grid-template-columns:36px 1fr auto;column-gap:14px;align-items:center;padding:16px 20px;border:1px solid #f2f2f2;border-radius:8px;background:#fff}
+/* design system: color/surface/*-subtle, color/icon/secondary */
+.tile[data-row="replies"]{--surface:#feefed}
+.tile[data-row="listings"]{--surface:#edffee}
+.tile[data-row="request"]{--surface:#fff8ed}
+.tile i{grid-row:1/3;width:36px;height:36px;border-radius:8px;background:var(--surface);display:grid;place-items:center}
+.tile i::after{content:"";width:20px;height:20px;background:var(--ink2);-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
+.tile strong{grid-column:2;line-height:21px}
+.tile small{grid-column:2;margin-top:2px;color:var(--ink3);font-size:13px;line-height:18px}
+.tile .cta,.tile .done{grid-column:3;grid-row:1/3}
+.tile .done{color:var(--ink3)}
+.cta{min-height:28px;white-space:nowrap}
+.cta:hover{text-decoration:underline}
+#thread{display:flex;flex-direction:column;gap:24px;margin-top:32px}
+#thread:empty{display:none}
+.me{align-self:flex-end;max-width:75%;background:#ececee;border-radius:18px;padding:8px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bot{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px}
+.bot>svg{width:20px;height:20px;fill:url(#aig);margin-top:2px}
+.bot .text{margin:0;white-space:pre-wrap}
+.act{margin-top:12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.act>div{padding:10px 16px;border-bottom:1px solid var(--soft)}
+.act>div small{display:block;color:var(--ink3);font-size:13px}
+.act input{width:100%;border:0;border-bottom:1px solid var(--soft);outline:0;padding:12px 16px;background:none}
+.act input:focus{border-bottom-color:var(--ink3)}
+.act footer{display:flex;justify-content:flex-end;padding:8px 16px}
+.composer{position:fixed;left:90px;right:0;bottom:0;padding:0 24px 24px;background:linear-gradient(#f8f9fa00,var(--bg) 24px)}
+.composer>*{max-width:720px;margin:0 auto}
+/* design system: Border-AI style (yellow to blue) at 45% */
+.composer form{display:flex;flex-direction:column;gap:8px;border:1.5px solid transparent;border-radius:12px;padding:14px 12px 10px 16px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#ffcb0073,#0f67ea73) border-box;box-shadow:0 8px 28px #2532451a}
+.composer form:focus-within{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#ffcb00b3,#0f67eab3) border-box}
+.composer textarea{width:100%;border:0;outline:0;background:none;resize:none;min-height:44px;max-height:140px;font-size:15px;line-height:22px;padding:0}
+.tools{display:flex;justify-content:space-between;align-items:center}
+.plus,.go{width:32px;height:32px;border-radius:50%;flex:none;font-size:18px;line-height:1;display:grid;place-items:center;cursor:pointer}
+.plus{border:1px solid #f2f2f2;background:#fff;color:var(--ink2)}
+.plus:hover{background:var(--soft)}
+.go{border:0;background:var(--brand);color:#fff}
+.go:disabled{background:var(--soft);color:var(--ink3);cursor:default}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-top:10px}
+/* Figma AI-Pills (AI - Location Report, 4555:239843) */
+.chips button{display:flex;align-items:center;gap:4px;border:0;background:#fff;border-radius:16px;padding:4px 16px;font-size:14px;line-height:18px;color:#18181a;white-space:nowrap;cursor:pointer}
+.chips button:hover{background:#f2f2f2}
+.chips img{width:16px;height:16px;flex:none}
+.fine{text-align:center;color:var(--ink3);font-size:12px;margin-top:6px}
+@media (max-width:640px){.tabs .acts .hide,.acts i{display:none}.crumbs{flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.start{background:#fff;border:1px solid #f2f2f2;border-radius:8px}
+.stats,.themes{display:grid;grid-template-columns:1fr 1fr}
+.stat,.theme{border:0;background:none;text-align:left;cursor:pointer}
+.stat{display:grid;grid-template-columns:1fr auto;align-items:center;padding:16px 20px}
+.stat+.stat{border-left:1px solid var(--soft)}
+.stat strong{font-size:22px;line-height:28px}
+.stat small{grid-column:1;color:var(--ink3);font-size:13px}
+.stat span{grid-column:2;grid-row:1/3;color:var(--ink3);font-size:18px}
+.stat:hover,.theme:hover{background:#f8f9fa}
+.themes>div{padding:16px 12px 12px}
+.page .next{margin:0;font-size:13px;line-height:18px;color:var(--ink3);font-weight:400}
+.page .themes h2{margin:0;font-size:15px;line-height:20px;color:var(--ink);font-weight:400;padding:0 8px 8px}
+.page .next{margin:24px 0 10px}
+.theme{width:100%;display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center;padding:10px 8px;border-radius:6px}
+.theme+.theme{border-top:1px solid var(--soft);border-radius:0}
+.theme span{font-size:15px}
+.theme small{grid-column:1;color:var(--ink3);font-size:13px;margin-top:2px}
+.theme b{grid-column:2;grid-row:1/3;font-weight:400;font-size:13px;min-width:40px;text-align:center;padding:3px 10px;border-radius:40px;background:var(--tint)}
+.theme .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* design system: color/surface success-subtle and danger-subtle */
+.love{--tint:#edffee}.gripe{--tint:#feefed}
+@media (max-width:640px){.themes{grid-template-columns:1fr}}
+.mentions{background:#fff;border:0;border-radius:8px;padding:0 12px 4px;margin-top:12px;container-type:inline-size}
+.page .mentions h2{margin:0;padding:14px 8px 10px;font-size:15px;line-height:20px;color:var(--ink);font-weight:400}
+.mhead,.mention{display:grid;grid-template-columns:minmax(0,1.1fr) 96px 72px minmax(0,1.7fr);column-gap:12px;align-items:center;padding:10px 8px}
+.mhead{font-size:12px;color:var(--ink3);border-top:1px solid var(--soft);padding-block:8px}
+.mhead span:nth-child(3){text-align:center}
+.mention{width:100%;border:0;border-top:1px solid var(--soft);border-radius:0;background:none;text-align:left;cursor:pointer}
+.mention:hover{background:#f8f9fa}
+.mention .name{font-size:14px}
+.count{display:flex;align-items:center;gap:8px}
+.num{font-size:14px;min-width:3ch;font-variant-numeric:tabular-nums}
+.trend{display:flex;align-items:center;gap:2px;font-size:12px;font-variant-numeric:tabular-nums}
+.trend svg{width:12px;height:12px}
+.trend svg,.face svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.trend svg{stroke-width:2.2}
+/* green: good news, red: needs a look; the arrow gives the direction */
+.trend.ok{color:#2e7d32}.trend.bad{color:#c62f15}.trend.flat{color:var(--ink3)}
+.face{justify-self:center;display:flex}
+.face svg{width:20px;height:20px;stroke-width:1.6}
+.mention .say{font-size:13px;line-height:18px;color:var(--ink2)}
+.good .face{color:#2e7d32}.bad .face{color:#c62f15}.mixed .face{color:var(--ink3)}
+@container (max-width:540px){.mhead,.mention{grid-template-columns:minmax(0,1fr) 96px 72px}.mhead .say{display:none}.mention .say{grid-column:1/-1;margin-top:4px}}
+/* Material Design trending_up / trending_down / trending_flat */
+.trend svg{width:14px;height:14px;fill:currentColor;stroke:none}
+/* task cards: no border, surface primary icon tile */
+.tiles .tile{border:0}
+.tiles .tile i{background:#f8f9f8}
+/* tasks: one card with dividers */
+.box .tiles{gap:0;background:#fff;border:0;border-radius:8px;padding:0 12px}
+.box .tiles .tile{margin:0;border-radius:0;background:none;padding:14px 8px}
+.box .tiles .tile+.tile{border-top:1px solid #f2f2f2}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="aig" gradientUnits="userSpaceOnUse" x1="19.9063" y1="4.51286" x2="7.86775" y2="16.5391"><stop stop-color="#0F67EA"/><stop offset="0.32" stop-color="#FFCB00"/><stop offset="1" stop-color="#D97F02"/></linearGradient><symbol id="sp" viewBox="0 0 24 24"><path d="M19.857 13.5834C14.6412 13.5834 10.4285 9.35181 10.4285 4.15012C10.4285 9.35181 6.19905 13.5834 1 13.5834C6.19905 13.5834 10.4285 17.7983 10.4285 23C10.4285 17.7983 14.6412 13.5834 19.857 13.5834Z"/><path d="M23 5.71665C20.3921 5.71665 18.2857 3.60085 18.2857 1C18.2857 3.60085 16.171 5.71665 13.5715 5.71665C16.171 5.71665 18.2857 7.82409 18.2857 10.4249C18.2857 7.82409 20.3921 5.71665 23 5.71665Z"/></symbol></svg>
+
+<nav class="side" aria-label="Product">
+  <div class="brandrow"><img src="assets/logo.svg" alt="SocialPilot"><img class="word" src="assets/wordmark.svg" alt="" width="91" height="15"></div>
+  <a class="on" href="#" aria-current="page"><img src="assets/dashboard.svg" alt=""><span>Dashboard</span></a>
+  <a href="#"><img src="assets/location-details.svg" alt=""><span>Location Details</span></a>
+  <a href="#"><img src="assets/publishers.svg" alt=""><span>Listing Publishers</span></a>
+  <a href="#"><img src="assets/reputation.svg" alt=""><span>Reputation</span></a>
+  <hr>
+  <a href="#" class="lib"><img src="assets/library.svg" alt=""><span>Library</span></a>
+  <a href="#"><img src="assets/automate.svg" alt=""><span>Automate Replies</span></a>
+  <a href="#"><img src="assets/reports.svg" alt=""><span>Reports</span></a>
+  <a href="#"><img src="assets/locations.svg" alt=""><span>Locations</span></a>
+  <hr>
+  <a href="#"><img src="assets/setup.svg" alt=""><span>Setup</span></a>
+  <div class="grow"></div>
+  <hr>
+  <a href="#"><img src="assets/call.svg" alt=""><span>Schedule a Call</span></a>
+</nav>
+
+<main>
+  <header>
+    <div class="tabs">
+      <div class="t"><span>SocialPilot</span><span class="cur">Reviews</span></div>
+      <div class="acts">
+        <button class="link" data-open><img src="assets/quick-request.svg" alt="" width="20" height="20">Quick Request</button><i></i>
+        <button class="ib" aria-label="Notifications"><img src="assets/bell.svg" alt=""></button>
+        <button class="ib" aria-label="What's new"><img src="assets/whatsnew.svg" alt=""></button>
+        <button class="ib" aria-label="Profile"><img src="assets/profile.svg" alt=""></button>
+        <i></i><button class="link hide">Request New Feature</button>
+      </div>
+    </div>
+    <div class="crumbs">
+      <button class="pill"><img src="assets/brand.png" alt="">Third Wave Coffee<img src="assets/caret.svg" alt=""></button>
+      <img class="chev" src="assets/chevron.svg" alt="">
+      <button class="pill"><img src="assets/pin.svg" alt="">TWC Jaipur<img src="assets/caret.svg" alt=""></button>
+      <img class="chev" src="assets/chevron.svg" alt="">
+      <span>Dashboard</span>
+      <img class="help" src="assets/help.svg" alt="Help" width="24" height="24">
+    </div>
+  </header>
+
+  <div class="page">
+    <h1><svg aria-hidden="true"><use href="#sp"/></svg>Hey Sarah,</h1>
+    <p class="lead">People love your coffee, but your weekend wait is pulling your rating down.</p>
+    <section class="box" aria-label="Where to start">
+      <div class="tiles">
+        <div class="tile" data-row="replies"><i style="--icon:url(assets/automate.svg)" aria-hidden="true"></i><strong>Reply to the 4 newest about the weekend wait</strong><small>Drafted in your voice. Nothing posts until you approve.</small><button class="link cta" data-do="replies">Review replies →</button></div>
+        <div class="tile" data-row="listings"><i style="--icon:url(assets/publishers.svg)" aria-hidden="true"></i><strong>Get found in 3 more places</strong><small>Waze, Gemini, Google Assistant</small><button class="link cta" data-do="listings">Opt in →</button></div>
+        <div class="tile" data-row="request"><i style="--icon:url(assets/quick-request.svg)" aria-hidden="true"></i><strong>Ask happy customers for a review</strong><small>16 new 5★ reviews take you to 3.85★, your first step to 4.0.</small><button class="link cta" data-do="request">Preview →</button></div>
+      </div>
+    </section>
+    <h2 class="next">Where you’re starting from · 375 Google reviews</h2>
+    <section class="start" aria-label="Where you are starting from">
+      <div class="stats">
+        <button class="stat" data-ask="What is my rating made of?"><strong>3.8★</strong><small>Rating, steady for 6 months</small><span aria-hidden="true">›</span></button>
+        <button class="stat" data-ask="Which reviews have no reply?"><strong>42%</strong><small>Replied to, 158 of 375</small><span aria-hidden="true">›</span></button>
+      </div>
+    </section>
+    <section class="mentions" aria-labelledby="mentions-h">
+      <h2 id="mentions-h">What customers keep mentioning</h2>
+      <div class="mhead" aria-hidden="true"><span>Topic</span><span>Mentions</span><span>Sentiment</span><span class="say">What customers say</span></div>
+      <button class="theme mention bad" data-ask="Show reviews about: Weekend wait" data-theme="Weekend wait"><span class="name">Weekend wait</span><span class="count"><span class="num">38<span class="sr"> mentions</span></span><span class="trend bad" aria-label="up 24% in 3 months" title="Up 24% in the last 3 months"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>24%</span></span><span class="face" role="img" aria-label="Negative" title="Negative"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9.5h.01M15 9.5h.01M8.5 16c1-1.5 2.2-2 3.5-2s2.5.5 3.5 2"/></svg></span><span class="say">Long queues, slow Saturdays</span></button>
+      <button class="theme mention bad" data-ask="Show reviews about: Not enough seats" data-theme="Not enough seats"><span class="name">Not enough seats</span><span class="count"><span class="num">17<span class="sr"> mentions</span></span><span class="trend ok" aria-label="down 12% in 3 months" title="Down 12% in the last 3 months"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 18l2.29-2.29-4.88-4.88-4 4L2 7.41 3.41 6l6 6 4-4 6.3 6.29L22 12v6z"/></svg>12%</span></span><span class="face" role="img" aria-label="Negative" title="Negative"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9.5h.01M15 9.5h.01M8.5 16c1-1.5 2.2-2 3.5-2s2.5.5 3.5 2"/></svg></span><span class="say">Full tables, nowhere to sit</span></button>
+      <button class="theme mention good" data-ask="Show reviews about: The coffee" data-theme="The coffee"><span class="name">The coffee</span><span class="count"><span class="num">112<span class="sr"> mentions</span></span><span class="trend ok" aria-label="up 8% in 3 months" title="Up 8% in the last 3 months"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>8%</span></span><span class="face" role="img" aria-label="Positive" title="Positive"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9.5h.01M15 9.5h.01M8.5 14c1 1.5 2.2 2 3.5 2s2.5-.5 3.5-2"/></svg></span><span class="say">Great cold brew and espresso</span></button>
+      <button class="theme mention good" data-ask="Show reviews about: Friendly staff" data-theme="Friendly staff"><span class="name">Friendly staff</span><span class="count"><span class="num">64<span class="sr"> mentions</span></span><span class="trend bad" aria-label="down 5% in 3 months" title="Down 5% in the last 3 months"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 18l2.29-2.29-4.88-4.88-4 4L2 7.41 3.41 6l6 6 4-4 6.3 6.29L22 12v6z"/></svg>5%</span></span><span class="face" role="img" aria-label="Positive" title="Positive"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9.5h.01M15 9.5h.01M8.5 14c1 1.5 2.2 2 3.5 2s2.5-.5 3.5-2"/></svg></span><span class="say">Warm, remembers regulars</span></button>
+      <button class="theme mention mixed" data-ask="Show reviews about: Pricing" data-theme="Pricing"><span class="name">Pricing</span><span class="count"><span class="num">21<span class="sr"> mentions</span></span><span class="trend flat" aria-label="up 6% in 3 months" title="Up 6% in the last 3 months"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>6%</span></span><span class="face" role="img" aria-label="Mixed" title="Mixed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9.5h.01M15 9.5h.01M8.5 15h7"/></svg></span><span class="say">Good value, pricey snacks</span></button>
+    </section>
+    <div id="thread" aria-live="polite"></div>
+  </div>
+</main>
+
+<div class="composer">
+  <form id="ask"><textarea id="q" rows="1" aria-label="Message AI" placeholder="Ask about your business"></textarea>
+    <div class="tools"><label class="plus" title="Attach a photo">+<input type="file" id="file" accept="image/*" hidden></label><button class="go" id="go" aria-label="Send" disabled>↑</button></div></form>
+  <div class="chips" aria-label="Suggested questions">
+    <button type="button" data-q="What do people complain about?"><img src="assets/ai-outline.svg" alt="" width="16" height="16">Top complaints</button>
+    <button type="button" data-q="How do I reach 4.0★?"><img src="assets/ai-outline.svg" alt="" width="16" height="16">Reach 4.0★</button>
+    <button type="button" data-q="Write a post from a good review"><img src="assets/ai-outline.svg" alt="" width="16" height="16">Write a post</button>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const box=$('#q'), go=$('#go'), thread=$('#thread');
+let timer=null, finishNow=null;
+const toEnd=()=>scrollTo(0,document.documentElement.scrollHeight);
+function el(html){const t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstChild}
+function setBusy(on){go.textContent=on?'■':'↑';go.setAttribute('aria-label',on?'Stop':'Send');go.disabled=!on&&!box.value.trim()}
+
+function reply(text,extra){
+  const m=el('<div class="bot"><svg><use href="#sp"/></svg><div><p class="text"></p></div></div>'), p=m.querySelector('.text');
+  thread.append(m);
+  const end=full=>{clearInterval(timer);timer=finishNow=null;if(full){p.textContent=text;if(extra)m.lastElementChild.append(extra())}setBusy(false);toEnd()};
+  if(still){end(true);return}
+  const start=performance.now();setBusy(true);finishNow=()=>end(false);
+  timer=setInterval(()=>{const n=Math.floor((performance.now()-start)/10);p.textContent=text.slice(0,n);if(n>=text.length)end(true);else toEnd()},20);
+}
+
+// A brief row is handled once, wherever it was approved from
+const handled={};
+function markDone(key,label){
+  handled[key]=true;
+  const b=$(`[data-row="${key}"] .cta`); if(b) b.replaceWith(el(`<span class="done" style="flex:none">✓ ${label}</span>`));
+}
+
+function card(key,inner,action,doneLabel){
+  if(handled[key]) return el('<p class="text">That one is already done.</p>');
+  const c=el(`<form class="act">${inner}<footer><button class="link cta">${action}</button></footer></form>`);
+  c.onsubmit=e=>{e.preventDefault();if(handled[key])return;markDone(key,doneLabel);c.querySelectorAll('input').forEach(i=>i.disabled=true);c.querySelector('footer').textContent='✓ '+doneLabel+' (sample)'};
+  return c;
+}
+
+const flows={
+  replies:['Review replies','Here are my 4 drafts. Read them, then post.',()=>card('replies',
+    [['Priya · 3★: “Coffee was good, but we waited 25 minutes for it.”','Hi Priya, sorry about the long wait. We’re glad you liked the coffee and hope you’ll give us another try.'],
+     ['Arjun · 2★: “Saturday queue was far too slow.”','Hi Arjun, 25 minutes is too long, and we’re sorry. Thank you for telling us.'],
+     ['Meera · 3★: “Lovely place, slow on weekend mornings.”','Thanks Meera. Sorry Saturday morning was slow. We hope to see you again.'],
+     ['Kabir · 2★: “Waited ages on Sunday.”','Hi Kabir, we’re sorry you had to wait. We’d love to do better next time.']]
+    .map(([who,t])=>`<div><small>${who}</small>${t}</div>`).join(''),'Post all 4','4 replies posted')],
+  listings:['Opt in to listings','I’ve filled in your details for these three. Check them, then opt in.',()=>card('listings',
+    '<div><small>Business details to be shared</small>Third Wave Coffee, TWC Jaipur</div><div>Waze</div><div>Gemini</div><div>Google Assistant</div>','Opt in to 3','Opt-in requested')],
+  request:['Preview the review request','Who should get it? Here’s the message.',()=>card('request',
+    '<input required aria-label="Customer email or phone" placeholder="Customer email or phone"><div><small>Message</small>Thanks for visiting Third Wave Coffee! If you enjoyed it, would you leave us a quick review?</div>','Send','Request sent')]
+};
+
+const themes={
+  'Pricing':[['Karan · 4★','Coffee is fairly priced for the quality.'],['Sana · 3★','Snacks are a bit expensive.']],
+  'The coffee':[['Ananya · 5★','Best cold brew in Jaipur, and they remember my order.'],['Dev · 5★','The coffee alone is worth the visit.']],
+  'Friendly staff':[['Nisha · 5★','Friendly staff and great coffee.'],['Rohan · 4★','The team were kind even on a busy day.']],
+  'Weekend wait':[['Priya · 3★','Coffee was good, but we waited 25 minutes for it.'],['Arjun · 2★','Saturday queue was far too slow.']],
+  'Not enough seats':[['Isha · 3★','Nowhere to sit on Sunday.'],['Vikram · 3★','Great coffee, needs more tables.']]
+};
+const quotes=list=>()=>el('<div class="act">'+list.map(([w,t])=>`<div><small>${w}</small>${t}</div>`).join('')+'</div>');
+function show(q,text,extra){
+  if(timer) finishNow();
+  const m=el('<div class="me"></div>');m.textContent=q;thread.append(m);
+  reply(text,extra);toEnd();
+}
+function ask(q,key){
+  if(timer) finishNow();
+  const m=el('<div class="me"></div>');m.textContent=q;thread.append(m);
+  key=key||(/4\.0|post/i.test(q)?null:/repl|wait|first/i.test(q)?'replies':/list|waze|gemini|opt/i.test(q)?'listings':/request|ask|send/i.test(q)?'request':null);
+  if(/4\.0/.test(q)) reply('You’re at 3.8★. 16 new 5★ reviews take you to 3.85★, and about 75 take you to 4.0.\n\nStart by asking this week’s happy customers.',flows.request[2]);
+  else if(/post/i.test(q)) reply('Here’s a draft from a 5★ review:\n\n“Friendly staff and great coffee. Great to work from.” ★★★★★\n\nScheduling isn’t wired up in this prototype.');
+  else if(key) reply(flows[key][1],flows[key][2]);
+  else if(/complain|summar|say|rating/i.test(q)) reply('Waiting time, mostly on weekends. 38 of your reviews mention it.\n\nPeople praise the coffee and the staff.');
+  else reply('I can’t answer that in this prototype yet. Try “What do people complain about?”');
+  toEnd();
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.theme) show(b.dataset.ask,'Here are two of them.',quotes(themes[b.dataset.theme]));
+  else if(b.classList.contains('stat')) show(b.dataset.ask,b.dataset.ask.includes('rating')?'You’re at 3.8★ from 375 reviews, steady for 6 months. About 16 new 5★ reviews would take you to 3.85★.':'217 of your 375 reviews have no reply. The 4 newest about the weekend wait already have drafts.');
+  else if(b.closest('.chips')) ask(b.dataset.q);
+  else if(b.dataset.do) ask(flows[b.dataset.do][0],b.dataset.do);
+  else if(b.closest('.acts') && b.textContent.includes('Quick Request')) ask('Send a review request','request');
+});
+function submit(){const q=box.value.trim();if(!q)return;box.value='';box.style.height='';go.disabled=true;ask(q)}
+$('#ask').onsubmit=e=>{e.preventDefault();if(timer)finishNow();else submit()};
+box.oninput=()=>{box.style.height='';box.style.height=box.scrollHeight+'px';if(!timer)go.disabled=!box.value.trim()};
+box.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();submit()}};
+document.getElementById('file').onchange=e=>{const f=e.target.files[0];if(f)document.getElementById('q').placeholder='Ask about '+f.name};
+</script>
+</body>
+</html>
