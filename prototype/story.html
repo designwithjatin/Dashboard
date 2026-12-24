@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reviews dashboard: story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{--nav:#293545;--yellow:#ffcb00;--brand:#0f67ea;--ink:#18181a;--ink2:#5f6166;--ink3:#777a80;--bg:#f8f9fa;--line:#d8d8d8;--soft:#f2f2f2;--ai:#0f67ea;--aiwash:#ecf3fd}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:14px/18px "Source Sans 3","Source Sans Pro",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* Sidebar: 90px rail, 180px on hover or keyboard focus */
+.side{position:fixed;inset:0 auto 0 0;width:90px;background:var(--nav);color:#fff;display:flex;flex-direction:column;overflow:hidden;z-index:30;transition:width .18s ease;font-size:12px}
+.side:hover,.side:focus-within{width:180px;box-shadow:0 2px 9px #25324540}
+.brandrow{display:flex;align-items:center;padding:16px 0 16px 24px;width:180px}
+.brandrow img:first-child{width:40px;height:40px}
+.side a{display:flex;align-items:center;gap:8px;width:180px;height:48px;padding-left:32px;color:#fff;text-decoration:none;white-space:nowrap;flex:none}
+.side a img{width:24px;height:24px;flex:none}
+.side a span,.brandrow .word{opacity:0;transition:opacity .15s}
+.side:hover a span,.side:hover .word,.side:focus-within a span,.side:focus-within .word{opacity:1}
+.side a.on{color:var(--yellow);font-weight:600}
+.side a:not(.on):hover{background:#ffffff12}
+.side hr{border:0;height:1px;background:#ffffff1f;margin:4px 0;width:100%}
+.lib img{transform:rotate(-90deg)}
+.side .grow{flex:1}
+
+/* Top nav */
+main{margin-left:90px;min-height:100vh;display:flex;flex-direction:column}
+.tabs{height:38px;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;padding:0 24px}
+.tabs .t{display:flex;gap:8px;color:var(--ink2)}
+.tabs .t span{padding:0 8px;height:26px}
+.tabs .t .cur{color:var(--ink);border-bottom:4px solid var(--yellow)}
+.acts{display:flex;align-items:center;gap:12px;height:37px}
+.acts i{width:2px;height:16px;background:var(--line)}
+.link{border:0;background:none;color:var(--brand);padding:0;display:inline-flex;align-items:center;gap:4px}
+.ib{border:0;background:none;width:32px;height:32px;padding:6px}
+.ib img{width:20px;height:20px}
+.send{position:relative;width:18px;height:18px;display:inline-block}
+.send img{position:absolute}
+.crumbs{background:#fff;border-bottom:1px solid var(--soft);display:flex;align-items:center;gap:8px;padding:16px 24px}
+.pill{height:32px;border:1px solid var(--soft);border-radius:40px;background:#fff;display:flex;align-items:center;gap:6px;padding:0 6px 0 10px;color:var(--ink2)}
+.pill img{width:16px;height:16px}
+.pill img:last-child{width:24px;height:24px}
+.chev{transform:rotate(-90deg);width:24px;height:24px}
+.crumbs .help{margin-left:auto}
+
+
+.page{width:100%;max-width:1008px;margin:0 auto;padding:20px 24px 240px;font-size:15px;line-height:23px}
+h1{display:flex;align-items:center;gap:10px;font-size:20px;line-height:28px;margin:0 0 4px}
+h1 svg{width:20px;height:20px;fill:url(#aig);flex:none}
+main .page .lead{color:var(--ink2);margin:0 0 20px;font-size:16px;line-height:24px}
+main .page h1,main .page h2,main .page p,main .page strong,main .page button{font-weight:400}
+.tiles{display:flex;flex-direction:column;gap:12px}
+.tile{display:grid;grid-template-columns:36px 1fr auto;column-gap:14px;align-items:center;padding:16px 20px;border:1px solid #f2f2f2;border-radius:8px;background:#fff}
+/* design system: color/surface/*-subtle, color/icon/secondary */
+.tile[data-row="replies"]{--surface:#feefed}
+.tile[data-row="listings"]{--surface:#edffee}
+.tile[data-row="request"]{--surface:#fff8ed}
+.tile i{grid-row:1/3;width:36px;height:36px;border-radius:8px;background:var(--surface);display:grid;place-items:center}
+.tile i::after{content:"";width:20px;height:20px;background:var(--ink2);-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
+.tile strong{grid-column:2;line-height:21px}
+.tile small{grid-column:2;margin-top:2px;color:var(--ink3);font-size:13px;line-height:18px}
+.tile .cta,.tile .done{grid-column:3;grid-row:1/3}
+.tile .done{color:var(--ink3)}
+.cta{min-height:28px;white-space:nowrap}
+.cta:hover{text-decoration:underline}
+#thread{display:flex;flex-direction:column;gap:24px;margin-top:32px}
+#thread:empty{display:none}
+.me{align-self:flex-end;max-width:75%;background:#ececee;border-radius:18px;padding:8px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bot{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px}
+.bot>svg{width:20px;height:20px;fill:url(#aig);margin-top:2px}
+.bot .text{margin:0;white-space:pre-wrap}
+.act{margin-top:12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.act>div{padding:10px 16px;border-bottom:1px solid var(--soft)}
+.act>div small{display:block;color:var(--ink3);font-size:13px}
+.act input{width:100%;border:0;border-bottom:1px solid var(--soft);outline:0;padding:12px 16px;background:none}
+.act input:focus{border-bottom-color:var(--ink3)}
+.act footer{display:flex;justify-content:flex-end;padding:8px 16px}
+.composer{position:fixed;left:90px;right:0;bottom:0;padding:0 24px 24px;background:linear-gradient(#f8f9fa00,var(--bg) 24px)}
+.composer>*{max-width:720px;margin:0 auto}
+/* design system: Border-AI style (yellow to blue) at 45% */
+.composer form{display:flex;flex-direction:column;gap:8px;border:1.5px solid transparent;border-radius:12px;padding:14px 12px 10px 16px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#ffcb0073,#0f67ea73) border-box;box-shadow:0 8px 28px #2532451a}
+.composer form:focus-within{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#ffcb00b3,#0f67eab3) border-box}
+.composer textarea{width:100%;border:0;outline:0;background:none;resize:none;min-height:44px;max-height:140px;font-size:15px;line-height:22px;padding:0}
+.tools{display:flex;justify-content:space-between;align-items:center}
+.plus,.go{width:32px;height:32px;border-radius:50%;flex:none;font-size:18px;line-height:1;display:grid;place-items:center;cursor:pointer}
+.plus{border:1px solid #f2f2f2;background:#fff;color:var(--ink2)}
+.plus:hover{background:var(--soft)}
+.go{border:0;background:var(--brand);color:#fff}
+.go:disabled{background:var(--soft);color:var(--ink3);cursor:default}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-top:10px}
+/* Figma AI-Pills (AI - Location Report, 4555:239843) */
+.chips button{display:flex;align-items:center;gap:4px;border:0;background:#fff;border-radius:16px;padding:4px 16px;font-size:14px;line-height:18px;color:#18181a;white-space:nowrap;cursor:pointer}
+.chips button:hover{background:#f2f2f2}
+.chips img{width:16px;height:16px;flex:none}
+.fine{text-align:center;color:var(--ink3);font-size:12px;margin-top:6px}
+@media (max-width:640px){.tabs .acts .hide,.acts i{display:none}.crumbs{flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.start{background:#fff;border:1px solid #f2f2f2;border-radius:8px}
+.stats,.themes{display:grid;grid-template-columns:1fr 1fr}
+.stats{border-bottom:1px solid var(--soft)}
+.stat,.theme{border:0;background:none;text-align:left;cursor:pointer}
+.stat{display:grid;grid-template-columns:1fr auto;align-items:center;padding:16px 20px}
+.stat+.stat{border-left:1px solid var(--soft)}
+.stat strong{font-size:22px;line-height:28px}
+.stat small{grid-column:1;color:var(--ink3);font-size:13px}
+.stat span{grid-column:2;grid-row:1/3;color:var(--ink3);font-size:18px}
+.stat:hover,.theme:hover{background:#f8f9fa}
+.themes>div{padding:16px 12px 12px}
+.page .next{margin:0;font-size:13px;line-height:18px;color:var(--ink3);font-weight:400}
+.page .themes h2{margin:0;font-size:15px;line-height:20px;color:var(--ink);font-weight:400;padding:0 8px 8px}
+.page .next{margin:24px 0 10px}
+.theme{width:100%;display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center;padding:10px 8px;border-radius:6px}
+.theme+.theme{border-top:1px solid var(--soft);border-radius:0}
+.theme span{font-size:15px}
+.theme small{grid-column:1;color:var(--ink3);font-size:13px;margin-top:2px}
+.theme b{grid-column:2;grid-row:1/3;font-weight:400;font-size:13px;min-width:40px;text-align:center;padding:3px 10px;border-radius:40px;background:var(--tint)}
+.theme .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* design system: color/surface success-subtle and danger-subtle */
+.love{--tint:#edffee}.gripe{--tint:#feefed}
+@media (max-width:640px){.themes{grid-template-columns:1fr}}
+.perf-head{display:flex;justify-content:space-between;align-items:center;margin:32px 0 10px}
+.page .perf-head h2{margin:0;font-size:16px;line-height:24px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.metric{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:#fff;border:1px solid #f2f2f2;border-radius:8px;padding:14px 16px;min-width:0}
+.metric>span{font-size:13px;color:var(--ink2)}
+.metric>strong{font-size:28px;line-height:34px}
+.metric>small{font-size:12px;color:var(--ink3)}
+.metric .link{font-size:13px;margin-top:10px}
+.start.voice{margin-top:12px;background:none;border:0}
+.voice .themes{gap:12px}
+.voice .themes>div{background:#fff;border:1px solid #f2f2f2;border-radius:8px}
+.mentions{background:#fff;border:0;border-radius:8px;padding:0 12px 4px;margin-top:12px;container-type:inline-size}
+.page .mentions h2{margin:0;padding:14px 8px 10px;font-size:15px;line-height:20px;color:var(--ink);font-weight:400}
+.mhead,.mention{display:grid;grid-template-columns:minmax(0,1.1fr) 96px 72px minmax(0,1.7fr);column-gap:12px;align-items:center;padding:10px 8px}
+.mhead{font-size:12px;color:var(--ink3);border-top:1px solid var(--soft);padding-block:8px}
+.mhead span:nth-child(3){text-align:center}
+.mention{width:100%;border:0;border-top:1px solid var(--soft);border-radius:0;background:none;text-align:left;cursor:pointer}
+.mention:hover{background:#f8f9fa}
+.mention .name{font-size:14px}
+.count{display:flex;align-items:center;gap:8px}
+.num{font-size:14px;min-width:3ch;font-variant-numeric:tabular-nums}
+.trend{display:flex;align-items:center;gap:2px;font-size:12px;font-variant-numeric:tabular-nums}
+.trend svg{width:12px;height:12px}
+.trend svg,.face svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.trend svg{stroke-width:2.2}
+/* green: good news, red: needs a look; the arrow gives the direction */
+.trend.ok{color:#2e7d32}.trend.bad{color:#c62f15}.trend.flat{color:var(--ink3)}
+.face{justify-self:center;display:flex}
+.face svg{width:20px;height:20px;stroke-width:1.6}
+.mention .say{font-size:13px;line-height:18px;color:var(--ink2)}
+.good .face{color:#2e7d32}.bad .face{color:#c62f15}.mixed .face{color:var(--ink3)}
+@container (max-width:540px){.mhead,.mention{grid-template-columns:minmax(0,1fr) 96px 72px}.mhead .say{display:none}.mention .say{grid-column:1/-1;margin-top:4px}}
+.box[aria-label="Here’s what you can do next"] h2{margin:28px 0 12px;font-size:16px;line-height:22px;color:var(--ink);font-weight:400}
+.metric .rating{display:flex;align-items:center;gap:4px}
+.metric .rating .star{width:24px;height:24px;fill:currentColor}
+.metrics{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:#fff;border:1px solid #f2f2f2;border-radius:8px}
+.metrics .metric{border:0;border-radius:0;background:none;padding:16px 20px}
+.metrics .metric+.metric{border-left:1px solid #f2f2f2}
+.metric .chip{display:inline-flex;align-self:flex-start;margin-top:6px;padding:1px 8px 1px 6px;border-radius:40px;background:#edffee}
+.metric .chip.flat{background:#f5f5f5}
+@media (max-width:640px){.metrics{grid-template-columns:1fr}.metrics .metric+.metric{border-left:0;border-top:1px solid #f2f2f2}}
+/* separate cards, icon tile on the left */
+.metrics{gap:12px;background:none;border:0}
+.metrics .metric,.metrics .metric+.metric{display:flex;flex-direction:row;align-items:center;gap:10px;background:#fff;border:0;border-radius:8px;padding:12px}
+.tileicon{width:40px;height:40px;border-radius:8px;background:#f8f9f8;display:grid;place-items:center;flex:none}
+.tileicon::after{content:"";width:20px;height:20px;background:#5f6166;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
+.metric .info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.metric .info>span{white-space:nowrap;font-size:12px;line-height:18px;color:var(--ink2)}
+.metric .value{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.metric .value strong{font-size:19px;line-height:24px;font-weight:400}
+.metric .value .chip{margin:0;align-self:center;padding:0;background:none}
+@media (max-width:780px){.metrics{grid-template-columns:1fr}}
+/* Material Design trending_up / trending_down / trending_flat */
+.trend svg{width:14px;height:14px;fill:currentColor;stroke:none}
+/* task cards: no border, surface primary icon tile */
+.tiles .tile{border:0}
+.tiles .tile i{background:#f8f9f8}
+/* tasks: one card with dividers */
+.box .tiles{gap:0;background:#fff;border:0;border-radius:8px;padding:0 12px}
+.box .tiles .tile{margin:0;border-radius:0;background:none;padding:14px 8px}
+.box .tiles .tile+.tile{border-top:1px solid #f2f2f2}
+.box[aria-label="Here’s what you can do next"]{background:#fff;border:0;border-radius:8px;margin-top:12px;padding:0}
+.box[aria-label="Here’s what you can do next"] h2{margin:0;padding:14px 20px 10px;font-size:15px;line-height:20px}
+.box[aria-label="Here’s what you can do next"] .tiles .tile:first-child{border-top:1px solid #f2f2f2}
+.tiles .tile strong.solo{grid-row:1/3;align-self:center}
+
+/* insight cards: one label, one sentence, one visual, one question */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.ic{background:#fff;border-radius:8px;padding:12px 16px;display:flex;flex-direction:column;min-width:0}
+.ic header{display:flex;justify-content:space-between;align-items:center;color:var(--ink3);font-size:13px;line-height:18px;min-height:24px}
+.more{border:0;background:none;color:var(--ink3);padding:0 4px;font-size:16px;line-height:20px;opacity:0;border-radius:4px}
+.ic:hover .more,.ic:focus-within .more,.more[aria-expanded="true"]{opacity:1}
+@media (hover:none){.more{opacity:1}}
+.head{position:relative}
+.menu{position:absolute;right:0;top:100%;z-index:5;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px}
+.menu button{border:0;background:none;color:var(--ink);padding:6px 10px;border-radius:4px;font-size:13px;white-space:nowrap}
+.menu button:hover{background:var(--soft)}
+.page .ic h2{margin:4px 0 10px;font-size:16px;line-height:22px;font-weight:400;text-wrap:pretty}
+.viz{flex:1;font-size:13px;color:var(--ink2);padding-bottom:12px;border-bottom:1px solid #f2f2f2}
+.ask{align-self:flex-start;margin-top:10px;display:flex;align-items:center;gap:6px;font-size:13px;text-align:left}
+.ask{color:var(--ink)}
+.ask img{flex:none}
+.ask span{text-decoration:underline;text-underline-offset:3px}
+.ask:hover{text-decoration:none}
+.bars{display:grid;grid-template-columns:64px 1fr 32px;gap:6px 12px;align-items:center}
+.bars i{height:6px;border-radius:4px;background:linear-gradient(90deg,#5f6166 var(--w),#f2f2f2 0)}
+.terms b{font-weight:400;font-size:13px;color:var(--ink2)}
+.terms span{font-size:15px;line-height:20px;color:var(--ink)}
+.bars b{font-weight:400;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.terms{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.terms li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;min-width:0}
+.terms li+li{border-left:1px solid #f2f2f2}
+.viz:has(.terms){display:flex;flex-direction:column;justify-content:center}
+.plats{display:flex;padding-left:1px}
+.plat{width:20px;height:20px;border-radius:50%;border:0;background:#fff;padding:0;display:grid;place-items:center;position:relative;box-shadow:0 0 0 1px #fff}
+.plat+.plat{margin-left:-1px}
+.plat img{width:20px;height:20px;border-radius:50%}
+.plat:hover,.plat:focus-visible{z-index:1;background:#f2f2f2}
+.plat:disabled{opacity:.4;cursor:default}
+.score{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.num-row{display:flex;align-items:center;gap:8px}
+.score strong{font-weight:400;font-size:28px;line-height:34px;color:var(--ink)}
+.stars{position:relative;width:120px;height:24px;margin-bottom:0}
+.stars span{position:absolute;left:0;top:0;display:flex;overflow:hidden}
+.stars svg{width:24px;height:24px;flex:none}
+.stars .off{fill:#eeeeee}.stars .fill{fill:#ffcb00}
+.restore{margin-top:12px;font-size:13px}
+@media (max-width:760px){.cards{grid-template-columns:1fr}}
+/* breathing room */
+main .page .lead{margin-bottom:24px}
+.cards{gap:16px;margin-top:0}
+.ic{padding:16px 24px}
+.page .ic h2{margin:6px 0 18px}
+.viz{padding-bottom:18px}
+.ask{margin-top:14px}
+.bars{gap:10px 16px}
+.terms b{margin:0}
+.terms li{gap:6px;padding:4px 8px}
+.score{gap:12px 24px}
+/* story: rating, one recommendation, then the evidence */
+h1{margin-bottom:12px}
+.hero,.pair,.reach,.next-step{background:#fff;border-radius:8px}
+.hero{display:grid;grid-template-columns:220px 1fr}
+.now{padding:18px 24px;border-right:1px solid #f2f2f2;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.now .num-row strong{font-weight:400;font-size:48px;line-height:52px}
+.page .now p{margin:0;font-size:13px;color:var(--ink3)}
+.why{padding:18px 28px;display:flex;align-items:center}
+.page .why h2{margin:0;font-size:19px;line-height:27px;font-weight:400;text-wrap:pretty}
+.next-step{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:24px;margin-top:12px;padding:14px 24px}
+.next-step .tag{grid-column:1}
+.next-step .go-cta{grid-column:2;grid-row:1/3}
+.tag{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink3)}
+.tag svg{width:14px;height:14px;fill:url(#aig)}
+.page .next-step p{grid-column:1;margin:4px 0 0;font-size:15px}
+.go-cta{font-size:15px}.go-cta:hover{text-decoration:underline}
+.page .sec{margin:20px 0 8px;font-size:13px;line-height:18px;font-weight:400;color:var(--ink3)}
+.pair{display:grid;grid-template-columns:1fr 1fr}
+.col{padding:14px 24px;display:flex;flex-direction:column;min-width:0}
+.col+.col{border-left:1px solid #f2f2f2}
+.page .col .line{margin:0 0 14px;font-size:15px}
+.col .bars{font-size:13px;color:var(--ink2)}
+.col .ask{margin-top:auto;padding-top:12px}
+.col .terms{display:block}
+.col .terms li{flex-direction:row;justify-content:space-between;align-items:center;padding:4px 0;text-align:left}
+.col .terms li+li{border-left:0;border-top:1px solid #f2f2f2}
+.col .terms span{font-size:13px;color:var(--ink2)}
+.reach{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 24px}
+.page .reach p{margin:0;font-size:15px;flex:1;min-width:200px}
+.reach .ask{margin:0;align-self:center}
+@media (max-width:760px){.hero,.pair{grid-template-columns:1fr}.now{border-right:0;border-bottom:1px solid #f2f2f2}.col+.col{border-left:0;border-top:1px solid #f2f2f2}}
+/* fit above the chat box */
+.now{padding:12px 24px;gap:4px}
+.now .num-row strong{font-size:40px;line-height:44px}
+.next-step{margin-top:8px;padding:12px 24px}
+.page .sec{margin:14px 0 6px}
+.col{padding:12px 24px}
+.page .col .line{margin-bottom:10px}
+.col .ask{padding-top:8px}
+.reach{padding:10px 24px}
+/* the story sentence sits with the greeting; the rating card is one row */
+h1{margin-bottom:4px}
+main .page .lead{margin:0 0 16px}
+.hero{display:block}
+.now{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:8px 20px;border:0;padding:14px 24px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="aig" gradientUnits="userSpaceOnUse" x1="19.9063" y1="4.51286" x2="7.86775" y2="16.5391"><stop stop-color="#0F67EA"/><stop offset="0.32" stop-color="#FFCB00"/><stop offset="1" stop-color="#D97F02"/></linearGradient><symbol id="sp" viewBox="0 0 24 24"><path d="M19.857 13.5834C14.6412 13.5834 10.4285 9.35181 10.4285 4.15012C10.4285 9.35181 6.19905 13.5834 1 13.5834C6.19905 13.5834 10.4285 17.7983 10.4285 23C10.4285 17.7983 14.6412 13.5834 19.857 13.5834Z"/><path d="M23 5.71665C20.3921 5.71665 18.2857 3.60085 18.2857 1C18.2857 3.60085 16.171 5.71665 13.5715 5.71665C16.171 5.71665 18.2857 7.82409 18.2857 10.4249C18.2857 7.82409 20.3921 5.71665 23 5.71665Z"/></symbol></svg>
+
+<nav class="side" aria-label="Product">
+  <div class="brandrow"><img src="assets/logo.svg" alt="SocialPilot"><img class="word" src="assets/wordmark.svg" alt="" width="91" height="15"></div>
+  <a class="on" href="#" aria-current="page"><img src="assets/dashboard.svg" alt=""><span>Dashboard</span></a>
+  <a href="#"><img src="assets/location-details.svg" alt=""><span>Location Details</span></a>
+  <a href="#"><img src="assets/publishers.svg" alt=""><span>Listing Publishers</span></a>
+  <a href="#"><img src="assets/reputation.svg" alt=""><span>Reputation</span></a>
+  <hr>
+  <a href="#" class="lib"><img src="assets/library.svg" alt=""><span>Library</span></a>
+  <a href="#"><img src="assets/automate.svg" alt=""><span>Automate Replies</span></a>
+  <a href="#"><img src="assets/reports.svg" alt=""><span>Reports</span></a>
+  <a href="#"><img src="assets/locations.svg" alt=""><span>Locations</span></a>
+  <hr>
+  <a href="#"><img src="assets/setup.svg" alt=""><span>Setup</span></a>
+  <div class="grow"></div>
+  <hr>
+  <a href="#"><img src="assets/call.svg" alt=""><span>Schedule a Call</span></a>
+</nav>
+
+<main>
+  <header>
+    <div class="tabs">
+      <div class="t"><span>SocialPilot</span><span class="cur">Reviews</span></div>
+      <div class="acts">
+        <button class="link" data-open><img src="assets/quick-request.svg" alt="" width="20" height="20">Quick Request</button><i></i>
+        <button class="ib" aria-label="Notifications"><img src="assets/bell.svg" alt=""></button>
+        <button class="ib" aria-label="What's new"><img src="assets/whatsnew.svg" alt=""></button>
+        <button class="ib" aria-label="Profile"><img src="assets/profile.svg" alt=""></button>
+        <i></i><button class="link hide">Request New Feature</button>
+      </div>
+    </div>
+    <div class="crumbs">
+      <button class="pill"><img src="assets/brand.png" alt="">Third Wave Coffee<img src="assets/caret.svg" alt=""></button>
+      <img class="chev" src="assets/chevron.svg" alt="">
+      <button class="pill"><img src="assets/pin.svg" alt="">TWC Jaipur<img src="assets/caret.svg" alt=""></button>
+      <img class="chev" src="assets/chevron.svg" alt="">
+      <span>Dashboard</span>
+      <img class="help" src="assets/help.svg" alt="Help" width="24" height="24">
+    </div>
+  </header>
+
+  <div class="page">
+    <h1><svg aria-hidden="true"><use href="#sp"/></svg>Hey Sarah,</h1>
+    <p class="lead">People love your coffee, but your weekend wait is pulling your rating down.</p>
+    <section class="hero" aria-label="Your rating">
+      <div class="now">
+        <div class="num-row"><strong>3.8</strong><span class="trend ok" role="img" aria-label="Up 6% in six months, from 3.6" title="Up from 3.6 six months ago"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>6%</span></div>
+        <div class="stars" role="img" aria-label="3.8 out of 5 stars"><span class="off"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span><span class="fill" style="width:91px"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span></div>
+        <p>Google rating, 375 reviews</p>
+      </div>
+    </section>
+
+    <section class="next-step" aria-label="Recommended next">
+      <span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sp"/></svg>Recommended next</span>
+      <p>Ask your recent customers for a review. 16 more 5-star reviews lift you to 3.85.</p>
+      <button class="link go-cta" data-do="request">Send review request →</button>
+    </section>
+
+    <h3 class="sec">How people find you, and what they do</h3>
+    <section class="pair">
+      <div class="col">
+        <p class="line">4,800 people saw you on Google in 30 days. 620 did something.</p>
+        <div class="bars"><span>Website</span><i style="--w:100%" aria-hidden="true"></i><b>318</b><span>Directions</span><i style="--w:67%" aria-hidden="true"></i><b>214</b><span>Calls</span><i style="--w:28%" aria-hidden="true"></i><b>88</b></div>
+        <button class="link ask" data-prompt="Which days do people ask for directions?"><img src="assets/ai-outline.svg" alt="" width="14" height="14"><span>Which days do people ask for directions?</span></button>
+      </div>
+      <div class="col">
+        <p class="line">These searches bring people to you.</p>
+        <ul class="terms"><li><span>“cafe near me”</span><b>2.1k views</b></li><li><span>“cold brew jaipur”</span><b>1.2k views</b></li><li><span>“third wave coffee”</span><b>900 views</b></li></ul>
+        <button class="link ask" data-describe><img src="assets/ai-outline.svg" alt="" width="14" height="14"><span>Add them to my description</span></button>
+      </div>
+    </section>
+
+    <h3 class="sec">Where else you can be found</h3>
+    <section class="reach">
+      <div class="plats"><button class="plat" data-add="Google Business Profile" aria-label="Opt in to Google Business Profile" title="Google Business Profile"><img src="assets/platforms/google.svg" alt=""></button><button class="plat" data-add="Google Maps" aria-label="Opt in to Google Maps" title="Google Maps"><img src="assets/platforms/google-maps.svg" alt=""></button><button class="plat" data-add="Google Assistant" aria-label="Opt in to Google Assistant" title="Google Assistant"><img src="assets/platforms/google-assistant.svg" alt=""></button><button class="plat" data-add="Waze" aria-label="Opt in to Waze" title="Waze"><img src="assets/platforms/waze.svg" alt=""></button><button class="plat" data-add="Gemini" aria-label="Opt in to Gemini" title="Gemini"><img src="assets/platforms/gemini.svg" alt=""></button><button class="plat" data-add="Facebook" aria-label="Opt in to Facebook" title="Facebook"><img src="assets/platforms/facebook.svg" alt=""></button></div>
+      <p>Opt in to 6 platforms to get found in more places.</p>
+      <button class="link ask" data-addall><img src="assets/ai-outline.svg" alt="" width="14" height="14"><span>Opt in to all 6</span></button>
+    </section>
+    <div id="thread" aria-live="polite"></div>
+  </div>
+</main>
+
+<div class="composer">
+  <form id="ask"><textarea id="q" rows="1" aria-label="Message AI" placeholder="Ask about your business"></textarea>
+    <div class="tools"><label class="plus" title="Attach a photo">+<input type="file" id="file" accept="image/*" hidden></label><button class="go" id="go" aria-label="Send" disabled>↑</button></div></form>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const box=$('#q'), go=$('#go'), thread=$('#thread');
+let timer=null, finishNow=null;
+const toEnd=()=>scrollTo(0,document.documentElement.scrollHeight);
+function el(html){const t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstChild}
+function setBusy(on){go.textContent=on?'■':'↑';go.setAttribute('aria-label',on?'Stop':'Send');go.disabled=!on&&!box.value.trim()}
+
+function reply(text,extra){
+  const m=el('<div class="bot"><svg><use href="#sp"/></svg><div><p class="text"></p></div></div>'), p=m.querySelector('.text');
+  thread.append(m);
+  const end=full=>{clearInterval(timer);timer=finishNow=null;if(full){p.textContent=text;if(extra)m.lastElementChild.append(extra())}setBusy(false);toEnd()};
+  if(still){end(true);return}
+  const start=performance.now();setBusy(true);finishNow=()=>end(false);
+  timer=setInterval(()=>{const n=Math.floor((performance.now()-start)/10);p.textContent=text.slice(0,n);if(n>=text.length)end(true);else toEnd()},20);
+}
+
+// A brief row is handled once, wherever it was approved from
+const handled={};
+function markDone(key,label){
+  handled[key]=true;
+  const b=$(`[data-row="${key}"] .cta`); if(b) b.replaceWith(el(`<span class="done" style="flex:none">✓ ${label}</span>`));
+}
+
+function card(key,inner,action,doneLabel){
+  if(handled[key]) return el('<p class="text">That one is already done.</p>');
+  const c=el(`<form class="act">${inner}<footer><button class="link cta">${action}</button></footer></form>`);
+  c.onsubmit=e=>{e.preventDefault();if(handled[key])return;markDone(key,doneLabel);c.querySelectorAll('input').forEach(i=>i.disabled=true);c.querySelector('footer').textContent='✓ '+doneLabel+' (sample)'};
+  return c;
+}
+
+const flows={
+  replies:['Review replies','Here are my 4 drafts. Read them, then post.',()=>card('replies',
+    [['Priya · 3★: “Coffee was good, but we waited 25 minutes for it.”','Hi Priya, sorry about the long wait. We’re glad you liked the coffee and hope you’ll give us another try.'],
+     ['Arjun · 2★: “Saturday queue was far too slow.”','Hi Arjun, 25 minutes is too long, and we’re sorry. Thank you for telling us.'],
+     ['Meera · 3★: “Lovely place, slow on weekend mornings.”','Thanks Meera. Sorry Saturday morning was slow. We hope to see you again.'],
+     ['Kabir · 2★: “Waited ages on Sunday.”','Hi Kabir, we’re sorry you had to wait. We’d love to do better next time.']]
+    .map(([who,t])=>`<div><small>${who}</small>${t}</div>`).join(''),'Post all 4','4 replies posted')],
+  listings:['Opt in to listings','I’ve filled in your details for these six. Check them, then opt in.',()=>card('listings',
+    '<div><small>Business details to be shared</small>Third Wave Coffee, TWC Jaipur</div><div>Google Business Profile</div><div>Google Maps</div><div>Google Assistant</div><div>Waze</div><div>Gemini</div><div>Facebook</div>','Opt in to 6','Opt-in requested')],
+  request:['Preview the review request','Who should get it? Here’s the message.',()=>card('request',
+    '<input required aria-label="Customer email or phone" placeholder="Customer email or phone"><div><small>Message</small>Thanks for visiting Third Wave Coffee! If you enjoyed it, would you leave us a quick review?</div>','Send','Request sent')]
+};
+
+const themes={
+  'Pricing':[['Karan · 4★','Coffee is fairly priced for the quality.'],['Sana · 3★','Snacks are a bit expensive.']],
+  'The coffee':[['Ananya · 5★','Best cold brew in Jaipur, and they remember my order.'],['Dev · 5★','The coffee alone is worth the visit.']],
+  'Friendly staff':[['Nisha · 5★','Friendly staff and great coffee.'],['Rohan · 4★','The team were kind even on a busy day.']],
+  'Weekend wait':[['Priya · 3★','Coffee was good, but we waited 25 minutes for it.'],['Arjun · 2★','Saturday queue was far too slow.']],
+  'Not enough seats':[['Isha · 3★','Nowhere to sit on Sunday.'],['Vikram · 3★','Great coffee, needs more tables.']]
+};
+const quotes=list=>()=>el('<div class="act">'+list.map(([w,t])=>`<div><small>${w}</small>${t}</div>`).join('')+'</div>');
+function show(q,text,extra){
+  if(timer) finishNow();
+  const m=el('<div class="me"></div>');m.textContent=q;thread.append(m);
+  reply(text,extra);toEnd();
+}
+function ask(q,key){
+  if(timer) finishNow();
+  const m=el('<div class="me"></div>');m.textContent=q;thread.append(m);
+  key=key||(/4\.0|post|love|reply rate/i.test(q)?null:/repl|wait|first/i.test(q)?'replies':/list|waze|gemini|opt/i.test(q)?'listings':/request|ask|send/i.test(q)?'request':null);
+  if(/love/i.test(q)) reply('Coffee gets the most praise: 112 reviews. Friendly staff comes next with 64.',quotes(themes['The coffee']));
+  else if(/reply rate/i.test(q)) reply('270 of your 375 reviews have replies, which is 72%. 105 are still waiting.');
+  else if(/4\.0/.test(q)) reply('You’re at 3.8★. 16 new 5★ reviews take you to 3.85★, and about 75 take you to 4.0.\n\nStart by asking this week’s happy customers.',flows.request[2]);
+  else if(/post/i.test(q)) reply('Here’s a draft from a 5★ review:\n\n“Friendly staff and great coffee. Great to work from.” ★★★★★\n\nScheduling isn’t wired up in this prototype.');
+  else if(key) reply(flows[key][1],flows[key][2]);
+  else if(/complain|summar|say|rating/i.test(q)) reply('Waiting time, mostly on weekends. 12 of your 23 latest reviews mention it.\n\nPeople praise the coffee and the staff.');
+  else reply('I can’t answer that in this prototype yet. Try “What do people complain about?”');
+  toEnd();
+}
+
+// card questions, and removing or restoring a card
+const answers={
+  'Which days do people ask for directions?':'Mostly Saturday and Sunday. That is also when reviews mention the wait.',
+};
+const restore=$('.restore');
+const closeMenus=()=>document.querySelectorAll('.menu').forEach(m=>{m.hidden=true;m.previousElementSibling.setAttribute('aria-expanded','false')});
+function count(){const n=document.querySelectorAll('.ic[hidden]').length;restore.hidden=!n;restore.textContent='Show removed cards ('+n+')'}
+addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus()});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  const open=b&&b.classList.contains('more')&&b.nextElementSibling.hidden;
+  closeMenus();
+  if(!b) return;
+  if(open){b.nextElementSibling.hidden=false;b.setAttribute('aria-expanded','true')}
+  else if(b.hasAttribute('data-remove')){b.closest('.ic').hidden=true;count()}
+  else if(b===restore){document.querySelectorAll('.ic').forEach(c=>c.hidden=false);count()}
+  else if(b.hasAttribute('data-addall')||b.dataset.add){
+    const todo=b.dataset.add?[b]:[...document.querySelectorAll('[data-add]:not(:disabled)')];
+    const names=todo.map(x=>x.dataset.add);
+    if(!names.length) return show('Opt in to all','You’ve already asked to opt in to all of them.');
+    const label=names.length>1?names.length+' platforms':names[0];
+    show('Opt in to '+label,'Here’s what would be sent. Nothing is sent until you approve it.',()=>{
+      const c=card('opt-'+names.join(),'<div><small>Business details to be shared</small>Third Wave Coffee, TWC Jaipur</div><div><small>Platforms</small>'+names.join(', ')+'</div>','Opt in to '+label,'Requested');
+      c.addEventListener('submit',()=>todo.forEach(x=>{x.disabled=true;x.title=x.dataset.add+': requested'}));
+      return c;
+    });
+  }
+  else if(b.hasAttribute('data-describe')) show('Add these searches to my description','Here’s a draft. Nothing changes until you approve it.',()=>card('describe',
+    '<div><small>New business description</small>Third Wave Coffee is a café in Jaipur serving cold brew and speciality coffee. Looking for a café near you? Drop in.</div>','Update description','Update requested'));
+  else if(b.dataset.prompt) show(b.dataset.prompt,answers[b.dataset.prompt]);
+});
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.theme) show(b.dataset.ask,'Here are two of them.',quotes(themes[b.dataset.theme]));
+  else if(b.dataset.ask&&b.dataset.ask.includes('newest')) show(b.dataset.ask,'Here are your two latest.',quotes([['Priya · 3★','Coffee was good, but we waited 25 minutes for it.'],['Ananya · 5★','Best cold brew in Jaipur, and they remember my order.']]));
+  else if(b.dataset.ask&&!b.closest('.chips')) show(b.dataset.ask,b.dataset.ask.includes('rating')?'You’re at 3.8★ from 375 reviews, up from 3.6 six months ago.':'105 of your 375 reviews have no reply. The 4 about weekend waits already have drafts.');
+  else if(b.closest('.chips')) ask(b.dataset.q);
+  else if(b.dataset.do) ask(flows[b.dataset.do][0],b.dataset.do);
+  else if(b.closest('.acts') && b.textContent.includes('Quick Request')) ask('Send a review request','request');
+});
+function submit(){const q=box.value.trim();if(!q)return;box.value='';box.style.height='';go.disabled=true;ask(q)}
+$('#ask').onsubmit=e=>{e.preventDefault();if(timer)finishNow();else submit()};
+box.oninput=()=>{box.style.height='';box.style.height=box.scrollHeight+'px';if(!timer)go.disabled=!box.value.trim()};
+box.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();submit()}};
+document.getElementById('file').onchange=e=>{const f=e.target.files[0];if(f)document.getElementById('q').placeholder='Ask about '+f.name};
+</script>
+</body>
+</html>

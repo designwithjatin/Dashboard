@@ -211,10 +211,11 @@ main .page h1,main .page h2,main .page p,main .page strong,main .page button{fon
 .ask:hover{text-decoration:none}
 .bars{display:grid;grid-template-columns:64px 1fr 32px;gap:6px 12px;align-items:center}
 .bars i{height:6px;border-radius:4px;background:linear-gradient(90deg,#5f6166 var(--w),#f2f2f2 0)}
-.terms b{font-weight:400;font-size:19px;line-height:24px;color:var(--ink)}
+.terms b{font-weight:400;font-size:13px;color:var(--ink2)}
+.terms span{font-size:15px;line-height:20px;color:var(--ink)}
 .bars b{font-weight:400;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
 .terms{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
-.terms li{display:flex;flex-direction:column-reverse;align-items:center;text-align:center;gap:2px;min-width:0}
+.terms li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;min-width:0}
 .terms li+li{border-left:1px solid #f2f2f2}
 .viz:has(.terms){display:flex;flex-direction:column;justify-content:center}
 .plats{display:flex;padding-left:1px}
@@ -300,9 +301,9 @@ main .page .lead{margin-bottom:24px}
       </article>
       <article class="ic" data-card="search" aria-label="How people find you">
         <header><span>How people find you</span><span class="head"><button class="more" aria-label="Options for How people find you" aria-expanded="false">⋯</button><span class="menu" hidden><button data-remove>Remove from dashboard</button></span></span></header>
-        <h2>“Cold brew jaipur” got 1,240 views. 3 reviews need a reply.</h2>
-        <div class="viz"><ul class="terms"><li><span>cafe near me</span><b>2.1k</b></li><li><span>cold brew jaipur</span><b>1.2k</b></li><li><span>third wave coffee</span><b>900</b></li></ul></div>
-        <button class="link ask" data-coldbrew><img src="assets/ai-outline.svg" alt="" width="14" height="14"><span>Reply to those 3 reviews</span></button>
+        <h2>These searches bring people to you.</h2>
+        <div class="viz"><ul class="terms"><li><span>“cafe near me”</span><b>2.1k views</b></li><li><span>“cold brew jaipur”</span><b>1.2k views</b></li><li><span>“third wave coffee”</span><b>900 views</b></li></ul></div>
+        <button class="link ask" data-describe><img src="assets/ai-outline.svg" alt="" width="14" height="14"><span>Add them to my description</span></button>
       </article>
       <article class="ic" data-card="places" aria-label="Where people can find you">
         <header><span>Where people can find you</span><span class="head"><button class="more" aria-label="Options for Where people can find you" aria-expanded="false">⋯</button><span class="menu" hidden><button data-remove>Remove from dashboard</button></span></span></header>
@@ -426,11 +427,8 @@ document.addEventListener('click',e=>{
       return c;
     });
   }
-  else if(b.hasAttribute('data-coldbrew')) show('Reply to the cold brew reviews','Here are 3 drafts. Nothing is posted until you approve it.',()=>card('coldbrew',
-    [['Ananya · 5★: “Best cold brew in Jaipur.”','Thank you, Ananya. We’re so glad you enjoyed the cold brew.'],
-     ['Rahul · 4★: “Cold brew was lovely, a bit pricey.”','Thanks Rahul. Happy you liked it, and we hear you on the price.'],
-     ['Neha · 5★: “Came just for the cold brew.”','That’s lovely to hear, Neha. See you again soon.']]
-    .map(([who,t])=>`<div><small>${who}</small>${t}</div>`).join(''),'Post all 3','3 replies posted'));
+  else if(b.hasAttribute('data-describe')) show('Add these searches to my description','Here’s a draft. Nothing changes until you approve it.',()=>card('describe',
+    '<div><small>New business description</small>Third Wave Coffee is a café in Jaipur serving cold brew and speciality coffee. Looking for a café near you? Drop in.</div>','Update description','Update requested'));
   else if(b.dataset.prompt) show(b.dataset.prompt,answers[b.dataset.prompt]);
 });
 

@@ -36,3 +36,6 @@ When a question is answered, move it to **Answered** with the answer and date, a
 
 ## Answered
 _None yet._
+
+- (2026-12-24) Recommended action: what counts as "many recent low reviews" (mock uses 6 of the last 10), and is the proposed priority order right?
+- (2026-12-24) Feedback forms: the flow must not send only happy customers to public reviews (Google treats that as review gating). How does the current feedback form route customers?

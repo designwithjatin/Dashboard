@@ -3,6 +3,53 @@
 One line per session that changes the project or this folder. Newest at the top.
 Format: `YYYY-MM-DD — agent/person — what changed — context files touched`
 
+- 2026-12-24 — Claude — wow.html: "Update description" uses the north-east arrow icon the PM supplied — changelog.md
+- 2026-12-24 — Claude — wow.html: recommendation sentence made clearer (PM) — dashboard.md, changelog.md
+- 2026-12-24 — Claude — wow.html: recommended action is now a description update about busy weekend mornings (PM) — dashboard.md, changelog.md
+- 2026-12-24 — Claude — wow.html: keyword underline changed to dashed, per PM reference — dashboard.md, changelog.md
+- 2026-12-24 — Claude — wow.html: gap between the recommendation sentence and its CTA reduced to 8px (PM) — changelog.md
+- 2026-12-24 — Claude — wow.html: recommended action sentence set to 15px to match the search terms (PM) — changelog.md
+- 2026-12-24 — Claude — wow.html: badge text and icon back to black (PM) — dashboard.md, changelog.md
+- 2026-12-24 — Claude — wow.html: removed the link on the mentions card (PM) — dashboard.md, changelog.md
+- 2026-12-24 — Claude — wow.html: badge text and icon use color/text/warning and color/icon/warning #d97f02 (PM) — components.md, changelog.md
+- 2026-12-24 — Claude — wow.html: more keywords, a divider and a link on the mentions card (PM) — dashboard.md, changelog.md
+- 2026-12-24 — Claude — wow.html: recommended action CTA moved next to its sentence (PM) — changelog.md
+- 2026-12-24 — Claude — wow.html: removed the progress track from the recommended action (PM) — dashboard.md, changelog.md
+- 2026-12-24 — Claude — wow.html: recommended action redesigned around a rating goal (PM) — dashboard.md, changelog.md
+- 2026-12-24 — Claude — Three different placements for the recommended action (prototype/action-approaches.html) — dashboard.md, changelog.md
+- 2026-12-24 — Claude — action-states.html redesigned with a picture per scenario (PM asked for Mobbin inspiration) — dashboard.md, changelog.md
+- 2026-12-24 — Claude — Mocked the recommended action in four scenarios (prototype/action-states.html) — dashboard.md, open-questions.md, changelog.md
+- 2026-12-24 — Claude — wow.html: recommended action now previews one drafted reply (PM asked for another angle) — dashboard.md, changelog.md
+- 2026-12-24 — Claude — wow.html: recommended action now says who is waiting, about what, and what is ready (PM wanted more context) — dashboard.md, changelog.md
+- 2026-12-24 — Claude — wow.html: keyword tooltips now say how many reviews mention each (PM) — changelog.md
+- 2026-12-24 — Claude — wow.html: refined the recommended action copy (PM) — dashboard.md, changelog.md
+- 2026-12-24 — Claude — wow.html: three top metrics now share equal width (PM) — changelog.md
+- 2026-12-24 — Claude — wow.html: "Add them to my description" link back under the search list (PM) — dashboard.md, changelog.md
+- 2026-12-24 — Claude — wow.html: trying total reviews as a third metric in the top card (PM) — dashboard.md, changelog.md
+- 2026-12-24 — Claude — wow.html: suggestion pills set to 32px high (PM) — changelog.md
+- 2026-12-24 — Claude — wow.html: AI outline icon added to the suggestion pills (PM) — changelog.md
+- 2026-12-24 — Claude — wow.html: three contextual suggestion pills below the chat input (PM) — dashboard.md, changelog.md
+- 2026-12-24 — Claude — wow.html: keyword tooltip restyled after the Mixpanel reference the PM shared — changelog.md
+- 2026-12-24 — Claude — wow.html: keyword mentions lost their pill backgrounds, got a dotted underline and hover tooltips (PM asked to try) — dashboard.md, changelog.md
+- 2026-12-24 — Claude — wow.html: removed the underline from "105 reviews waiting" (PM) — changelog.md
+- 2026-12-24 — Claude — wow.html: rating and reply rate numbers set to 24px (PM) — changelog.md
+- 2026-12-24 — Claude — wow.html: reply rate replaces listings beside the rating (PM: no listings there for now) — dashboard.md, changelog.md
+- 2026-12-24 — Claude — wow.html: listings opt-in added beside the rating; follow-up after replies is now a review request — dashboard.md, changelog.md
+- 2026-12-24 — Claude — wow.html stars switched to the Material rounded variant (PM) — changelog.md
+- 2026-12-24 — Claude — wow.html: smaller 3.8, trend aligned to its baseline (PM) — changelog.md
+- 2026-12-24 — Claude — wow.html: added a lightbulb icon to the recommendation badge (PM asked for an icon; choice Proposed) — changelog.md
+- 2026-12-24 — Claude — wow.html: badge uses surface warning subtle, CTA sits on the same line as the text (PM) — dashboard.md, changelog.md
+- 2026-12-24 — Claude — wow.html: theme card simplified to keyword mentions with counts (PM) — dashboard.md, changelog.md
+- 2026-12-24 — Claude — wow.html: theme graph replaced by three "What customers say" tiles (PM) — dashboard.md, changelog.md
+- 2026-12-24 — Claude — wow.html: "Recommended action" is now a badge without the AI icon (PM) — dashboard.md, changelog.md
+- 2026-12-24 — Claude — wow.html: praise and complaint cards replaced by one card showing each theme against the 3.8 average (PM asked for a better approach) — dashboard.md, changelog.md
+- 2026-12-24 — Claude — wow.html keyword card is now a ranked list with bars (PM rejected three columns) — dashboard.md, changelog.md
+- 2026-12-24 — Claude — wow.html split into separate cards after PM feedback — dashboard.md, changelog.md
+- 2026-12-24 — Claude — Mocked the three-beat story (prototype/wow.html) after PM asked for it; framework still under discussion — dashboard.md, changelog.md
+- 2026-12-24 — Claude — Story version: the story sentence moved under "Hey Sarah" and the rating card became one row (PM) — dashboard.md, changelog.md
+- 2026-12-24 — Claude — Story version: the recommended action is now its own card (PM) — dashboard.md, changelog.md
+- 2026-12-24 — Claude — Added a story-led version (prototype/story.html); insights.html kept — dashboard.md, changelog.md
+- 2026-12-24 — Claude — Search card now asks to use the search words in the listing, not to reply to reviews (PM: unclear; new wording Proposed) — dashboard.md, changelog.md
 - 2026-12-24 — Claude — Loosened card spacing in insights.html (PM: looked crowded) — changelog.md
 - 2026-12-24 — Claude — Search stats centred in their card (PM) — changelog.md
 - 2026-12-24 — Claude — Platform icons reduced to 20px (PM) — changelog.md

@@ -48,6 +48,7 @@ Seen in `prototype/`. **[PM]** rules: blue only for actions; no drop shadow on c
 | Mentions table | Topic, mention count with trend %, sentiment face, summary phrases; 4–5 rows; no review text |
 
 Surface values: `danger-subtle #feefed`, `success-subtle #edffee`, `warning-subtle #fff8ed` (Figma "Design System - Web").
+Text and icon warning: `color/text/warning` and `color/icon/warning`, both `#d97f02` (same library, read 2026-12-24).
 
 **Suggestion pills [PM]:** follow the Figma AI-Pills component (file "AI - Location Report", node 4555:239843): white, no border (PM, differs from the Figma component), 16px radius, 4px 16px padding, 14/18 primary text, 16px AI icon, content width. Pills use the grey outline AI icon from that component (`prototype/assets/ai-outline.svg`) and sit centred under the input; the filled gradient icon stays on the greeting and chat replies.
 
