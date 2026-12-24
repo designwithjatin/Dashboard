@@ -183,3 +183,48 @@ All in `prototype/`, sample data only, one location (TWC Jaipur), for a trial us
 - PM decided (2026-12-24): the dashboard card is only for opting in. Listings that already exist are shown in the Listings feature, not here. No design change.
 - PM decided (2026-12-24): a card's action has to follow from the data on that card. Proposed: the search card says 3 reviews about "cold brew" have no reply and offers to reply (sample data; not checked that reviews can be matched to search terms).
 - PM decided (2026-12-24): platforms show as overlapping icons (-1px) from the Design System (Facebook icon copied from Reviews V2 assets). Cards are compact and use the full width.
+- PM feedback (2026-12-24): the search card must not show search traffic and then ask for review replies. Proposed: it shows the searches with views and offers to add the words to the business description (approval first). Not checked that the product can edit the description.
+
+## Story version (2026-12-24)
+- File: `prototype/story.html`. `insights.html` is kept as it was.
+- PM decided: the rating is the primary thing; then listing actions and search keywords; then listings. The page must say which one action is recommended next.
+- Proposed: rating + story sentence + one recommendation ("Send review request", the only blue CTA in the page body) in one card; then "How people find you, and what they do"; then "Where else you can be found". Reason for the pick: new 5-star reviews move the rating directly. Card remove menus are not in this version.
+- PM decided (2026-12-24): in the story version the recommended action is a separate card below the rating.
+- PM decided (2026-12-24): the story sentence is the description under "Hey Sarah", not inside the rating card.
+
+## Three-beat mockup (2026-12-24)
+- File: `prototype/wow.html`. `insights.html` and `story.html` are kept.
+- PM asked for this mockup. The framework itself is still Proposed, not decided.
+- Proposed: wow ("4,800 people saw your 3.8 rating this month") → why (coffee praise vs weekend wait) → one move (4 drafted replies). Website, directions, calls and searches open from "4,800 people". Opt-in to listings becomes the next move after the replies are posted.
+- To confirm: the product can get profile views and group review themes with counts. Numbers are sample data.
+- PM feedback on the mockup (2026-12-24): separate cards; no "X people saw your rating" line; keyword searches as the second card; website/directions/calls removed; next step labelled "Recommended action". Praise vs weekend wait is now two side-by-side cards with a star average for each (Proposed; needs per-theme ratings from the product).
+- PM rejected the three-column keyword card (2026-12-24). Proposed: ranked list, one row per search with a bar and views (reference: Profound and Etsy search-term lists on Mobbin).
+- PM rejected the two side-by-side theme cards (2026-12-24). Proposed: one card, "What’s moving your rating", with bars right or left of the 3.8 average (topic ratings like GetYourGuide, Klook, Tripadvisor on Mobbin). Needs a rating per theme.
+- PM decided (2026-12-24): "Recommended action" is a badge, with no AI icon.
+- PM rejected the diverging graph and alarming copy such as "costing you" (2026-12-24). Proposed: "What customers say" as three calm tiles (theme, plain verdict, review count), each opening sample reviews in chat (topic tiles like Tripadvisor on Mobbin).
+- PM decided (2026-12-24): the theme card is just keyword mentions, kept simple. No scores, verdicts or graph.
+- PM decided (2026-12-24): the "Recommended action" badge uses `warning-subtle #fff8ed`, and its link CTA sits on the same line as the sentence.
+- PM asked about using the empty half of the rating card (2026-12-24). Proposed: listings opt-in there (six platforms, one link); after replies are posted the recommended action becomes a review request.
+- PM decided (2026-12-24): no listings beside the rating for now. Proposed: reply rate there (72%, 105 waiting, sample data); listings opt-in returns as the step after replies are posted.
+- PM asked to try (2026-12-24): keyword mentions without backgrounds, dotted underline, and a Mixpanel-style tooltip explaining each. Clicking still shows sample reviews.
+- PM decided (2026-12-24): suggestion pills are back, below the input, tied to what the page says. Proposed wording: "When is the wait worst?", "How do I get to 4.0?", "What do customers love?".
+- PM asked to try (2026-12-24): total reviews as a third metric beside rating and reply rate (375, 23 new in 30 days; sample data).
+- PM asked (2026-12-24): the underlined "Add them to my description" link sits under the search list.
+- Proposed copy (2026-12-24): "Reply to customers who mentioned the weekend wait." with the link "Review 4 drafts".
+- PM feedback (2026-12-24): the recommended action needs enough context to earn a click. Proposed: "4 customers haven’t heard back from you." + "They left 2–3★ about the weekend wait. Their replies are written, you just approve." + "Check the replies".
+- Another angle (2026-12-24, Proposed): show the work instead of describing it. "Priya waited 25 minutes. Here’s your reply." with a preview of the draft and "See all 4 replies".
+
+## Recommended action across scenarios (2026-12-24)
+- PM decided: the card must fit any context, for example all reviews replied (then listings), already listed everywhere (then get more reviews), many recent negative reviews (then feedback forms).
+- Proposed shape: badge, one fact as the headline, one link CTA, one grey strip showing what is ready. File: `prototype/action-states.html`.
+- Proposed order when several apply: unreplied reviews, many recent low reviews, not listed everywhere, get more reviews. Only one shows at a time.
+- PM rejected the grey-strip version (2026-12-24). Proposed: a small picture on the left, then badge, title with link, and one line (reference: ManyChat "Best things to do next" on Mobbin).
+- PM rejected the picture cards too (2026-12-24). Proposed instead (prototype/action-approaches.html): (a) the action finishes the greeting sentence, (b) a strip attached to the chat input, (c) an assistant message with the draft and "Post reply". None chosen yet.
+- PM decided (2026-12-24): the recommended action says what the user needs to do, not the review and reply. Example case: get more reviews to reach a goal. Proposed design: "Get 75 more 5-star reviews to reach 4.0." with a track 3.6, 3.8, 4.0 and "Send review request". The 4.0 goal is assumed.
+- PM decided (2026-12-24): no progress bar on the recommended action card.
+- PM asked (2026-12-24): more keywords on the mentions card, then a horizontal divider and a link that fits it. Proposed link: "Turn what they love into a post".
+- PM decided (2026-12-24): no link on the mentions card.
+- PM decided (2026-12-24): the "Recommended action" badge has black text and icon on warning-subtle, not the warning colour.
+- PM decided (2026-12-24): tooltip terms use a dashed underline, grey and slightly below the text (PM reference image), not a fine dotted one.
+- PM decided (2026-12-24): in this scenario the recommended action is to update the business description with "Our weekend morning hours are busy, consider reaching out via call before visiting." (replaces the 75 five-star reviews goal). Proposed card copy: "Tell visitors to call ahead on weekend mornings." + "Update description".
+- PM: "Tell visitors to call ahead..." was not clear (2026-12-24). Proposed: "Let customers know your weekend mornings are busy."
