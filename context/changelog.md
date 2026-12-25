@@ -3,6 +3,7 @@
 One line per session that changes the project or this folder. Newest at the top.
 Format: `YYYY-MM-DD — agent/person — what changed — context files touched`
 
+- 2026-12-25 — Claude — added package.json so `npm run dev` serves the prototypes on port 4321 (PM); committed the deletion of prototype/codex-first-visit.html found in the working tree (recoverable from f994657) — architecture.md, changelog.md
 - 2026-12-24 — Claude — wow.html: "Update description" uses the north-east arrow icon the PM supplied — changelog.md
 - 2026-12-24 — Claude — wow.html: recommendation sentence made clearer (PM) — dashboard.md, changelog.md
 - 2026-12-24 — Claude — wow.html: recommended action is now a description update about busy weekend mornings (PM) — dashboard.md, changelog.md

@@ -4,7 +4,7 @@
 
 ## Known
 
-- Design prototype (not product code): `prototype/index.html`, `first-look.html`, `performance.html`, `v1.html`, `first-visit.html`, `codex-first-visit.html` (copy of a page the PM made in Codex, self-contained) (static HTML with inline CSS and JS, no build) + `prototype/assets/` (sidebar and top nav icons from Figma "Reviews Sidebar"; `quick-request.svg`). Serve with `python3 -m http.server 4321 --bind 127.0.0.1 --directory prototype` from the project folder. The desktop app's preview server can't read the Downloads folder, so start it from a shell.
+- Design prototype (not product code): `prototype/index.html`, `first-look.html`, `performance.html`, `v1.html`, `first-visit.html` (static HTML with inline CSS and JS, no build) + `prototype/assets/` (sidebar and top nav icons from Figma "Reviews Sidebar"; `quick-request.svg`). Serve with `npm run dev` (root `package.json`, added at the PM's request only to start this server; no dependencies), which runs `python3 -m http.server 4321 --bind 127.0.0.1 --directory prototype` from the project folder. The desktop app's preview server can't read the Downloads folder, so start it from a shell.
 - Design tokens come from the Figma libraries "Design System - Web" (colour variables and the `Border-AI` / `Icon-AI` styles).
 
 - Product: SocialPilot **Reviews + Listings**, a module inside the SocialPilot app (top tabs: "SocialPilot" | "Reviews + Listings").
