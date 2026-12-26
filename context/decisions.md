@@ -2,6 +2,42 @@
 
 Add new entries at the top. Format: date, decision, who decided, why. Record reversals here too; don't delete old entries.
 
+## 2026-12-25: the recommended action is the weekend survey
+- **Decided by:** PM
+- **Decision:** keep the survey action with "Preview survey" on `index.html`. Later the same day the PM asked for clearer wording and removed "Not now".
+- **Replaces:** the "add a line to your description" version (still option E in the card options artifact).
+- **Not settled:** whether the product can send surveys (open-questions.md). The two questions in the preview are Proposed samples.
+
+## 2026-12-25: wow-icons.html is the main version for now
+- **Decided by:** PM
+- **Decision:** keep `prototype/wow-icons.html` as the main page; all other versions move to `prototype/versions/`. Later the same day it was renamed to `prototype/index.html`, so there is one file. The PM then moved it to the project root.
+- **Changes:** `wow.html` was to be kept as it was; it is still unchanged in content, only moved.
+
+## 2026-12-25: Recommended action card is one row (option A)
+- **Decided by:** PM
+- **Decision:** on `wow-icons.html`, the card is one row: icon, one clear instruction, "Not now", then a white outlined pill.
+- **Why:** two lines were not needed; say plainly what to do.
+
+## 2026-12-25: Recommended action is a pill, not a primary button
+- **Decided by:** PM
+- **Decision:** on `wow-icons.html`, "Update description" is a pill; "Not now" stays black text.
+- **Reverses:** the primary button entry below, same day.
+
+## 2026-12-25: Recommended action uses a primary button
+- **Decided by:** PM
+- **Decision:** on `wow-icons.html`, "Update description" is the design system's primary (solid) button; "Not now" is black text beside it.
+- **Reverses:** "link actions, not filled buttons" for this action only. Other actions are unchanged.
+
+## 2026-12-25: Design system colours and font sizes only
+- **Decided by:** PM
+- **Decision:** prototypes use the SocialPilot design system's colours and type sizes; nothing invented. Applied to `prototype/wow-icons.html`; other pages not updated.
+- **Reverses:** the darker green and amber used for the side notes on wow-icons.html.
+
+## 2026-12-25: Always use Material icons
+- **Decided by:** PM
+- **Decision:** icons come from Material Design. Recorded as a working rule in AGENTS.md §5.
+- **Why:** not stated by the PM.
+
 ## 2026-12-23: Tasks move to the bottom (perspective shift)
 - **Decided by:** PM
 - **Decision:** show what is happening first (locations overview, what customers keep mentioning) and put the tasks below it, above the chat. Applied to `first-visit.html`.
@@ -73,3 +109,16 @@ Add new entries at the top. Format: date, decision, who decided, why. Record rev
 - **Decided by:** PM
 - **Decision:** the dashboard must help users (1) understand what is happening with their locations, (2) know their to-dos after connecting GBP and Facebook, and (3) find their way around the product.
 - **Why:** trial users get no value from a dashboard that is only a set of metrics, and conversion is very low (2.27%).
+
+## 2026-12-26: Keep "mentions" and "Recommended action" as separate cards, for now
+
+- **Decided by:** PM ("for now let's just keep this version", with a screenshot of the current `index.html`).
+- **Decision:** the dashboard stays as it is: "What customers keep mentioning" and the "Recommended action" card (survey) remain separate. None of the combined options (A to H, or `action-in-mentions.html`) goes on the dashboard for now.
+- **Why:** not stated.
+
+## 2026-12-26: Prototypes keep Source Sans 3
+
+- **Decided by:** PM ("Keep Source Sans 3").
+- **Decision:** the dashboard prototypes stay on Source Sans 3, although the design system names Source Sans Pro. Sizes and line heights still follow the design system scale.
+- **Why:** not stated. (Source Sans 3 is the newer release of Source Sans Pro.)
+

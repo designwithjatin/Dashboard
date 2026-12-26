@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Reviews dashboard: story</title>
+<title>Reviews dashboard: insight cards</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
@@ -244,72 +244,27 @@ main .page .lead{margin-bottom:24px}
 .terms b{margin:0}
 .terms li{gap:6px;padding:4px 8px}
 .score{gap:12px 24px}
-/* story: rating, one recommendation, then the evidence */
-h1{margin-bottom:12px}
-.hero,.pair,.reach,.next-step{background:#fff;border-radius:8px}
-.hero{display:grid;grid-template-columns:220px 1fr}
-.now{padding:18px 24px;border-right:1px solid #f2f2f2;display:flex;flex-direction:column;justify-content:center;gap:8px}
-.now .num-row strong{font-weight:400;font-size:48px;line-height:52px}
-.page .now p{margin:0;font-size:13px;color:var(--ink3)}
-.why{padding:18px 28px;display:flex;align-items:center}
-.page .why h2{margin:0;font-size:19px;line-height:27px;font-weight:400;text-wrap:pretty}
-.next-step{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:24px;margin-top:12px;padding:14px 24px}
-.next-step .tag{grid-column:1}
-.next-step .go-cta{grid-column:2;grid-row:1/3}
-.tag{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink3)}
-.tag svg{width:14px;height:14px;fill:url(#aig)}
-.page .next-step p{grid-column:1;margin:4px 0 0;font-size:15px}
-.go-cta{font-size:15px}.go-cta:hover{text-decoration:underline}
-.page .sec{margin:20px 0 8px;font-size:13px;line-height:18px;font-weight:400;color:var(--ink3)}
-.pair{display:grid;grid-template-columns:1fr 1fr}
-.col{padding:14px 24px;display:flex;flex-direction:column;min-width:0}
-.col+.col{border-left:1px solid #f2f2f2}
-.page .col .line{margin:0 0 14px;font-size:15px}
-.col .bars{font-size:13px;color:var(--ink2)}
-.col .ask{margin-top:auto;padding-top:12px}
-.col .terms{display:block}
-.col .terms li{flex-direction:row;justify-content:space-between;align-items:center;padding:4px 0;text-align:left}
-.col .terms li+li{border-left:0;border-top:1px solid #f2f2f2}
-.col .terms span{font-size:13px;color:var(--ink2)}
-.reach{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 24px}
-.page .reach p{margin:0;font-size:15px;flex:1;min-width:200px}
-.reach .ask{margin:0;align-self:center}
-@media (max-width:760px){.hero,.pair{grid-template-columns:1fr}.now{border-right:0;border-bottom:1px solid #f2f2f2}.col+.col{border-left:0;border-top:1px solid #f2f2f2}}
-/* fit above the chat box */
-.now{padding:12px 24px;gap:4px}
-.now .num-row strong{font-size:40px;line-height:44px}
-.next-step{margin-top:8px;padding:12px 24px}
-.page .sec{margin:14px 0 6px}
-.col{padding:12px 24px}
-.page .col .line{margin-bottom:10px}
-.col .ask{padding-top:8px}
-.reach{padding:10px 24px}
-/* the story sentence sits with the greeting; the rating card is one row */
-h1{margin-bottom:4px}
-main .page .lead{margin:0 0 16px}
-.hero{display:block}
-.now{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:8px 20px;border:0;padding:14px 24px}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="aig" gradientUnits="userSpaceOnUse" x1="19.9063" y1="4.51286" x2="7.86775" y2="16.5391"><stop stop-color="#0F67EA"/><stop offset="0.32" stop-color="#FFCB00"/><stop offset="1" stop-color="#D97F02"/></linearGradient><symbol id="sp" viewBox="0 0 24 24"><path d="M19.857 13.5834C14.6412 13.5834 10.4285 9.35181 10.4285 4.15012C10.4285 9.35181 6.19905 13.5834 1 13.5834C6.19905 13.5834 10.4285 17.7983 10.4285 23C10.4285 17.7983 14.6412 13.5834 19.857 13.5834Z"/><path d="M23 5.71665C20.3921 5.71665 18.2857 3.60085 18.2857 1C18.2857 3.60085 16.171 5.71665 13.5715 5.71665C16.171 5.71665 18.2857 7.82409 18.2857 10.4249C18.2857 7.82409 20.3921 5.71665 23 5.71665Z"/></symbol></svg>
 
 <nav class="side" aria-label="Product">
-  <div class="brandrow"><img src="assets/logo.svg" alt="SocialPilot"><img class="word" src="assets/wordmark.svg" alt="" width="91" height="15"></div>
-  <a class="on" href="#" aria-current="page"><img src="assets/dashboard.svg" alt=""><span>Dashboard</span></a>
-  <a href="#"><img src="assets/location-details.svg" alt=""><span>Location Details</span></a>
-  <a href="#"><img src="assets/publishers.svg" alt=""><span>Listing Publishers</span></a>
-  <a href="#"><img src="assets/reputation.svg" alt=""><span>Reputation</span></a>
+  <div class="brandrow"><img src="../assets/logo.svg" alt="SocialPilot"><img class="word" src="../assets/wordmark.svg" alt="" width="91" height="15"></div>
+  <a class="on" href="#" aria-current="page"><img src="../assets/dashboard.svg" alt=""><span>Dashboard</span></a>
+  <a href="#"><img src="../assets/location-details.svg" alt=""><span>Location Details</span></a>
+  <a href="#"><img src="../assets/publishers.svg" alt=""><span>Listing Publishers</span></a>
+  <a href="#"><img src="../assets/reputation.svg" alt=""><span>Reputation</span></a>
   <hr>
-  <a href="#" class="lib"><img src="assets/library.svg" alt=""><span>Library</span></a>
-  <a href="#"><img src="assets/automate.svg" alt=""><span>Automate Replies</span></a>
-  <a href="#"><img src="assets/reports.svg" alt=""><span>Reports</span></a>
-  <a href="#"><img src="assets/locations.svg" alt=""><span>Locations</span></a>
+  <a href="#" class="lib"><img src="../assets/library.svg" alt=""><span>Library</span></a>
+  <a href="#"><img src="../assets/automate.svg" alt=""><span>Automate Replies</span></a>
+  <a href="#"><img src="../assets/reports.svg" alt=""><span>Reports</span></a>
+  <a href="#"><img src="../assets/locations.svg" alt=""><span>Locations</span></a>
   <hr>
-  <a href="#"><img src="assets/setup.svg" alt=""><span>Setup</span></a>
+  <a href="#"><img src="../assets/setup.svg" alt=""><span>Setup</span></a>
   <div class="grow"></div>
   <hr>
-  <a href="#"><img src="assets/call.svg" alt=""><span>Schedule a Call</span></a>
+  <a href="#"><img src="../assets/call.svg" alt=""><span>Schedule a Call</span></a>
 </nav>
 
 <main>
@@ -317,60 +272,53 @@ main .page .lead{margin:0 0 16px}
     <div class="tabs">
       <div class="t"><span>SocialPilot</span><span class="cur">Reviews</span></div>
       <div class="acts">
-        <button class="link" data-open><img src="assets/quick-request.svg" alt="" width="20" height="20">Quick Request</button><i></i>
-        <button class="ib" aria-label="Notifications"><img src="assets/bell.svg" alt=""></button>
-        <button class="ib" aria-label="What's new"><img src="assets/whatsnew.svg" alt=""></button>
-        <button class="ib" aria-label="Profile"><img src="assets/profile.svg" alt=""></button>
+        <button class="link" data-open><img src="../assets/quick-request.svg" alt="" width="20" height="20">Quick Request</button><i></i>
+        <button class="ib" aria-label="Notifications"><img src="../assets/bell.svg" alt=""></button>
+        <button class="ib" aria-label="What's new"><img src="../assets/whatsnew.svg" alt=""></button>
+        <button class="ib" aria-label="Profile"><img src="../assets/profile.svg" alt=""></button>
         <i></i><button class="link hide">Request New Feature</button>
       </div>
     </div>
     <div class="crumbs">
-      <button class="pill"><img src="assets/brand.png" alt="">Third Wave Coffee<img src="assets/caret.svg" alt=""></button>
-      <img class="chev" src="assets/chevron.svg" alt="">
-      <button class="pill"><img src="assets/pin.svg" alt="">TWC Jaipur<img src="assets/caret.svg" alt=""></button>
-      <img class="chev" src="assets/chevron.svg" alt="">
+      <button class="pill"><img src="../assets/brand.png" alt="">Third Wave Coffee<img src="../assets/caret.svg" alt=""></button>
+      <img class="chev" src="../assets/chevron.svg" alt="">
+      <button class="pill"><img src="../assets/pin.svg" alt="">TWC Jaipur<img src="../assets/caret.svg" alt=""></button>
+      <img class="chev" src="../assets/chevron.svg" alt="">
       <span>Dashboard</span>
-      <img class="help" src="assets/help.svg" alt="Help" width="24" height="24">
+      <img class="help" src="../assets/help.svg" alt="Help" width="24" height="24">
     </div>
   </header>
 
   <div class="page">
     <h1><svg aria-hidden="true"><use href="#sp"/></svg>Hey Sarah,</h1>
     <p class="lead">People love your coffee, but your weekend wait is pulling your rating down.</p>
-    <section class="hero" aria-label="Your rating">
-      <div class="now">
-        <div class="num-row"><strong>3.8</strong><span class="trend ok" role="img" aria-label="Up 6% in six months, from 3.6" title="Up from 3.6 six months ago"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>6%</span></div>
-        <div class="stars" role="img" aria-label="3.8 out of 5 stars"><span class="off"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span><span class="fill" style="width:91px"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span></div>
-        <p>Google rating, 375 reviews</p>
-      </div>
-    </section>
-
-    <section class="next-step" aria-label="Recommended next">
-      <span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sp"/></svg>Recommended next</span>
-      <p>Ask your recent customers for a review. 16 more 5-star reviews lift you to 3.85.</p>
-      <button class="link go-cta" data-do="request">Send review request →</button>
-    </section>
-
-    <h3 class="sec">How people find you, and what they do</h3>
-    <section class="pair">
-      <div class="col">
-        <p class="line">4,800 people saw you on Google in 30 days. 620 did something.</p>
-        <div class="bars"><span>Website</span><i style="--w:100%" aria-hidden="true"></i><b>318</b><span>Directions</span><i style="--w:67%" aria-hidden="true"></i><b>214</b><span>Calls</span><i style="--w:28%" aria-hidden="true"></i><b>88</b></div>
-        <button class="link ask" data-prompt="Which days do people ask for directions?"><img src="assets/ai-outline.svg" alt="" width="14" height="14"><span>Which days do people ask for directions?</span></button>
-      </div>
-      <div class="col">
-        <p class="line">These searches bring people to you.</p>
-        <ul class="terms"><li><span>“cafe near me”</span><b>2.1k views</b></li><li><span>“cold brew jaipur”</span><b>1.2k views</b></li><li><span>“third wave coffee”</span><b>900 views</b></li></ul>
-        <button class="link ask" data-describe><img src="assets/ai-outline.svg" alt="" width="14" height="14"><span>Add them to my description</span></button>
-      </div>
-    </section>
-
-    <h3 class="sec">Where else you can be found</h3>
-    <section class="reach">
-      <div class="plats"><button class="plat" data-add="Google Business Profile" aria-label="Opt in to Google Business Profile" title="Google Business Profile"><img src="assets/platforms/google.svg" alt=""></button><button class="plat" data-add="Google Maps" aria-label="Opt in to Google Maps" title="Google Maps"><img src="assets/platforms/google-maps.svg" alt=""></button><button class="plat" data-add="Google Assistant" aria-label="Opt in to Google Assistant" title="Google Assistant"><img src="assets/platforms/google-assistant.svg" alt=""></button><button class="plat" data-add="Waze" aria-label="Opt in to Waze" title="Waze"><img src="assets/platforms/waze.svg" alt=""></button><button class="plat" data-add="Gemini" aria-label="Opt in to Gemini" title="Gemini"><img src="assets/platforms/gemini.svg" alt=""></button><button class="plat" data-add="Facebook" aria-label="Opt in to Facebook" title="Facebook"><img src="assets/platforms/facebook.svg" alt=""></button></div>
-      <p>Opt in to 6 platforms to get found in more places.</p>
-      <button class="link ask" data-addall><img src="assets/ai-outline.svg" alt="" width="14" height="14"><span>Opt in to all 6</span></button>
-    </section>
+    <div class="cards">
+      <article class="ic" data-card="actions" aria-label="Last 30 days on Google">
+        <header><span>Last 30 days on Google</span><span class="head"><button class="more" aria-label="Options for Last 30 days on Google" aria-expanded="false">⋯</button><span class="menu" hidden><button data-remove>Remove from dashboard</button></span></span></header>
+        <h2>4,800 people saw you. 620 did something about it.</h2>
+        <div class="viz"><div class="bars"><span>Website</span><i style="--w:100%" aria-hidden="true"></i><b>318</b><span>Directions</span><i style="--w:67%" aria-hidden="true"></i><b>214</b><span>Calls</span><i style="--w:28%" aria-hidden="true"></i><b>88</b></div></div>
+        <button class="link ask" data-prompt="Which days do people ask for directions?"><img src="../assets/ai-outline.svg" alt="" width="14" height="14"><span>Which days do people ask for directions?</span></button>
+      </article>
+      <article class="ic" data-card="search" aria-label="How people find you">
+        <header><span>How people find you</span><span class="head"><button class="more" aria-label="Options for How people find you" aria-expanded="false">⋯</button><span class="menu" hidden><button data-remove>Remove from dashboard</button></span></span></header>
+        <h2>These searches bring people to you.</h2>
+        <div class="viz"><ul class="terms"><li><span>“cafe near me”</span><b>2.1k views</b></li><li><span>“cold brew jaipur”</span><b>1.2k views</b></li><li><span>“third wave coffee”</span><b>900 views</b></li></ul></div>
+        <button class="link ask" data-describe><img src="../assets/ai-outline.svg" alt="" width="14" height="14"><span>Add them to my description</span></button>
+      </article>
+      <article class="ic" data-card="places" aria-label="Where people can find you">
+        <header><span>Where people can find you</span><span class="head"><button class="more" aria-label="Options for Where people can find you" aria-expanded="false">⋯</button><span class="menu" hidden><button data-remove>Remove from dashboard</button></span></span></header>
+        <h2>Opt in to 6 platforms to get found in more places.</h2>
+        <div class="viz"><div class="plats"><button class="plat" data-add="Google Business Profile" aria-label="Opt in to Google Business Profile" title="Google Business Profile"><img src="../assets/platforms/google.svg" alt=""></button><button class="plat" data-add="Google Maps" aria-label="Opt in to Google Maps" title="Google Maps"><img src="../assets/platforms/google-maps.svg" alt=""></button><button class="plat" data-add="Google Assistant" aria-label="Opt in to Google Assistant" title="Google Assistant"><img src="../assets/platforms/google-assistant.svg" alt=""></button><button class="plat" data-add="Waze" aria-label="Opt in to Waze" title="Waze"><img src="../assets/platforms/waze.svg" alt=""></button><button class="plat" data-add="Gemini" aria-label="Opt in to Gemini" title="Gemini"><img src="../assets/platforms/gemini.svg" alt=""></button><button class="plat" data-add="Facebook" aria-label="Opt in to Facebook" title="Facebook"><img src="../assets/platforms/facebook.svg" alt=""></button></div></div>
+        <button class="link ask" data-addall><img src="../assets/ai-outline.svg" alt="" width="14" height="14"><span>Opt in to all 6</span></button>
+      </article>
+      <article class="ic" data-card="rating" aria-label="Rating">
+        <header><span>Rating</span><span class="head"><button class="more" aria-label="Options for Rating" aria-expanded="false">⋯</button><span class="menu" hidden><button data-remove>Remove from dashboard</button></span></span></header>
+        <h2>16 more 5-star reviews lift you to 3.85.</h2>
+        <div class="viz"><div class="score"><div class="stars" role="img" aria-label="3.8 out of 5 stars"><span class="off"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span><span class="fill" style="width:91px"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span></div><div class="num-row"><strong>3.8</strong><span class="trend ok" role="img" aria-label="Up 6% in six months, from 3.6" title="Up from 3.6 six months ago"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>6%</span></div></div></div>
+        <button class="link ask" data-do="request"><img src="../assets/ai-outline.svg" alt="" width="14" height="14"><span>Get more reviews</span></button>
+      </article>
+    </div>
+    <button class="link restore" hidden></button>
     <div id="thread" aria-live="polite"></div>
   </div>
 </main>

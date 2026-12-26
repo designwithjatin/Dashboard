@@ -129,7 +129,9 @@ Raised by the PM after reviewing `first-visit.html`. These are needs, not finish
 
 ## Prototypes (current state, 2026-12-23)
 
-All in `prototype/`, sample data only, one location (TWC Jaipur), for a trial user who finished onboarding and connected. Which page goes forward is **not decided**.
+**[PM, 2026-12-25]** `index.html` in the project root (renamed from `wow-icons.html`; older notes use that name) is the main version for now; every other version, including the pages in the table below, is in `prototype/versions/`.
+
+Sample data only, one location (TWC Jaipur), for a trial user who finished onboarding and connected. Which page goes forward is **not decided**.
 
 | Page | What it is for | Order, top to bottom |
 |---|---|---|
@@ -228,3 +230,57 @@ All in `prototype/`, sample data only, one location (TWC Jaipur), for a trial us
 - PM decided (2026-12-24): tooltip terms use a dashed underline, grey and slightly below the text (PM reference image), not a fine dotted one.
 - PM decided (2026-12-24): in this scenario the recommended action is to update the business description with "Our weekend morning hours are busy, consider reaching out via call before visiting." (replaces the 75 five-star reviews goal). Proposed card copy: "Tell visitors to call ahead on weekend mornings." + "Update description".
 - PM: "Tell visitors to call ahead..." was not clear (2026-12-24). Proposed: "Let customers know your weekend mornings are busy."
+- Decided by the PM (2026-12-25): the "Update description" CTA has no icon (replaces the north-east arrow).
+- PM asked (2026-12-25): a second version, `prototype/wow-icons.html`, with an icon before each card title (reference: Spark mail section headers). `wow.html` is kept unchanged. Proposed: outline icons, one colour per title, no blue. Which version goes forward is not decided.
+- PM asked to try (2026-12-25): the title icons in `wow-icons.html` in grey instead of one colour each.
+- PM (2026-12-25), `wow-icons.html`: the top metrics card needs no title icons; try the numbers on top and the titles below. Other cards keep their grey icons.
+- PM asked to try (2026-12-25), `wow-icons.html` only: section titles in 12px semibold grey. This is a trial exception to the all-regular-weight rule.
+- PM asked to try (2026-12-25), `wow-icons.html`: short coloured notes beside the numbers, "+23 this month" (green) and "105 waiting" (amber), from a PM reference image. Sample data. "This month" replaces "in 30 days" in the wording; which period the product can report is not checked.
+- PM (2026-12-25), `wow-icons.html`: the "How people find you" title uses a magnifier instead of the eye, and the keyword rows have no icons.
+- PM (2026-12-25), `wow-icons.html`: section-title icons are Material Design (Material Symbols Rounded, outlined: search, forum), replacing hand-drawn ones.
+- PM (2026-12-25), `wow-icons.html`: the recommendation CTA sits below the sentence (replaces "same line") and there is a "Not now" option. Proposed: "Not now" is a grey link that hides the card and offers Undo; what shows next, and when it returns, is not decided.
+- PM asked to try (2026-12-25), `wow-icons.html`: a simple card or metric that asks the user to pay attention to the weekend wait, separate from the recommended action (which stays). Proposed: "Needs your attention", 2.6★ average for reviews mentioning the wait against 3.8★ overall, link "See the 38 reviews". Sample data.
+- PM rejected the 2.6★ "Needs your attention" card (2026-12-25). Proposed instead: three person icons with one highlighted, "1 in 3 unhappy customers mention your weekend wait.", link "See what they said". Sample data; needs the product to know which low reviews mention a theme.
+- PM (2026-12-25): don't state that something needs attention; mark it so the user feels it is also worth considering. Proposed: no separate card; an amber dot on "Weekend wait" (PM: the underline stays grey, only the dot is orange), with "1 in 3 unhappy customers bring it up" in its tooltip (sample data).
+- PM (2026-12-25): `wow-icons.html` looked crowded. Proposed: 16px by 24px card padding, 16px between cards, more room between rows, all from the design system spacing scale.
+- PM (2026-12-25), `wow-icons.html`: "Update description" is a primary button and "Not now" is black text.
+- PM (2026-12-25): the roomier `wow-icons.html` spacing was too much. Proposed: 8px between cards, 16px by 24px card padding, 4px rows.
+- PM (2026-12-25): the search card felt off. Proposed fix in `wow-icons.html`: icons sit in a left gutter and all text (title, search terms, link, mention words) starts on one edge.
+- PM (2026-12-25), `wow-icons.html`: "Update description" is a pill instead of a primary button. PM confirmed the look (2026-12-25): the grey suggestion-pill style (32px, AI icon, black text) on `#f2f2f2`, not blue.
+- PM (2026-12-25): left alignment still slightly off. Proposed, replacing the previous fix: all card text starts 48px from the card edge, and title and link icons hang in that margin.
+- PM (2026-12-25): everything in a card, icons included, starts on the same 24px edge. No indented text column or icons in the margin.
+- PM (2026-12-25), `wow-icons.html`: a `#f2f2f2` divider sits under each section title.
+- PM (2026-12-25), `wow-icons.html`: section titles are 14px regular (replaces 12px semibold).
+- Proposed (2026-12-25): four redesigns of the recommended action card (A one row, B says why, C shows the suggested description line first, D matches the other section cards), in `prototype/action-options.html` and https://claude.ai/artifact/Y6rATpDyJK7Fd2LSv3i22C. None chosen yet. The "38 reviews" figure is sample data.
+- PM (2026-12-25): the recommended action on `wow-icons.html` is option A: one row, one sentence saying exactly what to add to the description, white outlined pill, "Not now" beside it. Replaces the badge and three-line layout.
+- PM (2026-12-25): "for now" the reply rate on `wow-icons.html` is 100% (sample data). Proposed: "105 waiting" becomes "All replied" in green.
+- Proposed (2026-12-25): option E added to the card options: D's title and divider, with the buttons at the bottom. A is still the one on the dashboard.
+- Proposed (2026-12-25): option F added to the card options: like E, with "Recommended action" as a badge with 4px corners instead of a title and divider.
+- PM (2026-12-25): trying option E on `wow-icons.html` ("just want to check"), replacing A for now: title and divider like the other cards, one sentence, buttons at the bottom. Not yet a final choice.
+- PM (2026-12-25): "All replied" on `wow-icons.html` is grey (`#777a80`), not green.
+- PM (2026-12-25): "Weekend wait" (the marked mention) comes first in "What customers keep mentioning".
+- PM (2026-12-25): the outlined pill on `wow-icons.html` uses border secondary `#F2F2F2`, not `#D8D8D8`.
+- PM (2026-12-25): "Not now" on `wow-icons.html` is an underlined black link, like "Add them to my description". Kept at 14px to sit with the pill.
+- PM (2026-12-25): keep the current card (option E with the `#F2F2F2` pill and underlined "Not now") in the options artifact; "we'll come back to it".
+- PM (2026-12-25), trying: the big numbers on `wow-icons.html` are 18/22 instead of 24/28.
+- PM (2026-12-25): section titles and their icons on `wow-icons.html` use text icon primary `#18181A`, not grey.
+- PM (2026-12-25): less space between the big numbers and their labels on `wow-icons.html`.
+- PM (2026-12-25): "How people find you" uses the Material globe icon (`language`), not search.
+- PM (2026-12-25): section title icons on `wow-icons.html` are grey (text icon secondary `#5F6166`); title text stays `#18181A`.
+- PM (2026-12-25), kept: the recommended action on `index.html` is "Measure weekend pickup waits with a two-question survey." with "Preview survey". The earlier description version is option E in the card options artifact. Proposed (sample only): the two questions are how long the pickup wait was, and which day and time they visited.
+- PM (2026-12-25): keyword bars on `index.html` are grey `#777A80` on a light `#F2F2F2` track, with full view counts (2,100).
+- PM (2026-12-25): the survey card line must say what is happening, compactly, and needs no "Not now" (replaces the earlier "Not now" points) since it is a preview. Proposed wording on `index.html`: "38 reviews mention a weekend wait. Find out how long with a 2-question survey."
+- PM (2026-12-25): the three metrics on `index.html` have a hover state with an "Ask AI" button that asks about that metric in the chat (sample answers, Proposed). "Preview survey" carries the internal link arrow the PM supplied earlier, in place of the AI icon (placement Proposed).
+- PM (2026-12-25): "Find out how long with a 2-question survey." did not work. Proposed replacement: "38 reviews mention a weekend wait. Ask customers how long they waited."
+- PM (2026-12-26): asked for another wording. Proposed: "38 reviews mention a weekend wait. Do you know how long people wait?"
+- PM (2026-12-26): improve the suggestion chips. Proposed: "Why am I at 3.8★?", "Get me to 4.0★", "Get me found in more searches" (sample answers).
+- PM (2026-12-26): the card must plainly tell the user to use the survey. Proposed: "38 reviews mention a weekend wait. Send customers a 2-question survey to learn how long they wait."
+- PM (2026-12-26): the suggestion chips say "rating" instead of using a star: "Why is my rating 3.8?", "Get me to a 4.0 rating".
+- PM (2026-12-26): use the PM's own chips: "What’s affecting my rating?", "How can more people find me?", "Help me get more reviews". Replaces the number-led set.
+- PM (2026-12-26): card wording on `index.html` is "38 reviews mention a weekend wait. Send customers a 2-question survey to learn more." (second sentence written by the PM).
+- PM (2026-12-26): keep `index.html` as is and try a version with the suggested action inside a keywords card. Proposed: `prototype/versions/action-in-mentions.html`, with the survey action under "What customers keep mentioning" (the PM confirmed on 2026-12-26 that this is the card they meant; which version becomes main is not decided).
+- PM (2026-12-26): the combined card looked too crowded. Proposed: in `action-in-mentions.html`, one row (sentence left, "Preview survey" right), no divider under the keywords, more space above, sentence at 14px.
+- PM (2026-12-26): try the suggested action as part of the metric itself, so the story reads "here's what people say, here's what you can do". Proposed: five versions of the mentions card (A opens from the keyword, B on the metric row, C two sides, D one number leads, E popover) in the private artifact "Mentions card with action options" (https://claude.ai/artifact/CEo4FGQt1Ejt6GW8edTTLE); local copy `prototype/versions/mentions-action-options.html`. None chosen.
+- PM (2026-12-26): look at Mobbin for inspiration. Proposed: added F (advice inside every metric, after Gorgias), G (one suggested question, after Linktree) and H (wide bars with the action under the flagged one, after Churnkey) to the mentions card options artifact. None chosen.
+- PM (2026-12-26): the "Recommended action" title is a badge (PM pasted the design system spec: medium, subtle, rounded, with icon; 24px, #EDF4FF, 12/16). Kept the lightbulb icon rather than the spec's placeholder info icon, and dropped the divider under this title (my calls).
+- PM (2026-12-26): the search terms under "How people find you" use text/icon secondary (#5F6166).

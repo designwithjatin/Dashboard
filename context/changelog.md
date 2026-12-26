@@ -3,6 +3,78 @@
 One line per session that changes the project or this folder. Newest at the top.
 Format: `YYYY-MM-DD — agent/person — what changed — context files touched`
 
+- 2026-12-26 — Claude — PM kept Source Sans 3 — decisions.md, changelog.md
+- 2026-12-26 — Claude — Search terms now text secondary (PM) — dashboard.md, changelog.md
+- 2026-12-26 — Claude — Recommended action title is now a badge (PM) — dashboard.md, changelog.md
+- 2026-12-26 — Claude — PM kept the current dashboard (separate mentions and recommended action cards) — decisions.md, changelog.md
+- 2026-12-26 — Claude — Mentions card options: added F, G, H from Mobbin patterns (PM) — dashboard.md, changelog.md
+- 2026-12-26 — Claude — New options artifact: five mentions cards with the action inside the metric (PM) — dashboard.md, changelog.md
+- 2026-12-26 — Claude — action-in-mentions.html: less crowded mentions card (PM) — dashboard.md, changelog.md
+- 2026-12-26 — Claude — PM confirmed the mentions card for the combined version — dashboard.md, changelog.md
+- 2026-12-26 — Claude — New version action-in-mentions.html: survey action inside the mentions card; index.html unchanged (PM) — dashboard.md, changelog.md
+- 2026-12-26 — Claude — index.html: the PM's wording on the survey card — dashboard.md, changelog.md
+- 2026-12-26 — Claude — index.html: the PM's three suggestion chips (PM) — dashboard.md, changelog.md
+- 2026-12-26 — Claude — index.html: chips say "rating" instead of a star (PM) — dashboard.md, changelog.md
+- 2026-12-26 — Claude — index.html: survey card now says to send the survey (PM) — dashboard.md, changelog.md
+- 2026-12-26 — Claude — index.html: new suggestion chips tied to page data (PM) — dashboard.md, changelog.md
+- 2026-12-26 — Claude — index.html: another wording for the survey card (PM) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — index.html: reworded the survey card's second sentence (PM) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — index.html: metric hover with Ask AI, link arrow on Preview survey (PM) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — index.html: clearer survey card line, "Not now" removed (PM) — dashboard.md, decisions.md, changelog.md
+- 2026-12-25 — Claude — index.html: keyword bars have a light track and full view counts (PM) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — PM kept the survey version of the recommended action — decisions.md, dashboard.md, changelog.md
+- 2026-12-25 — Claude — index.html: trying a survey version of the recommended action (PM) — dashboard.md, open-questions.md, changelog.md
+- 2026-12-25 — Claude — npm run dev now uses port 3000 (PM) — architecture.md, changelog.md
+- 2026-12-25 — Claude — PM moved index.html to the project root; fixed its image paths and made npm run dev serve the root — architecture.md, dashboard.md, decisions.md, changelog.md
+- 2026-12-25 — Claude — Renamed wow-icons.html to index.html, replacing the redirect (PM) — architecture.md, dashboard.md, decisions.md, changelog.md
+- 2026-12-25 — Claude — Moved all other prototype versions to prototype/versions/; wow-icons.html is the main page and index.html redirects to it (PM) — architecture.md, dashboard.md, decisions.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html: title icons are grey (PM) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html: globe icon on "How people find you" (PM) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html: numbers sit closer to their labels (PM) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html: section titles and icons use text icon primary (PM) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html: trying 18px for the big numbers (PM) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — Card options artifact: option E updated to the dashboard's current version and marked as kept (PM) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html: "Not now" is an underlined link (PM) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html: pill outline uses border secondary (PM) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html: "Weekend wait" moved first in mentions (PM) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html: "All replied" is grey (PM) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html: trying option E for the recommended action (PM) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — Card options artifact: even spacing on option F (PM comment) — changelog.md
+- 2026-12-25 — Claude — Card options artifact: added option F, badge title (PM comment) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — Card options artifact: option E uses the prototype's sentence, second line removed (PM comment) — changelog.md
+- 2026-12-25 — Claude — Card options artifact: added option E, buttons at the bottom (PM comment) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html: sample reply rate set to 100% (PM) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html: recommended action card is now option A, one row (PM) — decisions.md, dashboard.md, changelog.md
+- 2026-12-25 — Claude — Card options artifact: option A is now one line saying what to do (PM comment) — changelog.md
+- 2026-12-25 — Claude — Card options artifact: action pills are white with an outline (PM comment) — changelog.md
+- 2026-12-25 — Claude — Four options for the recommended action card (prototype/action-options.html and a private artifact) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html: section titles are 14px regular (PM) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html: divider under the section titles (PM) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html: everything in the cards starts on one edge, no indent (PM) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html: one left text edge across all cards, icons in the margin (PM) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — PM confirmed the grey pill for "Update description" — dashboard.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html: "Update description" changed from primary button to pill (PM) — decisions.md, dashboard.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html: text in the search and mentions cards aligned to one left edge — dashboard.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html: spacing tightened to a middle ground (PM) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html: "Update description" is now a primary button and "Not now" is black text (PM) — decisions.md, dashboard.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html: more space between and inside cards, using the design system spacing scale (PM: looked crowded) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html moved to design system colours and font sizes; new rule added (PM) — AGENTS.md, decisions.md, components.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html: tooltip side bar for "Weekend wait" now the same orange as its dot (PM) — changelog.md
+- 2026-12-25 — Claude — wow-icons.html: fixed the broken spacing in the "Weekend wait" tooltip — changelog.md
+- 2026-12-25 — Claude — wow-icons.html: "Weekend wait" underline back to grey, dot stays orange (PM) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html: attention card removed; "Weekend wait" is quietly marked in the mentions card (PM) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html: attention card redesigned as "1 in 3 unhappy customers mention your weekend wait" — dashboard.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html: new "Needs your attention" card about the weekend wait (PM asked to try) — dashboard.md, open-questions.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html: recommendation CTA moved below the sentence, with a "Not now" option (PM) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — new rule: always use Material icons (PM) — AGENTS.md, decisions.md, components.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html: the two section-title icons are now Material Symbols Rounded, loaded from Google Fonts (PM) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html: search card title has a magnifier; the magnifiers on each keyword are gone (PM) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html: side notes are now "+23 this month" in green and "105 waiting" in amber (PM reference) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html: section titles set to 12px semibold grey (PM asked to try) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html: top metrics card has no title icons and shows numbers above their titles (PM asked to try) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — wow-icons.html: title icons changed from colours to grey (PM asked to try) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — new prototype/wow-icons.html: copy of wow.html with a coloured icon before each card title (PM asked for a second version) — dashboard.md, changelog.md
+- 2026-12-25 — Claude — wow.html: removed the arrow icon from "Update description" (PM) — dashboard.md, changelog.md
 - 2026-12-25 — Claude — added package.json so `npm run dev` serves the prototypes on port 4321 (PM); committed the deletion of prototype/codex-first-visit.html found in the working tree (recoverable from f994657) — architecture.md, changelog.md
 - 2026-12-24 — Claude — wow.html: "Update description" uses the north-east arrow icon the PM supplied — changelog.md
 - 2026-12-24 — Claude — wow.html: recommendation sentence made clearer (PM) — dashboard.md, changelog.md

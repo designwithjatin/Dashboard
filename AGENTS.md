@@ -73,3 +73,5 @@ Component guidance: `context/components.md`.
 - Don't invent the stack or architecture. If `context/architecture.md` says TBD, check the codebase and fill it in.
 - Analytics: Mixpanel and PostHog are both used. Name the events you rely on (for example `Rv Trial Activated`, `Rv User Upgraded`) and list new events in `context/data-and-metrics.md`.
 - UAT environment: `https://app-uat-review-main.socialpilot.co/`
+- **Icons (decided by the PM, 2026-12-25):** always use Material Design icons (Material Symbols Rounded, outlined; the rating star is filled). Never hand-draw an icon. Exceptions are the product's own icons already in use: sidebar and top nav from Figma "Reviews Sidebar", Quick Request, and the design system's AI icon.
+- **Colours and type (decided by the PM, 2026-12-25):** use only the SocialPilot design system's colours and font sizes; don't introduce your own. Token list: the `socialpilot-design` skill at `~/Downloads/Skills/Design System.md` (from Figma "Design System - Web"). Type sizes: 12/16, 14/18, 16/20, 18/22, 24/28, 32/36, 64/68. If a needed value isn't there, ask.

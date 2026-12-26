@@ -73,3 +73,7 @@ Text and icon warning: `color/text/warning` and `color/icon/warning`, both `#d97
 **Invite task link [PM]:** "Quick Request", the product's feature name (PM also floated "Send Review Request"). It opens the request in the chat for a recipient; nothing sends until confirmed.
 
 **Content width [PM asked, value proposed]:** 960px column (was 720px). **[PM]** the chat input stays at 720px.
+
+**Icon source [PM, 2026-12-25]:** Material Design only (Material Symbols Rounded). Exceptions for existing product and design system icons are listed in AGENTS.md §5.
+
+**Design system mapping [PM rule, 2026-12-25; the mapping choices are Proposed]:** greeting 18/22, lead 16/20, big numbers 24/28, body and links 14/18, labels and helper text 12/16. Trend and "+23" use Success `#5CB85C`; "105 waiting", the keyword dot and tooltip bar use Warning `#D97F02`. The token list has no star colour; `#ffcb00` (from the AI gradient) is kept for stars and the tab underline.

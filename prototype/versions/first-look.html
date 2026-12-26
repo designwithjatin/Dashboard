@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Reviews dashboard: morning brief (draft 2)</title>
+<title>Reviews dashboard: day 1, first look</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
@@ -102,6 +102,51 @@ main .page h1,main .page h2,main .page p,main .page strong,main .page button{fon
 .fine{text-align:center;color:var(--ink3);font-size:12px;margin-top:6px}
 @media (max-width:640px){.tabs .acts .hide,.acts i{display:none}.crumbs{flex-wrap:wrap}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.start{background:#fff;border:1px solid #f2f2f2;border-radius:8px}
+.stats,.themes{display:grid;grid-template-columns:1fr 1fr}
+.stat,.theme{border:0;background:none;text-align:left;cursor:pointer}
+.stat{display:grid;grid-template-columns:1fr auto;align-items:center;padding:16px 20px}
+.stat+.stat{border-left:1px solid var(--soft)}
+.stat strong{font-size:22px;line-height:28px}
+.stat small{grid-column:1;color:var(--ink3);font-size:13px}
+.stat span{grid-column:2;grid-row:1/3;color:var(--ink3);font-size:18px}
+.stat:hover,.theme:hover{background:#f8f9fa}
+.themes>div{padding:16px 12px 12px}
+.page .next{margin:0;font-size:13px;line-height:18px;color:var(--ink3);font-weight:400}
+.page .themes h2{margin:0;font-size:15px;line-height:20px;color:var(--ink);font-weight:400;padding:0 8px 8px}
+.page .next{margin:24px 0 10px}
+.theme{width:100%;display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center;padding:10px 8px;border-radius:6px}
+.theme+.theme{border-top:1px solid var(--soft);border-radius:0}
+.theme span{font-size:15px}
+.theme small{grid-column:1;color:var(--ink3);font-size:13px;margin-top:2px}
+.theme b{grid-column:2;grid-row:1/3;font-weight:400;font-size:13px;min-width:40px;text-align:center;padding:3px 10px;border-radius:40px;background:var(--tint)}
+.theme .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* design system: color/surface success-subtle and danger-subtle */
+.love{--tint:#edffee}.gripe{--tint:#feefed}
+@media (max-width:640px){.themes{grid-template-columns:1fr}}
+.mentions{background:#fff;border:0;border-radius:8px;padding:0 12px 4px;margin-top:12px;container-type:inline-size}
+.page .mentions h2{margin:0;padding:14px 8px 10px;font-size:15px;line-height:20px;color:var(--ink);font-weight:400}
+.mhead,.mention{display:grid;grid-template-columns:minmax(0,1.1fr) 96px 72px minmax(0,1.7fr);column-gap:12px;align-items:center;padding:10px 8px}
+.mhead{font-size:12px;color:var(--ink3);border-top:1px solid var(--soft);padding-block:8px}
+.mhead span:nth-child(3){text-align:center}
+.mention{width:100%;border:0;border-top:1px solid var(--soft);border-radius:0;background:none;text-align:left;cursor:pointer}
+.mention:hover{background:#f8f9fa}
+.mention .name{font-size:14px}
+.count{display:flex;align-items:center;gap:8px}
+.num{font-size:14px;min-width:3ch;font-variant-numeric:tabular-nums}
+.trend{display:flex;align-items:center;gap:2px;font-size:12px;font-variant-numeric:tabular-nums}
+.trend svg{width:12px;height:12px}
+.trend svg,.face svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.trend svg{stroke-width:2.2}
+/* green: good news, red: needs a look; the arrow gives the direction */
+.trend.ok{color:#2e7d32}.trend.bad{color:#c62f15}.trend.flat{color:var(--ink3)}
+.face{justify-self:center;display:flex}
+.face svg{width:20px;height:20px;stroke-width:1.6}
+.mention .say{font-size:13px;line-height:18px;color:var(--ink2)}
+.good .face{color:#2e7d32}.bad .face{color:#c62f15}.mixed .face{color:var(--ink3)}
+@container (max-width:540px){.mhead,.mention{grid-template-columns:minmax(0,1fr) 96px 72px}.mhead .say{display:none}.mention .say{grid-column:1/-1;margin-top:4px}}
+/* Material Design trending_up / trending_down / trending_flat */
+.trend svg{width:14px;height:14px;fill:currentColor;stroke:none}
 /* task cards: no border, surface primary icon tile */
 .tiles .tile{border:0}
 .tiles .tile i{background:#f8f9f8}
@@ -115,21 +160,21 @@ main .page h1,main .page h2,main .page p,main .page strong,main .page button{fon
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="aig" gradientUnits="userSpaceOnUse" x1="19.9063" y1="4.51286" x2="7.86775" y2="16.5391"><stop stop-color="#0F67EA"/><stop offset="0.32" stop-color="#FFCB00"/><stop offset="1" stop-color="#D97F02"/></linearGradient><symbol id="sp" viewBox="0 0 24 24"><path d="M19.857 13.5834C14.6412 13.5834 10.4285 9.35181 10.4285 4.15012C10.4285 9.35181 6.19905 13.5834 1 13.5834C6.19905 13.5834 10.4285 17.7983 10.4285 23C10.4285 17.7983 14.6412 13.5834 19.857 13.5834Z"/><path d="M23 5.71665C20.3921 5.71665 18.2857 3.60085 18.2857 1C18.2857 3.60085 16.171 5.71665 13.5715 5.71665C16.171 5.71665 18.2857 7.82409 18.2857 10.4249C18.2857 7.82409 20.3921 5.71665 23 5.71665Z"/></symbol></svg>
 
 <nav class="side" aria-label="Product">
-  <div class="brandrow"><img src="assets/logo.svg" alt="SocialPilot"><img class="word" src="assets/wordmark.svg" alt="" width="91" height="15"></div>
-  <a class="on" href="#" aria-current="page"><img src="assets/dashboard.svg" alt=""><span>Dashboard</span></a>
-  <a href="#"><img src="assets/location-details.svg" alt=""><span>Location Details</span></a>
-  <a href="#"><img src="assets/publishers.svg" alt=""><span>Listing Publishers</span></a>
-  <a href="#"><img src="assets/reputation.svg" alt=""><span>Reputation</span></a>
+  <div class="brandrow"><img src="../assets/logo.svg" alt="SocialPilot"><img class="word" src="../assets/wordmark.svg" alt="" width="91" height="15"></div>
+  <a class="on" href="#" aria-current="page"><img src="../assets/dashboard.svg" alt=""><span>Dashboard</span></a>
+  <a href="#"><img src="../assets/location-details.svg" alt=""><span>Location Details</span></a>
+  <a href="#"><img src="../assets/publishers.svg" alt=""><span>Listing Publishers</span></a>
+  <a href="#"><img src="../assets/reputation.svg" alt=""><span>Reputation</span></a>
   <hr>
-  <a href="#" class="lib"><img src="assets/library.svg" alt=""><span>Library</span></a>
-  <a href="#"><img src="assets/automate.svg" alt=""><span>Automate Replies</span></a>
-  <a href="#"><img src="assets/reports.svg" alt=""><span>Reports</span></a>
-  <a href="#"><img src="assets/locations.svg" alt=""><span>Locations</span></a>
+  <a href="#" class="lib"><img src="../assets/library.svg" alt=""><span>Library</span></a>
+  <a href="#"><img src="../assets/automate.svg" alt=""><span>Automate Replies</span></a>
+  <a href="#"><img src="../assets/reports.svg" alt=""><span>Reports</span></a>
+  <a href="#"><img src="../assets/locations.svg" alt=""><span>Locations</span></a>
   <hr>
-  <a href="#"><img src="assets/setup.svg" alt=""><span>Setup</span></a>
+  <a href="#"><img src="../assets/setup.svg" alt=""><span>Setup</span></a>
   <div class="grow"></div>
   <hr>
-  <a href="#"><img src="assets/call.svg" alt=""><span>Schedule a Call</span></a>
+  <a href="#"><img src="../assets/call.svg" alt=""><span>Schedule a Call</span></a>
 </nav>
 
 <main>
@@ -137,32 +182,48 @@ main .page h1,main .page h2,main .page p,main .page strong,main .page button{fon
     <div class="tabs">
       <div class="t"><span>SocialPilot</span><span class="cur">Reviews</span></div>
       <div class="acts">
-        <button class="link" data-open><img src="assets/quick-request.svg" alt="" width="20" height="20">Quick Request</button><i></i>
-        <button class="ib" aria-label="Notifications"><img src="assets/bell.svg" alt=""></button>
-        <button class="ib" aria-label="What's new"><img src="assets/whatsnew.svg" alt=""></button>
-        <button class="ib" aria-label="Profile"><img src="assets/profile.svg" alt=""></button>
+        <button class="link" data-open><img src="../assets/quick-request.svg" alt="" width="20" height="20">Quick Request</button><i></i>
+        <button class="ib" aria-label="Notifications"><img src="../assets/bell.svg" alt=""></button>
+        <button class="ib" aria-label="What's new"><img src="../assets/whatsnew.svg" alt=""></button>
+        <button class="ib" aria-label="Profile"><img src="../assets/profile.svg" alt=""></button>
         <i></i><button class="link hide">Request New Feature</button>
       </div>
     </div>
     <div class="crumbs">
-      <button class="pill"><img src="assets/brand.png" alt="">Third Wave Coffee<img src="assets/caret.svg" alt=""></button>
-      <img class="chev" src="assets/chevron.svg" alt="">
-      <button class="pill"><img src="assets/pin.svg" alt="">TWC Jaipur<img src="assets/caret.svg" alt=""></button>
-      <img class="chev" src="assets/chevron.svg" alt="">
+      <button class="pill"><img src="../assets/brand.png" alt="">Third Wave Coffee<img src="../assets/caret.svg" alt=""></button>
+      <img class="chev" src="../assets/chevron.svg" alt="">
+      <button class="pill"><img src="../assets/pin.svg" alt="">TWC Jaipur<img src="../assets/caret.svg" alt=""></button>
+      <img class="chev" src="../assets/chevron.svg" alt="">
       <span>Dashboard</span>
-      <img class="help" src="assets/help.svg" alt="Help" width="24" height="24">
+      <img class="help" src="../assets/help.svg" alt="Help" width="24" height="24">
     </div>
   </header>
 
   <div class="page">
     <h1><svg aria-hidden="true"><use href="#sp"/></svg>Hey Sarah,</h1>
     <p class="lead">People love your coffee, but your weekend wait is pulling your rating down.</p>
-    <section class="box" aria-label="AI suggestions">
+    <section class="box" aria-label="Where to start">
       <div class="tiles">
-        <div class="tile" data-row="replies"><i style="--icon:url(assets/automate.svg)" aria-hidden="true"></i><strong>9 recent reviews mention the weekend wait</strong><small>Drafted a reply in your voice for all 4 unanswered.</small><button class="link cta" data-do="replies">Review replies →</button></div>
-        <div class="tile" data-row="listings"><i style="--icon:url(assets/publishers.svg)" aria-hidden="true"></i><strong>Get found in 3 more places</strong><small>Waze, Gemini, Google Assistant</small><button class="link cta" data-do="listings">Opt in →</button></div>
-        <div class="tile" data-row="request"><i style="--icon:url(assets/quick-request.svg)" aria-hidden="true"></i><strong>Ask for reviews</strong><small>About 75 more 5★ reviews would take you from 3.8 to 4.0.</small><button class="link cta" data-do="request">Preview →</button></div>
+        <div class="tile" data-row="replies"><i style="--icon:url(../assets/automate.svg)" aria-hidden="true"></i><strong>Reply to the 4 newest about the weekend wait</strong><small>Drafted in your voice. Nothing posts until you approve.</small><button class="link cta" data-do="replies">Review replies →</button></div>
+        <div class="tile" data-row="listings"><i style="--icon:url(../assets/publishers.svg)" aria-hidden="true"></i><strong>Get found in 3 more places</strong><small>Waze, Gemini, Google Assistant</small><button class="link cta" data-do="listings">Opt in →</button></div>
+        <div class="tile" data-row="request"><i style="--icon:url(../assets/quick-request.svg)" aria-hidden="true"></i><strong>Ask happy customers for a review</strong><small>16 new 5★ reviews take you to 3.85★, your first step to 4.0.</small><button class="link cta" data-do="request">Preview →</button></div>
       </div>
+    </section>
+    <h2 class="next">Where you’re starting from · 375 Google reviews</h2>
+    <section class="start" aria-label="Where you are starting from">
+      <div class="stats">
+        <button class="stat" data-ask="What is my rating made of?"><strong>3.8★</strong><small>Rating, steady for 6 months</small><span aria-hidden="true">›</span></button>
+        <button class="stat" data-ask="Which reviews have no reply?"><strong>42%</strong><small>Replied to, 158 of 375</small><span aria-hidden="true">›</span></button>
+      </div>
+    </section>
+    <section class="mentions" aria-labelledby="mentions-h">
+      <h2 id="mentions-h">What customers keep mentioning</h2>
+      <div class="mhead" aria-hidden="true"><span>Topic</span><span>Mentions</span><span>Sentiment</span><span class="say">What customers say</span></div>
+      <button class="theme mention bad" data-ask="Show reviews about: Weekend wait" data-theme="Weekend wait"><span class="name">Weekend wait</span><span class="count"><span class="num">38<span class="sr"> mentions</span></span><span class="trend bad" aria-label="up 24% in 3 months" title="Up 24% in the last 3 months"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>24%</span></span><span class="face" role="img" aria-label="Negative" title="Negative"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9.5h.01M15 9.5h.01M8.5 16c1-1.5 2.2-2 3.5-2s2.5.5 3.5 2"/></svg></span><span class="say">Long queues, slow Saturdays</span></button>
+      <button class="theme mention bad" data-ask="Show reviews about: Not enough seats" data-theme="Not enough seats"><span class="name">Not enough seats</span><span class="count"><span class="num">17<span class="sr"> mentions</span></span><span class="trend ok" aria-label="down 12% in 3 months" title="Down 12% in the last 3 months"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 18l2.29-2.29-4.88-4.88-4 4L2 7.41 3.41 6l6 6 4-4 6.3 6.29L22 12v6z"/></svg>12%</span></span><span class="face" role="img" aria-label="Negative" title="Negative"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9.5h.01M15 9.5h.01M8.5 16c1-1.5 2.2-2 3.5-2s2.5.5 3.5 2"/></svg></span><span class="say">Full tables, nowhere to sit</span></button>
+      <button class="theme mention good" data-ask="Show reviews about: The coffee" data-theme="The coffee"><span class="name">The coffee</span><span class="count"><span class="num">112<span class="sr"> mentions</span></span><span class="trend ok" aria-label="up 8% in 3 months" title="Up 8% in the last 3 months"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>8%</span></span><span class="face" role="img" aria-label="Positive" title="Positive"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9.5h.01M15 9.5h.01M8.5 14c1 1.5 2.2 2 3.5 2s2.5-.5 3.5-2"/></svg></span><span class="say">Great cold brew and espresso</span></button>
+      <button class="theme mention good" data-ask="Show reviews about: Friendly staff" data-theme="Friendly staff"><span class="name">Friendly staff</span><span class="count"><span class="num">64<span class="sr"> mentions</span></span><span class="trend bad" aria-label="down 5% in 3 months" title="Down 5% in the last 3 months"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 18l2.29-2.29-4.88-4.88-4 4L2 7.41 3.41 6l6 6 4-4 6.3 6.29L22 12v6z"/></svg>5%</span></span><span class="face" role="img" aria-label="Positive" title="Positive"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9.5h.01M15 9.5h.01M8.5 14c1 1.5 2.2 2 3.5 2s2.5-.5 3.5-2"/></svg></span><span class="say">Warm, remembers regulars</span></button>
+      <button class="theme mention mixed" data-ask="Show reviews about: Pricing" data-theme="Pricing"><span class="name">Pricing</span><span class="count"><span class="num">21<span class="sr"> mentions</span></span><span class="trend flat" aria-label="up 6% in 3 months" title="Up 6% in the last 3 months"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>6%</span></span><span class="face" role="img" aria-label="Mixed" title="Mixed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9.5h.01M15 9.5h.01M8.5 15h7"/></svg></span><span class="say">Good value, pricey snacks</span></button>
     </section>
     <div id="thread" aria-live="polite"></div>
   </div>
@@ -172,9 +233,9 @@ main .page h1,main .page h2,main .page p,main .page strong,main .page button{fon
   <form id="ask"><textarea id="q" rows="1" aria-label="Message AI" placeholder="Ask about your business"></textarea>
     <div class="tools"><label class="plus" title="Attach a photo">+<input type="file" id="file" accept="image/*" hidden></label><button class="go" id="go" aria-label="Send" disabled>↑</button></div></form>
   <div class="chips" aria-label="Suggested questions">
-    <button type="button" data-q="What do people complain about?"><img src="assets/ai-outline.svg" alt="" width="16" height="16">Top complaints</button>
-    <button type="button" data-q="How do I reach 4.0★?"><img src="assets/ai-outline.svg" alt="" width="16" height="16">Reach 4.0★</button>
-    <button type="button" data-q="Write a post from a good review"><img src="assets/ai-outline.svg" alt="" width="16" height="16">Write a post</button>
+    <button type="button" data-q="What do people complain about?"><img src="../assets/ai-outline.svg" alt="" width="16" height="16">Top complaints</button>
+    <button type="button" data-q="How do I reach 4.0★?"><img src="../assets/ai-outline.svg" alt="" width="16" height="16">Reach 4.0★</button>
+    <button type="button" data-q="Write a post from a good review"><img src="../assets/ai-outline.svg" alt="" width="16" height="16">Write a post</button>
   </div>
 </div>
 
@@ -223,21 +284,36 @@ const flows={
     '<input required aria-label="Customer email or phone" placeholder="Customer email or phone"><div><small>Message</small>Thanks for visiting Third Wave Coffee! If you enjoyed it, would you leave us a quick review?</div>','Send','Request sent')]
 };
 
+const themes={
+  'Pricing':[['Karan · 4★','Coffee is fairly priced for the quality.'],['Sana · 3★','Snacks are a bit expensive.']],
+  'The coffee':[['Ananya · 5★','Best cold brew in Jaipur, and they remember my order.'],['Dev · 5★','The coffee alone is worth the visit.']],
+  'Friendly staff':[['Nisha · 5★','Friendly staff and great coffee.'],['Rohan · 4★','The team were kind even on a busy day.']],
+  'Weekend wait':[['Priya · 3★','Coffee was good, but we waited 25 minutes for it.'],['Arjun · 2★','Saturday queue was far too slow.']],
+  'Not enough seats':[['Isha · 3★','Nowhere to sit on Sunday.'],['Vikram · 3★','Great coffee, needs more tables.']]
+};
+const quotes=list=>()=>el('<div class="act">'+list.map(([w,t])=>`<div><small>${w}</small>${t}</div>`).join('')+'</div>');
+function show(q,text,extra){
+  if(timer) finishNow();
+  const m=el('<div class="me"></div>');m.textContent=q;thread.append(m);
+  reply(text,extra);toEnd();
+}
 function ask(q,key){
   if(timer) finishNow();
   const m=el('<div class="me"></div>');m.textContent=q;thread.append(m);
   key=key||(/4\.0|post/i.test(q)?null:/repl|wait|first/i.test(q)?'replies':/list|waze|gemini|opt/i.test(q)?'listings':/request|ask|send/i.test(q)?'request':null);
-  if(/4\.0/.test(q)) reply('You’re at 3.8★. About 75 more 5-star reviews would take you to 4.0.\n\nStart by asking this week’s happy customers.',flows.request[2]);
+  if(/4\.0/.test(q)) reply('You’re at 3.8★. 16 new 5★ reviews take you to 3.85★, and about 75 take you to 4.0.\n\nStart by asking this week’s happy customers.',flows.request[2]);
   else if(/post/i.test(q)) reply('Here’s a draft from a 5★ review:\n\n“Friendly staff and great coffee. Great to work from.” ★★★★★\n\nScheduling isn’t wired up in this prototype.');
   else if(key) reply(flows[key][1],flows[key][2]);
-  else if(/complain|summar|say|rating/i.test(q)) reply('Waiting time, mostly on weekends. 9 of your last 20 reviews mention it.\n\nPeople praise the coffee and the staff.');
+  else if(/complain|summar|say|rating/i.test(q)) reply('Waiting time, mostly on weekends. 38 of your reviews mention it.\n\nPeople praise the coffee and the staff.');
   else reply('I can’t answer that in this prototype yet. Try “What do people complain about?”');
   toEnd();
 }
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return;
-  if(b.closest('.chips')) ask(b.dataset.q);
+  if(b.dataset.theme) show(b.dataset.ask,'Here are two of them.',quotes(themes[b.dataset.theme]));
+  else if(b.classList.contains('stat')) show(b.dataset.ask,b.dataset.ask.includes('rating')?'You’re at 3.8★ from 375 reviews, steady for 6 months. About 16 new 5★ reviews would take you to 3.85★.':'217 of your 375 reviews have no reply. The 4 newest about the weekend wait already have drafts.');
+  else if(b.closest('.chips')) ask(b.dataset.q);
   else if(b.dataset.do) ask(flows[b.dataset.do][0],b.dataset.do);
   else if(b.closest('.acts') && b.textContent.includes('Quick Request')) ask('Send a review request','request');
 });
