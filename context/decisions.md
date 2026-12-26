@@ -122,3 +122,14 @@ Add new entries at the top. Format: date, decision, who decided, why. Record rev
 - **Decision:** the dashboard prototypes stay on Source Sans 3, although the design system names Source Sans Pro. Sizes and line heights still follow the design system scale.
 - **Why:** not stated. (Source Sans 3 is the newer release of Source Sans Pro.)
 
+## 2026-12-26: The recommended action is a link inside the sentence
+
+- **Decided by:** PM ("that sentence itself can be the cta").
+- **Decision:** no separate button on the recommended action card. The action is a blue underlined link within the sentence.
+- **Why:** the PM did not want a separate CTA.
+
+## 2026-12-26: "Ask AI" on hover is how cards offer help
+
+- **Decided by:** PM.
+- **Decision:** the search and mention cards offer "Ask AI" on hover, like the metrics, styled as a black underlined link. The "Add them to my description" link is gone.
+- **Why:** follows from having two different link styles on the page.

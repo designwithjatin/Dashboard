@@ -284,3 +284,15 @@ Sample data only, one location (TWC Jaipur), for a trial user who finished onboa
 - PM (2026-12-26): look at Mobbin for inspiration. Proposed: added F (advice inside every metric, after Gorgias), G (one suggested question, after Linktree) and H (wide bars with the action under the flagged one, after Churnkey) to the mentions card options artifact. None chosen.
 - PM (2026-12-26): the "Recommended action" title is a badge (PM pasted the design system spec: medium, subtle, rounded, with icon; 24px, #EDF4FF, 12/16). Kept the lightbulb icon rather than the spec's placeholder info icon, and dropped the divider under this title (my calls).
 - PM (2026-12-26): the search terms under "How people find you" use text/icon secondary (#5F6166).
+
+## Current state of `index.html` (2026-12-26)
+
+Numbers, quotes and reasoning step wording are sample data. These replace earlier bullets where they differ.
+
+- **Recommended action [PM]:** the sentence reads "38 reviews mention weekend wait. Get the details with a 2-question survey". The second sentence is the CTA: an inline link (primary blue, solid underline, the PM's internal link icon), no separate button. 14/18, 12px below the badge. Tried and dropped: an outlined secondary button, the whole sentence as the link, "click here" wording.
+- **Mention tooltips [PM]:** two short customer quotes, nothing else ("Keep two"), each on one line except on narrow screens. Real product must use actual review phrases (Proposed).
+- **Card hover [PM]:** "How people find you" and "What customers keep mentioning" show "Ask AI" and the design system hover shadow (ShadowBottomSm; only on hover, cards have no shadow at rest). "Add them to my description" was removed; Ask AI on the search card now gives that draft.
+- **Ask AI style [PM]:** black underlined link, 16px outline icon that turns into the coloured AI icon when Ask AI itself is hovered. Same on the three metrics.
+- **Search card [PM]:** bars are #C8C8C8 (lighter than before); title icon is the PM's globe-with-search SVG in #5F6166.
+- **Chat [PM]:** reasoning follows the AI Native Reports chat (the Reviews V2 onboarding chat was also used as a reference): question in an Info subtle bubble, twinkling spark with shimmering "Looking into it...", two steps with the Reports icons, checks draw, steps fold into a reopenable summary line, answer rises in. The product's spark icon stays for now.
+  - Proposed, not confirmed: every question shows the steps (about 6s before the answer).

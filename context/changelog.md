@@ -3,6 +3,7 @@
 One line per session that changes the project or this folder. Newest at the top.
 Format: `YYYY-MM-DD — agent/person — what changed — context files touched`
 
+- 2026-12-26 — Claude — Recorded the dashboard changes: survey link in the sentence, quote tooltips, Ask AI hover, search card, chat reasoning; committed earlier work as f9f54e3 (PM) — dashboard.md, decisions.md, open-questions.md, changelog.md
 - 2026-12-26 — Claude — PM kept Source Sans 3 — decisions.md, changelog.md
 - 2026-12-26 — Claude — Search terms now text secondary (PM) — dashboard.md, changelog.md
 - 2026-12-26 — Claude — Recommended action title is now a badge (PM) — dashboard.md, changelog.md

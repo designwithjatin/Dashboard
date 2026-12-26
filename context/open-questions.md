@@ -42,3 +42,5 @@ _None yet._
 - (2026-12-25) Can the product calculate an average star rating for reviews that mention a theme? The "Needs your attention" card depends on it. And when does a theme qualify for that card?
 
 - (2026-12-25) The survey recommended action on the trial dashboard: can Reviews + Listings send a survey today, and if so who receives it? Not checked.
+- (2026-12-26) Chat: should follow-up questions skip the reasoning steps? Reviews V2 shows steps only before the first response.
+- (2026-12-26) On touch screens there is no hover: "Ask AI" is always shown, but how should the mention quotes be reached?
