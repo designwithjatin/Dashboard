@@ -73,3 +73,14 @@ Source: PostHog session recordings of trial users (filter: `trial_used = Y`, int
 Check results: answers the question ✅ · definitions ✅ (behaviour seen in the recordings) · sample ⚠️ (2 typical users plus supporting data, a strong hint, not proof) · assumption: supports [PM] "understand what's happening with my locations", but whether users set up or understand is still open · decision: shapes the location section of the dashboard ✅
 
 **Data-quality note:** the dashboard loads at both `/` and `/launchpad`, and before onboarding is done both redirect to `/onboarding`. PostHog queries that count dashboard views as `pathname = /` undercount them and may count redirects as visits. Earlier PostHog dashboard numbers should be read with this in mind.
+
+## Search term data for trends (Google documentation, 2026-12-26)
+
+Source: [Business Profile Performance API, searchkeywords.impressions.monthly.list](https://developers.google.com/my-business/reference/performance/rest/v1/locations.searchkeywords.impressions.monthly/list). PM asked for the context update.
+
+**Question:** can the dashboard show a trend for each search term?
+**Finding:** yes. Google returns, per month, the number of unique users who used each search term. Terms with low volume return only "below a threshold", with no exact number. Google gives no percentage; we would compute month against month.
+
+Check results: answers the question ✅ · definitions ⚠️ (it counts people per month, not "views") · basis: official documentation, not our data (no sample size) · assumption: supports "value from day 1", as past months are available once Google is connected · decision: trend beside each term, period label, what low-volume rows show ✅
+
+Caveat: not checked whether our listing analytics already fetches this.

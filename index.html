@@ -501,6 +501,14 @@ main .page .lead{margin-bottom:8px}
 @keyframes sparkle-small{0%,100%{transform:scale(1.15) rotate(10deg);opacity:1}50%{transform:scale(.8) rotate(-10deg);opacity:.5}}
 .page .finds i::after{background:#C8C8C8}
 .page .card .label.titled svg.ti.gsearch{width:16px;height:16px;fill:#5F6166;stroke:none;color:#5F6166}
+.page .rate{grid-template-columns:repeat(3,minmax(0,1fr))}
+.page .rate .label .up{color:#5cb85c;margin-left:4px}
+.page .rate .on{display:inline-flex;align-items:center;gap:4px}
+.page .rate .on img{width:16px;height:16px}
+.page .rate .on img.no{filter:grayscale(1);opacity:.35}
+@media (max-width:760px){.page .rate{grid-template-columns:1fr}}
+.page .rate .label .up{color:inherit;margin-left:0}
+.page .rate > div:first-child .label{font-size:14px;line-height:18px}
 </style>
 </head>
 <body>
@@ -551,19 +559,19 @@ main .page .lead{margin-bottom:8px}
     <p class="lead">People love your coffee, but your weekend wait is pulling your rating down.</p>
     <section class="card rate" aria-label="Your rating and replies">
       <div>
-      <button type="button" class="ask-ai" aria-label="Ask AI about google rating" data-ai="Why is my rating 3.8?" data-reply="Mostly the weekend wait: 38 reviews mention it. About 75 new 5★ reviews would take you to 4.0."><img src="prototype/assets/ai-outline.svg" alt="" width="14" height="14"><svg class="ai-on" width="14" height="14" aria-hidden="true"><use href="#sp"/></svg><span>Ask AI</span></button>
-      <p class="label">Google rating</p>
+      <button type="button" class="ask-ai" aria-label="Ask AI about rating and reviews" data-ai="Why is my rating 3.8?" data-reply="Mostly the weekend wait: 38 reviews mention it. You have 375 reviews, 23 of them new this month. About 75 new 5★ reviews would take you to 4.0."><img src="prototype/assets/ai-outline.svg" alt="" width="14" height="14"><svg class="ai-on" width="14" height="14" aria-hidden="true"><use href="#sp"/></svg><span>Ask AI</span></button>
+      <p class="label">375 reviews</p>
       <div class="meta"><span class="score"><strong>3.8</strong><span class="trend ok" role="img" aria-label="Up 6% in six months, from 3.6" title="Up from 3.6 six months ago"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>6%</span></span><div class="stars" role="img" aria-label="3.8 out of 5 stars"><span class="off"><svg viewBox="0 0 24 24"><path d="M12 17.27l4.15 2.51c.76.46 1.69-.22 1.49-1.08l-1.1-4.72 3.67-3.18c.67-.58.31-1.68-.57-1.75l-4.83-.41-1.89-4.46c-.34-.81-1.5-.81-1.84 0L9.19 8.63l-4.83.41c-.88.07-1.24 1.17-.57 1.75l3.67 3.18-1.1 4.72c-.2.86.73 1.54 1.49 1.08l4.15-2.5z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27l4.15 2.51c.76.46 1.69-.22 1.49-1.08l-1.1-4.72 3.67-3.18c.67-.58.31-1.68-.57-1.75l-4.83-.41-1.89-4.46c-.34-.81-1.5-.81-1.84 0L9.19 8.63l-4.83.41c-.88.07-1.24 1.17-.57 1.75l3.67 3.18-1.1 4.72c-.2.86.73 1.54 1.49 1.08l4.15-2.5z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27l4.15 2.51c.76.46 1.69-.22 1.49-1.08l-1.1-4.72 3.67-3.18c.67-.58.31-1.68-.57-1.75l-4.83-.41-1.89-4.46c-.34-.81-1.5-.81-1.84 0L9.19 8.63l-4.83.41c-.88.07-1.24 1.17-.57 1.75l3.67 3.18-1.1 4.72c-.2.86.73 1.54 1.49 1.08l4.15-2.5z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27l4.15 2.51c.76.46 1.69-.22 1.49-1.08l-1.1-4.72 3.67-3.18c.67-.58.31-1.68-.57-1.75l-4.83-.41-1.89-4.46c-.34-.81-1.5-.81-1.84 0L9.19 8.63l-4.83.41c-.88.07-1.24 1.17-.57 1.75l3.67 3.18-1.1 4.72c-.2.86.73 1.54 1.49 1.08l4.15-2.5z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27l4.15 2.51c.76.46 1.69-.22 1.49-1.08l-1.1-4.72 3.67-3.18c.67-.58.31-1.68-.57-1.75l-4.83-.41-1.89-4.46c-.34-.81-1.5-.81-1.84 0L9.19 8.63l-4.83.41c-.88.07-1.24 1.17-.57 1.75l3.67 3.18-1.1 4.72c-.2.86.73 1.54 1.49 1.08l4.15-2.5z"/></svg></span><span class="fill" style="width:91px"><svg viewBox="0 0 24 24"><path d="M12 17.27l4.15 2.51c.76.46 1.69-.22 1.49-1.08l-1.1-4.72 3.67-3.18c.67-.58.31-1.68-.57-1.75l-4.83-.41-1.89-4.46c-.34-.81-1.5-.81-1.84 0L9.19 8.63l-4.83.41c-.88.07-1.24 1.17-.57 1.75l3.67 3.18-1.1 4.72c-.2.86.73 1.54 1.49 1.08l4.15-2.5z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27l4.15 2.51c.76.46 1.69-.22 1.49-1.08l-1.1-4.72 3.67-3.18c.67-.58.31-1.68-.57-1.75l-4.83-.41-1.89-4.46c-.34-.81-1.5-.81-1.84 0L9.19 8.63l-4.83.41c-.88.07-1.24 1.17-.57 1.75l3.67 3.18-1.1 4.72c-.2.86.73 1.54 1.49 1.08l4.15-2.5z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27l4.15 2.51c.76.46 1.69-.22 1.49-1.08l-1.1-4.72 3.67-3.18c.67-.58.31-1.68-.57-1.75l-4.83-.41-1.89-4.46c-.34-.81-1.5-.81-1.84 0L9.19 8.63l-4.83.41c-.88.07-1.24 1.17-.57 1.75l3.67 3.18-1.1 4.72c-.2.86.73 1.54 1.49 1.08l4.15-2.5z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27l4.15 2.51c.76.46 1.69-.22 1.49-1.08l-1.1-4.72 3.67-3.18c.67-.58.31-1.68-.57-1.75l-4.83-.41-1.89-4.46c-.34-.81-1.5-.81-1.84 0L9.19 8.63l-4.83.41c-.88.07-1.24 1.17-.57 1.75l3.67 3.18-1.1 4.72c-.2.86.73 1.54 1.49 1.08l4.15-2.5z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27l4.15 2.51c.76.46 1.69-.22 1.49-1.08l-1.1-4.72 3.67-3.18c.67-.58.31-1.68-.57-1.75l-4.83-.41-1.89-4.46c-.34-.81-1.5-.81-1.84 0L9.19 8.63l-4.83.41c-.88.07-1.24 1.17-.57 1.75l3.67 3.18-1.1 4.72c-.2.86.73 1.54 1.49 1.08l4.15-2.5z"/></svg></span></div></div>
-      </div>
-      <div class="listed">
-        <button type="button" class="ask-ai" aria-label="Ask AI about total reviews" data-ai="What changed in my reviews this month?" data-reply="You got 23 new reviews, taking you to 375. 12 of those 23 mention the weekend wait."><img src="prototype/assets/ai-outline.svg" alt="" width="14" height="14"><svg class="ai-on" width="14" height="14" aria-hidden="true"><use href="#sp"/></svg><span>Ask AI</span></button>
-      <p class="label">Total reviews</p>
-        <div class="meta"><span class="score"><strong>375</strong></span><span class="note-up">+23 this month</span></div>
       </div>
       <div class="listed">
         <button type="button" class="ask-ai" aria-label="Ask AI about reply rate" data-ai="How is my reply rate?" data-reply="All 375 of your reviews have replies, which is 100%."><img src="prototype/assets/ai-outline.svg" alt="" width="14" height="14"><svg class="ai-on" width="14" height="14" aria-hidden="true"><use href="#sp"/></svg><span>Ask AI</span></button>
       <p class="label">Reply rate</p>
         <div class="meta"><span class="score"><strong>100%</strong></span><span class="note-up" style="color:#777a80">All replied</span></div>
+      </div>
+      <div class="listed">
+        <button type="button" class="ask-ai" aria-label="Ask AI about listings" data-ai="Where am I listed?" data-reply="You’re opted in on Google Business Profile. Facebook, Google Maps, Google Assistant, Waze and Gemini are still open."><img src="prototype/assets/ai-outline.svg" alt="" width="14" height="14"><svg class="ai-on" width="14" height="14" aria-hidden="true"><use href="#sp"/></svg><span>Ask AI</span></button>
+      <p class="label">Listings opted in</p>
+        <div class="meta"><span class="score"><strong>1 of 6</strong></span><span class="on" role="img" aria-label="Opted in: Google Business Profile"><img src="prototype/assets/platforms/google.svg" alt="" title="Google Business Profile"><img src="prototype/assets/platforms/facebook.svg" alt="" title="Facebook" class="no"><img src="prototype/assets/platforms/google-maps.svg" alt="" title="Google Maps" class="no"><img src="prototype/assets/platforms/google-assistant.svg" alt="" title="Google Assistant" class="no"><img src="prototype/assets/platforms/waze.svg" alt="" title="Waze" class="no"><img src="prototype/assets/platforms/gemini.svg" alt="" title="Gemini" class="no"></span></div>
       </div>
     </section>
     <section class="card" aria-label="How people find you">

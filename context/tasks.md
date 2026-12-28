@@ -4,11 +4,13 @@ Update this file whenever work starts, changes status or finishes. Format: `- [ 
 
 ## In progress
 
+- [ ] Experiment copy `indexv2.html`: "Your next steps" list, one-line growing chat input, search term trends (PM + Claude, 2026-12-26). PM to decide what moves into `index.html`. See dashboard.md, "Experiment copy".
 - [ ] Connected trial user's dashboard prototypes in `prototype/` (morning brief, day 1 first look, tasks + Locations overview). PM to pick a direction (Claude, 2026-12-23).
 - [ ] Brainstorm a trial dashboard that gives value on day 1 (PM + Claude, 2026-12-14). Main job and principles are set out in dashboard.md.
 - [ ] Set up agent context for the project (Claude, 2026-12-14): CLAUDE.md, AGENTS.md, context/.
 
 ## Up next
+- [ ] Scenario to work on: a business with several review platforms (for example Google, Facebook, TripAdvisor, Trustpilot) (PM, 2026-12-26). See dashboard.md, "Scenario: several review platforms".
 - [ ] Rework the story told to trial users on the dashboard (PM, 2026-12-23). See dashboard.md, "PM thoughts for the next round".
 - [ ] Let users remove a metric and add one they want to watch (PM, 2026-12-23).
 - [ ] Redesign the stat cards so they invite hover or click and can open a mini prompt (PM, 2026-12-23).

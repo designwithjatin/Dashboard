@@ -3,6 +3,12 @@
 One line per session that changes the project or this folder. Newest at the top.
 Format: `YYYY-MM-DD — agent/person — what changed — context files touched`
 
+- 2026-12-28 — Claude — Committed and pushed everything to main at PM request, including indexv2.html and the scenario pages — dashboard.md
+- 2026-12-28 — Claude — Experiment copy is now indexv2.html (renamed by the PM); localhost:3000 opens it locally — dashboard.md, tasks.md
+- 2026-12-27 — Claude — Stop button uses the PM's icon (32px, grey) in the experiment copy — dashboard.md
+- 2026-12-27 — Claude — Chat input "+" moved to the left in the experiment copy (PM) — dashboard.md
+- 2026-12-26 — Claude — Recorded the experiment copy (next steps list, chat input, type, search term trends), the current index.html metrics, and the Google search term data finding — dashboard.md, data-and-metrics.md, tasks.md, open-questions.md
+- 2026-12-26 — Claude — Noted the several-platforms scenario as work to do (PM) — tasks.md, dashboard.md, changelog.md
 - 2026-12-26 — Claude — Recorded the dashboard changes: survey link in the sentence, quote tooltips, Ask AI hover, search card, chat reasoning; committed earlier work as f9f54e3 (PM) — dashboard.md, decisions.md, open-questions.md, changelog.md
 - 2026-12-26 — Claude — PM kept Source Sans 3 — decisions.md, changelog.md
 - 2026-12-26 — Claude — Search terms now text secondary (PM) — dashboard.md, changelog.md

@@ -33,6 +33,8 @@ When a question is answered, move it to **Answered** with the answer and date, a
 27. Should the suggestion pills follow the story of the page, change with what the user clicks, or both?
 28. Can the product measure reply time and reply rate before and after automation, and tell which new reviews came from a campaign? What do we show when a campaign brought none?
 29. Is there enough time inside a trial for these benefits to be visible?
+- (2026-12-26) Search terms: does our listing analytics already fetch Google's monthly search term data? Should the card say "views", "people" or "searches", and name the months compared? What do low-volume terms show?
+- (2026-12-26) "Your next steps": are these three the right steps, and can the product do each one (survey, platform opt-in, website widget)? How are they chosen for other accounts?
 
 ## Answered
 _None yet._

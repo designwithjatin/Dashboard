@@ -296,3 +296,37 @@ Numbers, quotes and reasoning step wording are sample data. These replace earlie
 - **Search card [PM]:** bars are #C8C8C8 (lighter than before); title icon is the PM's globe-with-search SVG in #5F6166.
 - **Chat [PM]:** reasoning follows the AI Native Reports chat (the Reviews V2 onboarding chat was also used as a reference): question in an Info subtle bubble, twinkling spark with shimmering "Looking into it...", two steps with the Reports icons, checks draw, steps fold into a reopenable summary line, answer rises in. The product's spark icon stays for now.
   - Proposed, not confirmed: every question shows the steps (about 6s before the answer).
+
+## Scenario: several review platforms (to work on)
+
+**[PM, 2026-12-26]:** this is a scenario we need to work on. Not designed yet; `index.html` does not handle it.
+
+- The problem: more platforms do not fit as separate metric blocks, and their scales differ (stars; Facebook "recommends / does not recommend").
+- Tried, **Proposed**, in the test file `prototype/versions/metrics-merged.html`: a "Your ratings" card with one row per platform (rating on its own scale, trend, review count, most reviews first, orange dot on a falling one, no combined score); listings opted in moved under "How people find you"; reply rate removed (the PM suggested removing it because it would conflict here).
+- Open: which platforms Reviews + Listings can actually pull reviews from; TripAdvisor and Trustpilot logos; whether Facebook gives a trend.
+
+## Experiment copy: `indexv2.html` (2026-12-26)
+
+A trial copy of `index.html`, committed on 2026-12-28 (kept out of git before that). Changes here are **not** in the main dashboard. "[PM]" means the PM asked for it in this copy; adopting it in `index.html` is not decided.
+
+**Your next steps** (replaces the "Recommended action" card; layout from version "A · List" in the PM's reference)
+- [PM] Three rows, numbered, one open at a time, the first open by default. Semibold title, no location label.
+- [PM] Arrow before each number: design system Icon Button (Medium, Flat Neutral), aligned to the card title. No "Hide" / "Details" text.
+- [PM] Row button: design system Pill (Figma Design System - Web, 8594:4411), after trying primary and outlined.
+- [Proposed, sample content] Rows: weekend wait survey (marked Recommended), more listing platforms, show the cold brew on the website. The last two have not been checked against what the product can do.
+
+**Type** [PM]: card titles 16/20, body lines 14/18.
+
+**Chat input** [PM]: one line with "+" on the left and send on the right (PM, 2026-12-27); grows as text is added, buttons move underneath (like Claude). While the reply is loading, send becomes a 32px grey icon button with the PM's stop icon (PM, 2026-12-27). Suggestion pills unchanged.
+
+**How people find you** [PM]
+- Search term, bar (hidden on narrow screens), number, trend beside the number with the same arrow and green as the rating card. A grey dash when there is no change.
+- No column titles and no "Change" label (both tried and removed).
+- Open: the card no longer says the numbers are views, or which months the trend compares.
+- Trend figures (+5%, +50%, none) are sample data.
+
+**Listings opted in** [PM]: Google Business Profile uses the round blue GBP icon the PM supplied.
+
+## Current state of `index.html` metrics (2026-12-26)
+
+Replaces earlier descriptions of the metrics card: three equal columns: rating (3.8, trend, stars, "375 reviews"), reply rate ("100%", "All replied") and listings opted in ("1 of 6" with platform icons). [PM] Month counts such as "+23 this month" are not shown.
