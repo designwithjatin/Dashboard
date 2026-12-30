@@ -1,5 +1,7 @@
 # Dashboard: design direction
 
+> **2026-12-29 (PM): fresh start.** Everything below describes earlier iterations, now in `prototypes/`. Paths below such as `prototype/…`, `index.html` or `AI Native.html` are old. Use [the current brief](trial-dashboard.md) for new work.
+
 Status labels: **[PM]** = decided or stated by the PM. **[Proposed]** = suggested in brainstorming, not yet confirmed.
 
 ## Main job [PM]
@@ -330,3 +332,88 @@ A trial copy of `index.html`, committed on 2026-12-28 (kept out of git before th
 ## Current state of `index.html` metrics (2026-12-26)
 
 Replaces earlier descriptions of the metrics card: three equal columns: rating (3.8, trend, stars, "375 reviews"), reply rate ("100%", "All replied") and listings opted in ("1 of 6" with platform icons). [PM] Month counts such as "+23 this month" are not shown.
+
+## Dashboard scenarios (2026-12-28)
+
+From the PM:
+- Trials start on the Reputation + Listings bundle only. A user can then convert to Reputation, Listings, or the bundle.
+- In onboarding a user can search for their business and then connect the account, search and skip connecting, or skip without searching.
+- The dashboard should cover these scenarios, picked from a dropdown on the profile icon (prototype only): Reputation + Listings opted in, onboarding skipped, onboarding auth skipped, new GBP profile, Reputation only, Listings only.
+
+**Proposed** (Claude): two groups, "Trial · Bundle" (Opted In, New GBP Profile, Auth Skipped, Onboarding Skipped, ordered by how far the user got) and "Converted" (Reputation Only, Listings Only, Bundle; Bundle added by the PM on 2026-12-28, still to design). "Opted In" is read as business found and account connected (not confirmed). The script is `prototype/assets/scenarios.js`; the choice is kept in `?scenario=`. Only Opted In (`indexv2.html`) and New GBP Profile (`prototype/versions/scenario-new-business.html`) have screens; the other four are marked "To design" and show the Opted In page.
+
+### Auth Skipped (first draft, 2026-12-28)
+
+**Proposed** (Claude), in `prototype/versions/scenario-auth-skipped.html`, all sample data. The PM picked this as the first scenario to design; the content below is not yet reviewed.
+- Greeting line carries the rating goal from onboarding: "You’re 75 five-star reviews away from a 4.0 rating."
+- Goal bar (3.8 to 4.0).
+- PM decided (2026-12-28): no recent reviews card on this page.
+- Next steps: 1 Connect your Google profile (recommended), 2 Check your 9 profile fixes, 3 Ask recent customers for a review (order of 2 and 3 decided by the PM, 2026-12-28).
+- Left out because they need the connected account: reply rate, "How people find you", listing opt-ins. Left out because a few public reviews are too little to count: "What customers keep mentioning".
+
+### Reputation Only (first draft, 2026-12-28)
+
+**Proposed** (Claude), in `prototype/versions/scenario-reputation-only.html`, sample data. For a user who converted to the Reputation plan. It is the Opted In page without listings:
+- Removed: "Listings opted in", "How people find you", "Reach more customers" and the Listing Publishers sidebar entry.
+- Step 2 is now "Ask this week’s customers for a review" (Quick Request).
+- Kept: greeting, rating and reply rate, what customers keep mentioning, survey and widget steps.
+- PM decided (2026-12-28): no Listings upsell on this page.
+- PM decided (2026-12-28): this page adds average reply time (rating with review count, reply rate, reply time). A separate total reviews metric was tried and reverted the same day. The values (6 hrs, 25% faster) are sample data.
+- Location Details stays in the sidebar (not confirmed for this plan).
+
+### Publishers for paid Listings and Bundle users (note, 2026-12-28)
+
+From the PM:
+- Paid Listings users and paid Bundle users can opt into the publishers on the product's Listing Publishers screen (screenshot shared by the PM, 2026-12-28): well over 100. It shows Facebook as an active listing; then Google Business Profile, Google Maps, Google Assistant, Waze and Gemini; then direct opt-ins such as Apple Maps, Bing Maps, Uber, HERE, Instagram, Snapchat, Amazon Alexa and TomTom; then long grouped lists. The screen says the publishers shown are those available in the United States, so the list likely varies by country.
+- Don't show all of them on screen. Probably show 4-5 as opted in, with a nudge that more platforms can be opted into.
+- Not built yet: applies when Listings Only and the converted Bundle are designed. Which 4-5 is open.
+- **Proposed** (Claude): Google Business Profile, Facebook, Apple Maps, Bing Maps and Instagram, followed by a "more platforms" link to Listing Publishers.
+
+### Listings Only (first draft, 2026-12-28)
+
+**Proposed** (Claude), in `prototype/versions/scenario-listings-only.html`, sample data. For a paid Listings user. PM asked for a design that shows only a few publishers.
+- Greeting line leads with the problem: the Facebook listing needs reconnecting.
+- "Where you're listed": Google Business, Facebook, Apple Maps, Bing Maps, Instagram, each with Synced / Requested / Reconnect, then "More than 100 publishers are available. Add more". The statuses are invented.
+- Kept "How people find you" (it was removed from Reputation Only).
+- PM direction (2026-12-28, "we may use these"): show the four counts from the Listing Publishers screen (Opted-in out of 133, Synced, Requested, Actions) instead of naming platforms. This replaces the publisher tiles and the status count line.
+- PM decided (2026-12-28): don't build the Listings page around Google Business Profile numbers (views, calls, directions, clicks). Listings is sold as all publishers, not only Google.
+- PM decided (2026-12-28): no links or buttons in the top metrics. Open problem (PM): the four publisher counts don't give enough context, unlike rating and review count on a reviews page.
+- PM decided (2026-12-28): "How people find you" sits above next steps, and its title says "on Google", since the search data comes only from Google.
+- Trying (2026-12-28, PM "what if"): the top card is "Listings" with Synced 3 (PM named it, plain green check), Syncing 1 (PM named it), Needs attention 1 (PM named it; labels sit to the right of the numbers) (Uberall's pattern), shown side by side. It replaces "Profile completeness" and "Needs attention" below. Not confirmed.
+- Current (2026-12-28, PM asked to try it): following Uberall's dashboard, the four counts are replaced by "Profile completeness" and "Needs attention", then "Recent activity" across publishers, then the Google search card, then next steps: 1 Reconnect Facebook, 2 Add photos and weekend hours, 3 Add more publishers, 4 Mention cold brew. All values are sample; not confirmed that the product has a completeness score or an activity log.
+- After a review by agents (design, behaviour, how listing products show status): the card shows a status count ("3 synced · 1 requested · 1 to reconnect"), Reconnect in the tile is clickable, and search terms are labelled "Last 30 days" (sample). Other products named in the research (Uberall, Yext, Semrush) lead with a status summary and the fix.
+- Removed: rating, reply rate, review mentions, Quick Request, and the Reputation, Automate Replies, Library and Reports sidebar entries (the last two are not in the Listings plan per the pricing below).
+- Apple Maps, Bing Maps and Instagram logos were copied from the Reviews V2 assets.
+
+### Plans and pricing (from the PM, 2026-12-28)
+
+From a screenshot of the Subscriptions screen design. Monthly, USD, per 1 location (more can be added); unlimited users; yearly saves 15%.
+
+| Plan | Price | Includes |
+|---|---|---|
+| Reputation | $10 | 20+ platforms, Reviews & Feedback, AI replies, AI Automation, Review Requests, QR Codes, Widgets, Feedback Form, share reviews on social media, Reports, Library, Integrations, White Label Dashboard, Custom Domain |
+| Listings | $20 | 100+ publishers, White Label Dashboard, Custom Domain |
+| Bundle | $30 | Everything in both |
+
+For the dashboard: a Listings user has no review features, Reports or Library. "How people find you" is not named in any plan, so whether Listings or Reputation users get it is unconfirmed.
+
+## Phase 1 draft, no AI (2026-12-29, proposed: not approved by the PM)
+- File: `prototype/versions/phase1-opted-in.html`. Persona (PM): cafe owner who has just completed onboarding and opted in to the GBP listing.
+- Order: next steps checklist (one primary button) → rating, replies, listings → Google listing numbers (views, calls, direction requests, website clicks, with change and a daily chart) → search terms and latest reviews.
+- Borrowed from references: setup progress (Substack, Copilot, Mailchimp, Synup); number + change + one line of context (BrightLocal); metric cards that switch one chart (Substack, Nextdoor). Mobbin search, 2026-12-29.
+- All numbers are sample data. Whether the product fetches the Google metrics is not checked.
+- The main trial page is now `AI Native.html` (renamed from indexv2.html).
+- **Manage (PM, 2026-12-29):** users can add and remove metrics. Built in the draft as an "Edit dashboard" pill (PM) with checkboxes; extra Google metrics (messaging clicks, bookings, menu clicks) are off by default (proposed).
+- **Next steps card removed (PM, 2026-12-29):** to be considered later. The draft now starts with rating, replies and listings.
+- **Summary metrics (PM, 2026-12-29):** reuse the AI dashboard's metric design (number, then label; stars; platform icons), without Ask AI. PM rejected one combined card (2026-12-29): rating, reply rate and listings are separate cards, like the Google tiles.
+- **Metrics and graphs stay separate (PM, 2026-12-29):** show both, but a metric card does not drive or contain a graph. The draft has Google metric cards and a separate "Customer actions" chart.
+- **Graph colours (PM, 2026-12-29):** use the design system chart colours (Figma `color/chart/*-bold`): violet #6A60DF, purple #CA58D3, green #47BEA2, yellow #FFC35A, red #FF8A74. Draft: website visits violet, direction requests purple, calls green (mapping follows the PM's reference).
+- **Latest reviews (PM, 2026-12-29):** use the review card from the onboarding design (Reviews V2), in its replied state. Icons copied to `prototype/assets/review/`.
+- **Search terms (PM, 2026-12-29):** use the "How people find you" card design from the AI dashboard (term, bar, count, trend), without Ask AI. Trend per term in the draft is sample data.
+- **No card borders (PM, 2026-12-29):** cards in the phase 1 draft are white on the grey page, with no border.
+- **Full width (PM, 2026-12-29):** the page uses the whole screen with 24px on each side.
+- **Block layout (PM, 2026-12-29):** Google metric cards stay in a horizontal row (not stacked beside the graph). Search terms sit beside the Customer actions graph on wide screens (1100px+); Latest reviews is full width below.
+- **Total reviews is its own card (PM, 2026-12-29):** summary row is Google rating, Total reviews, Reply rate, Listings opted in. The 7% trend on it is sample data.
+- **Campaigns (PM, 2026-12-29):** a campaigns table (name, status, contacts) sits beside Latest reviews, following the PM's table reference. Rows in the draft are the reference's sample values.
+- **Unreplied reviews (PM, 2026-12-29):** follow the PM's Figma review card: full review text, a reply field, "Generate reply" and "Templates" on hover (labels are inferred, the spec gave only layer names). The existing AI reply tools are shown even though phase 1 adds no new AI. Sample reply rate is now 99% with 2 to reply, to match.
+- **Small metric cards (PM, 2026-12-29):** the trend (or note, stars, icons) sits to the right of the number, not under it.

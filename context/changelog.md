@@ -3,6 +3,111 @@
 One line per session that changes the project or this folder. Newest at the top.
 Format: `YYYY-MM-DD — agent/person — what changed — context files touched`
 
+- 2026-12-30 — Claude — Walkthrough: buttons set to the design system medium size (32px, regular, 2px corners, hover and pressed blues) (PM) — changelog.md
+- 2026-12-30 — Claude — Walkthrough ask bar: stays one line until Enter or longer text; send button uses a weight-300 arrow and pale blue disabled state per design system; fixed blank numbers in sample answers (PM) — changelog.md
+- 2026-12-30 — Claude — Walkthrough dashboard: removed the "Google not connected" label (PM) — changelog.md
+- 2026-12-30 — Claude — Walkthrough dashboard: removed borders from all sections; review cards keep theirs (PM) — changelog.md
+- 2026-12-30 — Claude — Walkthrough: removed the "Location created" interim screen and footer label; choosing a business opens the dashboard directly (PM) — changelog.md
+- 2026-12-30 — Claude — Walkthrough location modal: illustration redrawn to show your own business with its rating and reviews, not a ranked list and map (PM) — changelog.md
+- 2026-12-30 — Claude — Walkthrough location modal: tighter result cards; illustration on white, no mock browser bar, café content instead of pizza (PM) — changelog.md
+- 2026-12-30 — Claude — Walkthrough location modal: search results as cards (PM trying it) — changelog.md
+- 2026-12-30 — Claude — Walkthrough dashboard: greeting beside the AI icon, café name and address removed from the profile card (PM); restored regular heading weight — changelog.md
+- 2026-12-30 — Claude — Walkthrough location modal results: letter avatar instead of the Google logo, no Select button, as in onboarding (PM) — changelog.md
+- 2026-12-30 — Claude — Walkthrough AI Recommendations: one task listing several suggestions with a single button, not separate numbered tasks (PM) — changelog.md
+- 2026-12-30 — Claude — Walkthrough ask bar: corner radius 16px → 8px (PM) — changelog.md
+- 2026-12-30 — Claude — Walkthrough dashboard: added a short greeting with no description line (PM) — changelog.md
+- 2026-12-30 — Claude — Walkthrough dashboard: AI Recommendations redone as the earlier "Your next steps" list; compact numbers with rating stars; profile completeness kept (PM) — changelog.md
+- 2026-12-30 — Claude — Walkthrough dashboard: new AI input with three suggestion prompts and sample answers, from the earlier reputation-only prototype (ask-bar.js, PM asked); restored the Getting started pill — changelog.md
+- 2026-12-30 — Claude — Walkthrough dashboard: each review is its own card; headings and stat numbers in regular weight (PM) — changelog.md
+- 2026-12-30 — Claude — Walkthrough AI Recommendations: one "Start here" suggestion, other four collapsed; Connect Google line kept (PM, Mobbin reference) — changelog.md
+- 2026-12-30 — Claude — Walkthrough dashboard after search (PM): new profile card with star rating; removed photos, business details and repeated rating heading; reviews grouped in one section, AI Recommendations below — changelog.md, trial-dashboard.md
+- 2026-12-30 — Claude — Walkthrough location modal: removed description and field label, added the onboarding search illustration (PM) — changelog.md
+- 2026-12-30 — Claude — Walkthrough: new location search, public Google data with onboarding-style review cards, Location Details matched to production (PM) — trial-dashboard.md, changelog.md
+- 2026-12-30 — Claude — Walkthrough goal screen: added the settled cards from the Reviews V2 animation (PM) — trial-dashboard.md, changelog.md
+- 2026-12-30 — Claude — Copied the walkthrough into `V2Walkthrough/`, moved research pages to `prototypes/research/` (PM) — trial-dashboard.md, decisions.md, architecture.md, tasks.md, changelog.md
+- 2026-12-30 — Codex — Recorded the V2 walkthrough, positive PM feedback and remaining assumptions — trial-dashboard.md, decisions.md, tasks.md, open-questions.md, changelog.md
+- 2026-12-29 — Claude — No-location journey is out of scope (PM) — trial-dashboard.md, decisions.md, changelog.md
+- 2026-12-29 — Codex — Documented the three onboarding paths and retired earlier dashboard guidance from active use — trial-dashboard.md, onboarding.md, dashboard.md, components.md, decisions.md, tasks.md, open-questions.md, changelog.md
+- 2026-12-29 — Claude — Design system and icon rules carry into the fresh start (PM) — decisions.md, open-questions.md, changelog.md
+- 2026-12-29 — Claude — Fresh start (PM): moved all iterations to `prototypes/`, fixed their links — decisions.md, dashboard.md, tasks.md, open-questions.md, architecture.md, changelog.md
+- 2026-12-29 — Claude — Phase 1 draft: trend beside the number on metric cards (PM) — dashboard.md, changelog.md
+- 2026-12-29 — Claude — Phase 1 draft: unreplied review card (PM's spec) — dashboard.md, changelog.md
+- 2026-12-29 — Claude — Phase 1 draft: campaigns section beside reviews (PM) — dashboard.md, changelog.md
+- 2026-12-29 — Claude — Phase 1 draft: more sample search terms (PM) — changelog.md
+- 2026-12-29 — Claude — Phase 1 draft: more space between search term rows (PM) — changelog.md
+- 2026-12-29 — Claude — Phase 1 draft: removed the "Add these words to your description" link (PM) — changelog.md
+- 2026-12-29 — Claude — Phase 1 draft: new chart description copy (PM) — changelog.md
+- 2026-12-29 — Claude — Phase 1 draft: removed the search card subtitle (PM), aligned the trend values — changelog.md
+- 2026-12-29 — Claude — Phase 1 draft: smaller location chip on the chart (PM) — changelog.md
+- 2026-12-29 — Claude — Phase 1 draft: Total reviews is a separate metric card (PM) — dashboard.md, changelog.md
+- 2026-12-29 — Claude — Phase 1 draft: metric cards back in a row, search terms beside the chart (PM) — dashboard.md, changelog.md
+- 2026-12-29 — Claude — Phase 1 draft: side-by-side block layout (proposed) — dashboard.md, changelog.md
+- 2026-12-29 — Claude — Phase 1 draft: full-width page with 24px side margins (PM) — dashboard.md, changelog.md
+- 2026-12-29 — Claude — Phase 1 draft: removed card borders (PM) — dashboard.md, changelog.md
+- 2026-12-29 — Claude — Phase 1 draft: search terms now use the AI dashboard card design (PM) — dashboard.md, changelog.md
+- 2026-12-29 — Claude — Phase 1 draft: Latest reviews now uses the onboarding review card (PM) — dashboard.md, changelog.md
+- 2026-12-29 — Claude — Phase 1 draft: graph is now a Customer actions chart with design system chart colours (PM) — dashboard.md, changelog.md
+- 2026-12-29 — Claude — Phase 1 draft: Google metric cards separated from the graph (PM) — dashboard.md, changelog.md
+- 2026-12-29 — Claude — Phase 1 draft: summary metrics split into separate cards (PM) — dashboard.md, changelog.md
+- 2026-12-29 — Claude — Phase 1 draft: summary metrics now use the AI dashboard's design (PM) — dashboard.md, changelog.md
+- 2026-12-29 — Claude — Phase 1 draft: the Manage pill is now called "Edit dashboard" (PM) — dashboard.md, changelog.md
+- 2026-12-29 — Claude — Phase 1 draft: Manage is now a pill (PM) — changelog.md
+- 2026-12-29 — Claude — Removed the next steps card from the phase 1 draft (PM, for later) — decisions.md, dashboard.md, changelog.md
+- 2026-12-29 — Claude — Phase 1 draft: added a Manage button to add or remove metrics (PM, from the Bonsai reference) and fixed reviewer findings — dashboard.md, changelog.md
+- 2026-12-29 — Claude — Built the phase 1 draft (prototype/versions/phase1-opted-in.html), added it to the scenario menu and fixed the "Opted In" link to AI Native.html — dashboard.md, tasks.md, changelog.md
+- 2026-12-29 — Claude — Added the PM's BrightLocal marketing screenshot to the references artifact (PM: not the actual product, but a good reference) — changelog.md
+- 2026-12-29 — Claude — Recorded PM decision: listing analytics from Google data, no location performance score — decisions.md, open-questions.md, changelog.md
+- 2026-12-29 — Claude — Removed the Yext report image from the references artifact (PM) — changelog.md
+- 2026-12-29 — Claude — Added the PM's Yext custom dashboard screenshot to the references artifact — changelog.md
+- 2026-12-29 — Claude — Removed the Yext dashboard list image from the references artifact (PM comment) — changelog.md
+- 2026-12-29 — Claude — Added two Yext analytics screens to the references artifact (PM) — changelog.md
+- 2026-12-29 — Claude — Added three Yext analytics dashboard screens to research/dashboard-references.html (PM) — changelog.md
+- 2026-12-29 — Claude — Removed the older Uberall home card from the references artifact (PM comment) — changelog.md
+- 2026-12-29 — Claude — Removed Uberall's seven promo graphics from the references board and artifact (PM) — changelog.md
+- 2026-12-29 — Claude — Added the PM's two Uberall video frames to the private references artifact — changelog.md
+- 2026-12-29 — Claude — Added the Uberall home screens to the private references artifact (PM) — changelog.md
+- 2026-12-29 — Claude — Added Uberall home page screens to research/dashboard-references.html (PM) — changelog.md
+- 2026-12-29 — Claude — Put the dashboard references in a private artifact (PM): https://claude.ai/artifact/MFLG7GUHhLqQQ2njgVp2eE — changelog.md
+- 2026-12-29 — Claude — Built research/dashboard-references.html, a board of reputation and listings dashboards — tasks.md, changelog.md
+- 2026-12-29 — Claude — Recorded the phase 1 (no AI) direction (PM) — decisions.md, open-questions.md, tasks.md, changelog.md
+- 2026-12-28 — Claude — Recorded: trial banner belongs to the product, not the prototypes (PM) — decisions.md, changelog.md
+- 2026-12-28 — Claude — Listings Only: removed "Last 30 days" from the search card (PM) — changelog.md
+- 2026-12-28 — Claude — Listings Only: removed the Google activity line (PM) — changelog.md
+- 2026-12-28 — Claude — Listings Only: status labels moved beside the numbers, "Needs attention" (PM) — dashboard.md, changelog.md
+- 2026-12-28 — Claude — Listings Only: top metric sizes matched to the trial page (18px number, 12px label) — changelog.md
+- 2026-12-28 — Claude — Listings Only: "In sync" is now "Synced" with a plain green check (PM) — dashboard.md, changelog.md
+- 2026-12-28 — Claude — Versioned the scenario dropdown script so browsers pick up changes — changelog.md
+- 2026-12-28 — Claude — Scenario dropdown: removed the descriptions (PM) — changelog.md
+- 2026-12-28 — Claude — Listings Only: Instagram activity now reads "Opted in to Instagram" (PM) — changelog.md
+- 2026-12-28 — Claude — Listings Only: removed the Apple Maps activity line (PM) — changelog.md
+- 2026-12-28 — Claude — Listings Only: Bing activity now reads "Opted in to Bing Maps" (PM) — changelog.md
+- 2026-12-28 — Claude — Listings Only: "Recent activity" title in regular weight (PM) — changelog.md
+- 2026-12-28 — Claude — Listings Only: "Being updated" renamed "Syncing" (PM) — dashboard.md, changelog.md
+- 2026-12-28 — Claude — Listings Only: statuses shown side by side — dashboard.md, changelog.md
+- 2026-12-28 — Claude — Listings Only: trying three listing statuses as the top card (PM) — dashboard.md, changelog.md
+- 2026-12-28 — Claude — Apple and Bing logos made round badges, no longer stretched — changelog.md
+- 2026-12-28 — Claude — Listings Only: removed the sentence under needs attention (PM) — changelog.md
+- 2026-12-28 — Claude — Listings Only: removed the hint under profile completeness (PM) — changelog.md
+- 2026-12-28 — Claude — Listings Only: tried completeness, needs attention and recent activity (PM) — dashboard.md, open-questions.md, changelog.md
+- 2026-12-28 — Claude — Recorded PM decision: Listings page not built around Google numbers — dashboard.md, changelog.md
+- 2026-12-28 — Claude — Listings Only: removed the links in the top metrics; recorded that the counts lack context (PM) — dashboard.md, changelog.md
+- 2026-12-28 — Claude — Listings Only: search card titled "on Google" and moved above next steps (PM) — dashboard.md, changelog.md
+- 2026-12-28 — Claude — Listings Only: publisher tiles replaced by Opted-in, Synced, Requested and Actions counts (PM) — dashboard.md, changelog.md
+- 2026-12-28 — Claude — Listings Only: applied agent review findings (status count, order, wording, listings-only answers, menu close) — dashboard.md, changelog.md
+- 2026-12-28 — Claude — Recorded plans and pricing (PM); removed Library and Reports from the Listings Only sidebar — dashboard.md, changelog.md
+- 2026-12-28 — Claude — First draft of the Listings Only scenario page, linked from the dropdown — dashboard.md, changelog.md
+- 2026-12-28 — Claude — Noted the publisher display rule for paid Listings and Bundle users (PM) — dashboard.md, open-questions.md, changelog.md
+- 2026-12-28 — Claude — Added "Bundle" to the converted scenarios in the dropdown (PM) — dashboard.md, changelog.md
+- 2026-12-28 — Claude — Reputation Only: reverted the separate total reviews metric (PM) — dashboard.md, changelog.md
+- 2026-12-28 — Claude — Reputation Only: added total reviews and average reply time metrics (PM) — dashboard.md, open-questions.md, changelog.md
+- 2026-12-28 — Claude — Recorded PM decision: no Listings upsell on Reputation Only — dashboard.md, open-questions.md, changelog.md
+- 2026-12-28 — Claude — First draft of the Reputation Only scenario page, linked from the dropdown — dashboard.md, open-questions.md, changelog.md
+- 2026-12-28 — Claude — Auth Skipped: profile fixes moved to step 2 (PM) — dashboard.md, changelog.md
+- 2026-12-28 — Claude — Auth Skipped greeting line rewritten at PM request (wording proposed) — changelog.md, dashboard.md
+- 2026-12-28 — Claude — Auth Skipped goal bar: "Your current rating" above the star replaces "3.8 from 375 reviews" (PM) — changelog.md
+- 2026-12-28 — Claude — Removed the recent reviews card from Auth Skipped (PM) — dashboard.md, changelog.md
+- 2026-12-28 — Claude — First draft of the Auth Skipped scenario page, linked from the dropdown — dashboard.md, open-questions.md, changelog.md
+- 2026-12-28 — Claude — Added a scenario dropdown on the profile icon (indexv2.html and the new-business page) — dashboard.md, tasks.md, changelog.md
 - 2026-12-28 — Claude — Committed and pushed everything to main at PM request, including indexv2.html and the scenario pages — dashboard.md
 - 2026-12-28 — Claude — Experiment copy is now indexv2.html (renamed by the PM); localhost:3000 opens it locally — dashboard.md, tasks.md
 - 2026-12-27 — Claude — Stop button uses the PM's icon (32px, grey) in the experiment copy — dashboard.md

@@ -2,6 +2,33 @@
 
 Add new entries at the top. Format: date, decision, who decided, why. Record reversals here too; don't delete old entries.
 
+## 2026-12-30: work continues on a copy of the walkthrough
+- **Decided by:** PM
+- **Decision:** `V2Walkthrough/` in this project is the fresh starting point. All older pages, including research pages, are under `prototypes/`.
+
+## 2026-12-30 — Profile review after business search
+- **Prototype choice by Jatin.** Reuse the profile recommendations missed during onboarding so users can inspect useful changes before Google sign-in. The PM liked the direction. Checklist ownership and production decisions remain unchanged.
+
+## 2026-12-29 — Continue from onboarding
+- **Decided by the PM.** Use [the new brief](trial-dashboard.md) for the three arrival states. The dashboard should make the next step clear using what the product already knows. Earlier approaches left users to prioritise unrelated information.
+- Business selection creates the location independently of Google authorisation. Show the checklist only when no location exists. Avoid sample data and a second Quick Request experience in chat.
+- **Proposed.** Checklist dismissal, the precise action per goal and the return experience need validation.
+
+## 2026-12-29: the no-location journey is out of scope
+- **Decided by:** PM
+- **Decision:** we don't design the experience for users who skipped onboarding and have no location. We assume some experience will exist for them.
+- **Leaves in scope:** the other two journeys in trial-dashboard.md (business selected but Google not connected; Google connected).
+
+## 2026-12-29: design system and icon rules carry into the fresh start
+- **Decided by:** PM
+- **Decision:** keep the rules in AGENTS.md: SocialPilot design system colours and type sizes only, and Material Symbols icons (never hand-drawn), with the listed exceptions.
+
+## 2026-12-29: fresh start; all earlier iterations moved to `prototypes/`
+- **Decided by:** PM
+- **Decision:** step back from what was discussed so far, move every iteration to `prototypes/` and start a fresh journey.
+- **Done:** `prototype/` renamed to `prototypes/`; `AI Native.html` moved into `prototypes/versions/`; the old local copy of the previous main page kept as `prototypes/versions/main-previous.html`. Nothing was deleted by this move.
+- **Effect on older entries:** earlier entries here and in dashboard.md use the old paths and are history. Which of them still apply is not decided (open-questions.md).
+
 ## 2026-12-25: the recommended action is the weekend survey
 - **Decided by:** PM
 - **Decision:** keep the survey action with "Preview survey" on `index.html`. Later the same day the PM asked for clearer wording and removed "Not now".
@@ -133,3 +160,20 @@ Add new entries at the top. Format: date, decision, who decided, why. Record rev
 - **Decided by:** PM.
 - **Decision:** the search and mention cards offer "Ask AI" on hover, like the metrics, styled as a black underlined link. The "Add them to my description" link is gone.
 - **Why:** follows from having two different link styles on the page.
+
+## 2026-12-28: No trial banner in the prototypes (PM)
+The trial banner is expected to be in the real product, so the dashboard concepts don't show one. Don't raise its absence as a gap.
+
+## 2026-12-29: Phase 1 is a more useful dashboard without AI (PM)
+- **Decided by:** PM.
+- **Decision:** phase 1 improves the existing dashboard and makes it more useful, with no AI. Then measure whether it moves conversion, feature discovery and repeat users. Learnings from the new dashboard concepts feed into it.
+- **Effect:** the AI concept prototypes are a source of learnings, not the phase 1 build.
+
+## 2026-12-29: Listing analytics from Google data; no location performance score (PM)
+- **Decided by:** PM.
+- **Decision:** we will be introducing listing analytics. Use whatever Google Business Profile data is possible for listings. A location performance score is out: we don't have it today.
+- **Effect:** reference patterns built on a per-location score (Uberall) are not for phase 1. Which Google metrics to show is not decided yet.
+
+## 2026-12-29: No next steps card in the phase 1 draft for now (PM)
+- **Decided by:** PM.
+- **Decision:** remove the "Your next steps" checklist from the phase 1 draft. To be considered later, not rejected.

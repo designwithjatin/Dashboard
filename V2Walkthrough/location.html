@@ -1,0 +1,159 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Location Details</title><link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20,300,0,0&icon_names=badge,error,warning&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>body,button,input,select,textarea{font-family:var(--font)}
+body{background:var(--srf-page);height:auto;display:block;padding:0 24px 60px}
+.ms{font-family:'Material Symbols Rounded';font-weight:300;font-size:16px;line-height:16px;width:16px;overflow:hidden;white-space:nowrap;flex:none;display:inline-block;font-variation-settings:'FILL' 0,'wght' 300}
+#bar{position:sticky;top:0;z-index:4;background:var(--srf-page);padding:16px 0}
+#toolbar{display:flex;align-items:center;gap:16px;background:var(--srf-card);border-radius:8px;padding:8px 16px;font:var(--body-xs);color:var(--txt-secondary)}
+progress{flex:1;min-width:24px;height:6px;border:0;border-radius:4px;appearance:none;background:var(--dvdr-secondary)}
+progress::-webkit-progress-bar{background:var(--dvdr-secondary);border-radius:4px}
+progress::-webkit-progress-value{background:#FFDC53;border-radius:4px}
+#layout{display:grid;grid-template-columns:minmax(160px,16%) minmax(0,1fr);gap:24px}
+#links{position:sticky;top:66px;align-self:start}
+#links button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:32px;background:none;text-align:left;padding:0 8px;border:0;border-radius:2px;font:var(--body-sm);color:var(--txt-primary);cursor:pointer}
+#links button.active{color:var(--brand-primary)}
+#links button:disabled{color:var(--txt-secondary);cursor:default}
+.dot{width:6px;height:6px;border-radius:50%;background:#EE3819;flex:none}
+#links .ms{color:#D97F02}
+.profile-form{padding:0;overflow:visible}
+.strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;background:#F5F5F5;border-radius:8px;padding:8px 16px}
+.strip span{display:inline-flex;align-items:center;gap:8px;min-height:20px}
+.strip b{font-weight:400;color:var(--txt-secondary)}
+.form-card{scroll-margin-top:66px}
+.form-card__head{border:0;padding:16px 16px 0}
+.form-card__title{flex-wrap:wrap;gap:8px 16px}
+.form-card__title h2{border-bottom:2px solid #FFDC53;padding:0 8px 8px;font-weight:400}
+.form-card__body{padding:16px 16px 24px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 30px;align-items:start}
+.cols .form-col{min-width:0}
+.field__label img{width:16px;height:16px}
+.input--area-lg{height:90px}
+.form-half{width:calc(50% - 15px)}
+.geo-map{height:232px}
+.map-tile{position:absolute;top:0;left:0;width:100%;aspect-ratio:272/177}
+.map-tile img{position:absolute}
+.field__label .link-btn{height:18px}
+.field.is-error .input{border-color:#EE3819}
+.msg{display:flex;align-items:center;gap:8px;font:var(--body-xs);color:#EE3819}
+.msg--warn{color:#D97F02}
+.msg[hidden],.ai-note[hidden]{display:none}
+.ai-note{max-width:640px;margin:0}
+@media(max-width:720px){body{padding:0 8px 40px}#bar{padding:8px 0}#toolbar{height:32px}.form-card__divider{display:none}.geo-map{height:200px}#layout{display:block}#links{display:flex;overflow-x:auto;scrollbar-width:none;top:48px;z-index:3;background:var(--srf-page);padding:4px 0;margin-bottom:8px}#links button{width:auto;flex:none;white-space:nowrap}.cols,.form-row{display:flex;flex-direction:column;align-items:stretch;gap:16px}.cols>*,.form-row>*{width:100%;flex:none}.form-half{width:100%}.input--area-lg{height:130px}.input--area-sm{height:74px}.form-card{scroll-margin-top:96px}}
+</style><body><div id="bar"><div id="toolbar"><span>75% completed</span><progress value="75" max="100" aria-label="Profile completion"></progress></div></div>
+<div id="layout"><nav id="links" aria-label="Location sections"></nav><div class="profile-form">
+        <div class="strip"><span><img src="assets/info.svg" alt="" width="16" height="16"><b>Nickname:</b><span id="nickname"></span></span><span><span class="ms" aria-hidden="true">badge</span><b>ID:</b><span id="loc-id"></span></span></div>
+
+        <section class="form-card">
+          <header class="form-card__head"><div class="form-card__title"><h2>Basic Information</h2><span class="form-card__divider"></span><span class="form-card__note"><img src="assets/ai-filled.svg" alt="" width="16" height="16">Added from your public Google profile.</span></div></header>
+          <div class="form-card__body">
+            <div class="cols">
+              <div class="form-col">
+                <div class="field"><label class="field__label" for="form-name">Name<span aria-hidden="true">*</span></label><input class="input" type="text" id="form-name" value="Third Wave Coffee"><span class="msg" id="msg-name" role="status" hidden><span class="ms" aria-hidden="true">error</span>Name is required.</span></div>
+                <div class="field"><label class="field__label" for="form-email">Email</label><input class="input" type="email" id="form-email" value=""></div>
+                <div class="field"><label class="field__label" for="form-country">Country<span aria-hidden="true">*</span></label><select class="input input--select" id="form-country"><option>India</option></select></div>
+                <div class="field"><label class="field__label" for="form-address">Street Address<span aria-hidden="true">*</span></label><textarea class="input input--address" id="form-address"></textarea><span class="msg" id="msg-address" role="status" hidden><span class="ms" aria-hidden="true">error</span>Street Address is required.</span></div>
+                <div class="field"><label class="field__label" for="form-city">City<span aria-hidden="true">*</span></label><input class="input" type="text" id="form-city" value="Ahmedabad"><span class="msg" id="msg-city" role="status" hidden><span class="ms" aria-hidden="true">error</span>City is required.</span></div>
+                <div class="field"><label class="field__label" for="form-state">State/Region<span aria-hidden="true">*</span></label><input class="input" type="text" id="form-state" value="Gujarat"><span class="msg" id="msg-state" role="status" hidden><span class="ms" aria-hidden="true">error</span>State/Region is required.</span></div>
+                <div class="field"><label class="field__label" for="form-zip">ZIP/Post Code<span aria-hidden="true">*</span></label><input class="input" type="text" id="form-zip" value=""><span class="msg" id="msg-zip" role="status" hidden><span class="ms" aria-hidden="true">error</span>ZIP/Post Code is required.</span></div>
+              </div>
+              <div class="form-col">
+                <div class="field"><label class="field__label" for="form-website">Website</label><input class="input" type="url" id="form-website" value="https://thirdwavecoffee.example.com"><span class="msg msg--warn" id="msg-website" role="status" hidden><span class="ms" aria-hidden="true">warning</span>Add a website to help publishers verify your business.</span></div>
+                <div class="field"><div class="field__label field__label--split"><span>Map Location<span aria-hidden="true">*</span></span><button type="button" class="link-btn" id="adjust"><img src="assets/edit.svg" alt="" width="16" height="16">Adjust</button></div><div class="geo-map" role="img" aria-label="Illustrative map with a pin on the location"><div class="map-tile"><img src="assets/map-1.svg" alt="" style="left:0.00%;top:0.00%;width:100.00%;height:99.97%"><img src="assets/map-2.svg" alt="" style="left:0.00%;top:0.00%;width:100.03%;height:99.97%"><img src="assets/map-3.svg" alt="" style="left:64.36%;top:0.00%;width:25.53%;height:42.46%"><img src="assets/map-4.svg" alt="" style="left:0.03%;top:87.79%;width:10.46%;height:12.19%"><img src="assets/map-pin.svg" alt="" style="left:63.63%;top:8.68%;width:12.45%;height:26.31%"><img src="assets/map-5.svg" alt="" style="left:3.36%;top:61.09%;width:35.82%;height:38.88%"><img src="assets/map-6.svg" alt="" style="left:54.21%;top:49.98%;width:45.82%;height:50.02%"></div></div></div>
+                <div class="field"><label class="field__label" for="form-lat">Latitude</label><input class="input" type="text" id="form-lat" value=""></div>
+                <div class="field"><label class="field__label" for="form-lng">Longitude</label><input class="input" type="text" id="form-lng" value=""></div>
+              </div>
+            </div>
+            <div class="cols">
+              <div class="field"><label class="field__label" for="form-phone">Phone Number<span aria-hidden="true">*</span></label><span class="input input--phone"><span class="phone__country" aria-label="Country code +91"><img src="assets/flag-in.svg" alt="" width="24" height="18"><img src="assets/dropdown.svg" alt="" width="24" height="24"></span><input type="tel" id="form-phone" value="00000 00000"></span><span class="msg" id="msg-phone" role="status" hidden><span class="ms" aria-hidden="true">error</span>Phone number is required.</span></div>
+              <div class="field"><label class="field__label" for="form-phone-alt">Alternative Phone Number</label><span class="input input--phone"><span class="phone__country" aria-label="Country code +91"><img src="assets/flag-in.svg" alt="" width="24" height="18"><img src="assets/dropdown.svg" alt="" width="24" height="24"></span><input type="tel" id="form-phone-alt" value=""></span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="form-card" data-ai-corrected>
+          <header class="form-card__head">
+            <div class="form-card__title"><h2>Category</h2></div>
+          </header>
+          <div class="form-card__body">
+            <div class="form-row form-row--loose">
+              <div class="field"><label class="field__label" for="primary-cat">Primary Business Category<span aria-hidden="true">*</span><img src="assets/info.svg" alt="" width="16" height="16"></label><select class="input input--select" id="primary-cat" aria-describedby="note-primary"><option>Coffee Shop</option><option>Café</option><option>Restaurant</option></select><p class="ai-note" id="note-primary"><img src="assets/ai-filled.svg" alt="" width="16" height="16"><span>Suggested “Coffee Shop” over the “Café” on your Google profile, because it describes specialty coffee more precisely.</span></p></div>
+              <div class="field"><label class="field__label" for="secondary-cat">Secondary Business Category<span aria-hidden="true">*</span><img src="assets/info.svg" alt="" width="16" height="16"></label><input class="input" id="secondary-cat" aria-describedby="note-secondary" type="text" value="Café"><span class="msg" id="msg-secondary" role="status" hidden><span class="ms" aria-hidden="true">error</span>Secondary Business Category is required.</span><p class="ai-note" id="note-secondary"><img src="assets/ai-filled.svg" alt="" width="16" height="16"><span>Kept “Café”, the category on your Google profile, as your secondary category.</span></p></div>
+            </div>
+            <div class="field form-loose"><span class="field__label">Additional Categories<img src="assets/info.svg" alt="" width="16" height="16"></span><div class="input input--tags" data-tags><span class="tag">Coffee Store<button type="button" aria-label="Remove Coffee Store"><img src="assets/clear.svg" alt="" width="16" height="16"></button></span><input type="text" aria-label="Add category" aria-describedby="note-additional"></div><p class="ai-note" id="note-additional"><img src="assets/ai-filled.svg" alt="" width="16" height="16"><span>Suggested “Coffee Store”. Keep it only if customers can buy coffee beans at this location.</span></p></div>
+          </div>
+        </section>
+
+        <section class="form-card" data-ai-corrected>
+          <header class="form-card__head">
+            <div class="form-card__title"><h2>About</h2></div>
+          </header>
+          <div class="form-card__body">
+            <div class="field field--area"><label class="field__label" for="about-desc">Description<img src="assets/info.svg" alt="" width="16" height="16"></label><span class="input input--area input--area-lg"><textarea id="about-desc" aria-describedby="note-desc" data-count></textarea><span class="char-count">0</span></span><p class="ai-note" id="note-desc"><img src="assets/ai-filled.svg" alt="" width="16" height="16"><span>Drafted from the name, category and area on your Google profile. Check the details before you publish.</span></p></div>
+            <div class="field field--area"><label class="field__label" for="about-short">Short Description<img src="assets/info.svg" alt="" width="16" height="16"></label><span class="input input--area input--area-sm"><textarea id="about-short" aria-describedby="note-short" data-count maxlength="150"></textarea><span class="char-count">0</span></span><p class="ai-note" id="note-short"><img src="assets/ai-filled.svg" alt="" width="16" height="16"><span>Drafted as a shorter version of the description, so customers can read it at a glance.</span></p></div>
+            <div class="field form-loose"><span class="field__label">Amenities<img src="assets/info.svg" alt="" width="16" height="16"></span><div class="input input--tags" data-tags><span class="tag">Parking<button type="button" aria-label="Remove Parking"><img src="assets/clear.svg" alt="" width="16" height="16"></button></span><span class="tag">Free Wi-Fi<button type="button" aria-label="Remove Free Wi-Fi"><img src="assets/clear.svg" alt="" width="16" height="16"></button></span><input type="text" aria-label="Add amenity" aria-describedby="note-amenities"></div><p class="ai-note" id="note-amenities"><img src="assets/ai-filled.svg" alt="" width="16" height="16"><span>Suggested Parking and Free Wi-Fi as common café amenities. Confirm both before you publish.</span></p></div>
+            <div class="field form-loose"><label class="field__label" for="about-lang">Language<img src="assets/info.svg" alt="" width="16" height="16"></label><select class="input input--select form-half" id="about-lang" aria-describedby="note-language"><option>English</option><option>Hindi</option></select><p class="ai-note" id="note-language"><img src="assets/ai-filled.svg" alt="" width="16" height="16"><span>Set to English, the language of the public reviews on your Google profile.</span></p></div>
+          </div>
+        </section>
+</div></div>
+<script>
+const get=id=>document.getElementById(id),area=new URLSearchParams(location.search).get('area')||'Navrangpura'
+// Fictional sample data: approximate area centres, not a real outlet
+const places={Navrangpura:[23.0365,72.5611,'10421'],Bodakdev:[23.0395,72.5066,'10422'],'Prahlad Nagar':[23.0120,72.5108,'10423']}
+const [lat,lng,id]=places[area]||places.Navrangpura
+get('nickname').textContent=area;get('loc-id').textContent=id
+get('form-address').value=area
+get('form-lat').value=lat.toFixed(6);get('form-lng').value=lng.toFixed(6)
+get('about-desc').value='Third Wave Coffee in '+area+', Ahmedabad serves specialty coffee, from rich espresso to cold brew. Stop by for a quick takeaway or settle in with a freshly brewed cup.'
+get('about-short').value='Specialty coffee, espresso and cold brew in '+area+', Ahmedabad.'
+get('adjust').onclick=()=>get('form-lat').select()
+
+const cards=[...document.querySelectorAll('.form-card')],links=get('links')
+function activate(i){[...links.children].forEach((b,j)=>{b.classList.toggle('active',i===j);if(i===j)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
+// A clicked item stays current until the user scrolls by hand
+let picked=false
+;['Basic Information','Category','About','Services','Hours','Payment','Media','Social Media'].forEach((title,i)=>{
+ const b=document.createElement('button');b.type='button';b.innerHTML='<span>'+title+'</span>';links.append(b)
+ if(i>=cards.length){b.disabled=true;b.title='Outside this prototype';return}
+ b.onclick=()=>{picked=true;activate(i);scrollTo({top:cards[i].getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(cards[i]).scrollMarginTop),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+})
+activate(0)
+;['wheel','touchstart','keydown'].forEach(t=>addEventListener(t,e=>{if(!links.contains(e.target))picked=false},{passive:true}))
+addEventListener('scroll',()=>{
+ if(picked)return
+ let i=0;cards.forEach((c,j)=>{if(c.getBoundingClientRect().top<innerHeight/3)i=j})
+ if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)i=cards.length-1
+ activate(i)
+},{passive:true})
+
+// Production-style messages for missing details, with a marker in the section list
+const checks=[['form-name','name',0],['form-address','address',0],['form-city','city',0],['form-state','state',0],['form-zip','zip',0],['form-phone','phone',0],['form-website','website',0,true],['secondary-cat','secondary',1]]
+function validate(){
+ const state=cards.map(()=>({}))
+ checks.forEach(([input,key,section,warn])=>{
+  const el=get(input),empty=!el.value.trim()
+  get('msg-'+key).hidden=!empty
+  if(!warn){el.closest('.field').classList.toggle('is-error',empty);el.setAttribute('aria-invalid',empty)}
+  if(empty){el.setAttribute('aria-describedby','msg-'+key);state[section][warn?'warning':'error']=true}
+  else if(el.getAttribute('aria-describedby')==='msg-'+key)el.removeAttribute('aria-describedby')
+ })
+ state.forEach((s,i)=>{
+  const b=links.children[i];b.querySelectorAll('.dot,.ms').forEach(m=>m.remove())
+  if(s.error)b.insertAdjacentHTML('beforeend','<span class="dot" role="img" aria-label="Has errors"></span>')
+  else if(s.warning)b.insertAdjacentHTML('beforeend','<span class="ms" role="img" aria-label="Has warnings">warning</span>')
+ })
+}
+checks.forEach(([input])=>get(input).addEventListener('input',validate))
+validate()
+
+// The reason no longer applies once the user changes the value
+const dropNote=el=>{const n=el.closest('.field')?.querySelector('.ai-note');if(n){n.hidden=true;el.closest('.field').querySelector('[aria-describedby="'+n.id+'"]')?.removeAttribute('aria-describedby')}}
+document.querySelectorAll('[aria-describedby^="note-"]:not([aria-label])').forEach(el=>el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>dropNote(el)))
+document.querySelectorAll('[data-count]').forEach(t=>{t.oninput=()=>t.nextElementSibling.textContent=t.value.length+(t.maxLength>0?' / '+t.maxLength:'');t.oninput()})
+document.querySelectorAll('[data-tags]').forEach(d=>{
+ const input=d.querySelector('input'),template=d.querySelector('.tag').cloneNode(true)
+ d.onclick=e=>{const btn=e.target.closest('button');if(btn){dropNote(d);btn.parentElement.remove()}}
+ input.onkeydown=e=>{if(e.key==='Enter'&&input.value.trim()){let t=template.cloneNode(true);dropNote(d);t.firstChild.textContent=input.value.trim();t.querySelector('button').setAttribute('aria-label','Remove '+input.value);input.before(t);input.value=''}}
+})
+</script></body></html>

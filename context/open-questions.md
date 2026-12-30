@@ -3,6 +3,13 @@
 When a question is answered, move it to **Answered** with the answer and date, and log any decision that follows in decisions.md.
 
 ## Open
+- **2026-12-30** Does profile review feel relevant after a default goal about getting reviews? What should take priority when the user explicitly chose review collection?
+- **2026-12-30** Which profile fields and opt-in statuses can we verify before Google connection, and how should we calculate completeness?
+- **2026-12-29** Can users dismiss the checklist, and where does search remain available?
+- **2026-12-29** Which actions require a Google connection? Can an unconnected location provide a valid review link or QR code? Should connection lead the second path or appear at the point of need?
+- **2026-12-29** How should we choose the next action when evidence is limited, the business has no reviews, or several issues compete? What should returning and paid users see?
+
+## Earlier questions · historical only
 1. What exactly fires `Rv Trial Activated`: clicking the "Reviews + Listings" tab, or starting the trial on purpose? Are many of the 3,221 trials existing SocialPilot customers who were just curious?
 2. Are trial users mostly agencies or businesses managing their own locations? This decides what gets built first.
 3. What share of trials connect GBP / Facebook, and what do they do next?
@@ -37,6 +44,8 @@ When a question is answered, move it to **Answered** with the answer and date, a
 - (2026-12-26) "Your next steps": are these three the right steps, and can the product do each one (survey, platform opt-in, website widget)? How are they chosen for other accounts?
 
 ## Answered
+
+- **2026-12-29 — What survives the reset?** Design system and icon rules carry forward. Use [the new brief](trial-dashboard.md) independently of earlier dashboard approaches.
 _None yet._
 
 - (2026-12-24) Recommended action: what counts as "many recent low reviews" (mock uses 6 of the last 10), and is the proposed priority order right?
@@ -46,3 +55,10 @@ _None yet._
 - (2026-12-25) The survey recommended action on the trial dashboard: can Reviews + Listings send a survey today, and if so who receives it? Not checked.
 - (2026-12-26) Chat: should follow-up questions skip the reasoning steps? Reviews V2 shows steps only before the first response.
 - (2026-12-26) On touch screens there is no hover: "Ask AI" is always shown, but how should the mention quotes be reached?
+- (2026-12-28) Auth Skipped: without connecting, how many public reviews can we read, and do we get the total count? Can Quick Request be sent? Are listing opt-ins possible? (Google's public Places API returns at most 5 reviews; not checked against what the product uses.)
+- (2026-12-28) Reputation Only plan: are search terms and Location Details part of it? (Upsell: answered, none.)
+- (2026-12-28) Average reply time: do we store review and reply dates well enough to calculate it, including replies posted outside SocialPilot?
+- (2026-12-28) Paid Listings and Bundle: which 4-5 publishers show on the dashboard, and how does the list differ by country (for example India)?
+- (2026-12-28) Listings dashboard: does the product have a profile completeness score, a per-publisher activity log and duplicate detection?
+- (2026-12-29) Phase 1: what are today's baselines for trial conversion, feature discovery and repeat users, and which events define the last two?
+- (2026-12-29) Listing analytics: which Google metrics will we fetch and show, how much history does Google give and with what delay, and what (if anything) comes from publishers other than Google?

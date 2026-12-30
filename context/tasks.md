@@ -4,12 +4,24 @@ Update this file whenever work starts, changes status or finishes. Format: `- [ 
 
 ## In progress
 
+- [ ] Refine the UI of `V2Walkthrough/` (PM, 2026-12-30). Copied into the project; refinement not started.
+
+- [ ] Define the first useful action for each [trial dashboard journey](trial-dashboard.md) and the return experience (PM, 2026-12-29).
+- [x] Document the new direction and distinguish proposals from decisions (Codex, 2026-12-29).
+
+- [x] Prototype the skipped-onboarding handoff through profile review in V2Walkthrough (Jatin + Codex, 2026-12-30). PM liked the direction. See [walkthrough](trial-dashboard.md).
+- [ ] Test whether trial users see profile review as a useful next step toward their goal (proposed, 2026-12-30).
+
+## Earlier work · historical only
+
+All entries below predate the reset. Do not resume them without a new PM decision.
+
 - [ ] Experiment copy `indexv2.html`: "Your next steps" list, one-line growing chat input, search term trends (PM + Claude, 2026-12-26). PM to decide what moves into `index.html`. See dashboard.md, "Experiment copy".
 - [ ] Connected trial user's dashboard prototypes in `prototype/` (morning brief, day 1 first look, tasks + Locations overview). PM to pick a direction (Claude, 2026-12-23).
 - [ ] Brainstorm a trial dashboard that gives value on day 1 (PM + Claude, 2026-12-14). Main job and principles are set out in dashboard.md.
 - [ ] Set up agent context for the project (Claude, 2026-12-14): CLAUDE.md, AGENTS.md, context/.
 
-## Up next
+## Previous backlog
 - [ ] Scenario to work on: a business with several review platforms (for example Google, Facebook, TripAdvisor, Trustpilot) (PM, 2026-12-26). See dashboard.md, "Scenario: several review platforms".
 - [ ] Rework the story told to trial users on the dashboard (PM, 2026-12-23). See dashboard.md, "PM thoughts for the next round".
 - [ ] Let users remove a metric and add one they want to watch (PM, 2026-12-23).
@@ -40,7 +52,7 @@ Update this file whenever work starts, changes status or finishes. Format: `- [ 
 _None yet. When something is rejected, add it here with the reason and date._
 
 ## Done
-- [x] Research page on the agentic story, patterns and references, private: https://claude.ai/artifact/XR645r4Nrj6iPQriMQpKwY (source in `research/agentic-dashboard.html`) (Claude, 2026-12-23).
+- [x] Research page on the agentic story, patterns and references, private: https://claude.ai/artifact/XR645r4Nrj6iPQriMQpKwY (source in `prototypes/research/agentic-dashboard.html`) (Claude, 2026-12-23).
 - [x] Draft 1 and draft 2 of the brief built as HTML on localhost (Claude, 2026-12-23).
 - [x] Mobbin references for the daily brief and review goal ideas, private: https://claude.ai/artifact/G5ELWVjFeMBGkctV4AH4oD (Claude, 2026-12-23).
 - [x] Dashboard reference gallery (AI-native and review/listing products, plus search keywords), private: https://claude.ai/artifact/NFR1WBpP2LNiX4PpnZboR3 (Claude, 2026-12-23).
@@ -48,3 +60,8 @@ _None yet. When something is rejected, add it here with the reason and date._
 - [x] Three lo-fi dashboard directions drawn (Podium-, Birdeye- and Yext-style) on the canvas "Trial dashboard: three directions": https://claude.ai/artifact/Dhc8n23sdoty7Uquq54uDg (2026-12-16).
 - [x] Baseline trial funnel reviewed: 2.27% trial → paid over 12 months, median time to convert 3.2 days (2026-12-14).
 - [x] Current UAT dashboard reviewed and its problems written down in dashboard.md (2026-12-14).
+
+- (2026-12-28) Scenario dropdown added to the profile icon. Next: design Auth Skipped, Onboarding Skipped, Reputation Only and Listings Only with the PM.
+
+- [x] Reputation and listings dashboard references for phase 1 (Claude, 2026-12-29): prototypes/research/dashboard-references.html.
+- [ ] Phase 1 dashboard draft without AI (cafe owner, GBP opted in): first version built 2026-12-29, waiting for PM feedback.

@@ -7,8 +7,8 @@ For any new coding agent or person joining the project.
 1. `../AGENTS.md`: rules, design direction summary, and the requirement to keep this folder updated.
 2. `product.md`: the problem, the users, and the jobs they are trying to get done.
 3. `data-and-metrics.md`: the numbers behind the problem and the events we track.
-4. `dashboard.md`: full design direction for the dashboard.
-5. `components.md`: component guidance.
+4. [Trial dashboard after onboarding](trial-dashboard.md) is the current product brief. It supersedes earlier dashboard layouts and task lists, including the old direction summary in AGENTS.md.
+5. Keep the design system and icon rules. Consult `dashboard.md` and `components.md` only for historical context.
 6. `architecture.md`: stack and structure (partly TBD).
 7. `decisions.md`: what is settled.
 8. `open-questions.md`: what is not settled.
@@ -33,8 +33,9 @@ Follow section 2 of `AGENTS.md`: update every context file your work touched and
 | onboarding.md | This guide |
 | product.md | Problem, users, jobs to be done |
 | data-and-metrics.md | Funnel numbers, events, data to pull |
-| dashboard.md | Dashboard design direction and current state |
-| components.md | Component guidance |
+| trial-dashboard.md | Current direction, three onboarding paths and proposed interactions |
+| dashboard.md | Archived dashboard explorations |
+| components.md | Archived component explorations |
 | architecture.md | Stack, structure, integrations |
 | decisions.md | Log of decisions |
 | open-questions.md | Unresolved questions |

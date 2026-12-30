@@ -1,5 +1,7 @@
 # Components
 
+> Historical explorations. Use [the current brief](trial-dashboard.md) for new work.
+
 Status labels: **[PM]** decided by the PM, **[Proposed]** not yet confirmed. Nothing here is final until it is logged in decisions.md.
 
 ## Since-last-visit summary [Proposed]
