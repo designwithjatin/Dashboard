@@ -1,0 +1,113 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Listing Publishers</title>
+<!-- Shown inside dashboard.html. Sample data. Layout and publisher names follow the UAT Listing Publishers page, read on 2026-12-30. pub-uat-*.svg logos were copied from that page with the PM’s OK. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20,300,0,0&icon_names=check,expand_more,filter_alt,info,search&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:0 24px 48px;background:#f8f9fa;color:#18181a;font:400 14px/18px "Source Sans 3",sans-serif}
+[hidden]{display:none!important}
+.ms{font-family:"Material Symbols Rounded";font-size:20px;line-height:20px;width:20px;height:20px;overflow:hidden;white-space:nowrap;flex:none}
+.tools{display:flex;flex-wrap:wrap;gap:16px;padding:16px 0}
+.tools label,.tools button{display:flex;align-items:center;gap:8px;height:32px;padding:0 8px;border:1px solid #f2f2f2;border-radius:2px;background:#f2f5f5;color:#5f6166;font:inherit}
+.tools label{width:232px;justify-content:space-between}
+.tools label:focus-within{background:#fff;border-color:#89b9ff}
+.tools input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;color:#18181a}
+.tools button{padding:0 16px 0 12px}
+.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.counts div{background:#fff;border-radius:8px;padding:8px 16px}
+.counts b{display:block;font-size:18px;line-height:22px;font-weight:400}
+.counts span{font-size:12px;line-height:16px;color:#5f6166}
+.where{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin:16px 0 0;color:#5f6166}
+.where b{font-weight:600;color:#18181a}
+.where .ms{font-size:16px;line-height:16px;width:16px;height:16px}
+h2{margin:0;padding:16px 16px 12px;font-size:14px;line-height:18px;font-weight:400;color:#5f6166}
+ul{list-style:none;margin:0;padding:0 16px;background:#fff;border-radius:8px}
+li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:16px;min-height:48px;border-bottom:1px solid #f2f2f2}
+li:last-child{border:0}
+li.head{min-height:40px;font-size:12px;line-height:16px;color:#5f6166}
+.name{display:flex;align-items:center;gap:8px;min-width:0}
+.logo{display:grid;place-items:center;width:24px;height:24px;flex:none}
+.logo img{width:20px;height:20px;object-fit:contain;filter:grayscale(1)}
+li.on .logo img{filter:none}
+.letter{width:20px;height:20px;border-radius:80px;background:#f5f5f5;color:#5f6166;font-style:normal;font-size:12px;line-height:20px;text-align:center}
+.status{display:flex;align-items:center;gap:8px;color:#5f6166}
+.status .ms{color:#5cb85c}
+.opt{justify-self:end;grid-column:4;height:32px;padding:0 8px;border:0;border-radius:2px;background:none;color:#0f67ea;font:inherit;cursor:pointer}
+.opt:hover{background:#ecf3fd}
+.opt:focus-visible{outline:2px solid #89b9ff}
+.end{justify-self:end;grid-column:4;color:#5f6166;padding:0 8px}
+.stack{display:flex;align-items:center}
+.stack>span{display:grid;place-items:center;width:24px;height:24px;border:1px solid #e0e0e0;border-radius:50%;background:#fff}
+.stack>span+span{margin-left:-8px}
+.stack .letter{border:0}
+.stack img{width:16px;height:16px;object-fit:contain;filter:grayscale(1)}
+.stack em{width:24px;height:24px;margin-left:-8px;border:1px solid #e0e0e0;border-radius:50%;background:#f2f5f5;color:#777a80;font-style:normal;font-size:11px;line-height:22px;text-align:center;position:relative}
+.view{display:flex;align-items:center;gap:4px;color:#0f67ea}
+.none{padding:24px 16px;color:#5f6166}
+@media(max-width:600px){body{padding:0 12px 32px}.counts{grid-template-columns:repeat(2,minmax(0,1fr))}li{grid-template-columns:minmax(0,1fr) auto;gap:8px}li>.dash,li.head{display:none}li>.status{grid-column:1;padding-left:32px}li>.opt,li>.end{grid-column:2;grid-row:1}li.closed{padding:8px 0}}
+</style>
+<div class="tools">
+<label><input type="search" id="search" placeholder="Search" aria-label="Search publishers"><span class="ms" aria-hidden="true">search</span></label>
+<button type="button"><span class="ms" aria-hidden="true">filter_alt</span>Filter</button>
+</div>
+<section class="counts" aria-label="Listing status">
+<div><b id="opted">1/133</b><span>Opted-In</span></div>
+<div><b>1</b><span>Synced</span></div>
+<div><b id="requested">0</b><span>Requested</span></div>
+<div><b>0</b><span>Actions</span></div>
+</section>
+<p class="where">Publishers available in <b>United States</b><span class="ms" aria-hidden="true">info</span></p>
+<main></main>
+<p class="none" hidden>No publishers match your search.</p>
+<script>
+const LOGOS = {'Google Business Profile':'platform-gbp','Facebook':'platform-facebook','Apple Maps':'pub-apple','Bing Maps':'pub-bing','Uber':'pub-uber','HERE':'pub-here','Instagram':'platform-instagram','Google Maps':'pub-uat-google-maps','Google Assistant':'pub-uat-google-assistant','Waze':'pub-uat-waze','Gemini':'pub-uat-gemini','Snapchat':'pub-uat-snapchat','Amazon Alexa':'pub-uat-amazon-alexa','TomTom':'pub-uat-tomtom','Navmii':'pub-uat-navmii','Booking.com':'pub-uat-booking-com','Expedia':'pub-uat-expedia','Healthgrades':'pub-uat-healthgrades','Wellness.com':'pub-uat-wellness-com','WebMD':'pub-uat-webmd','RateMDs':'pub-uat-ratemds','Vitals':'pub-uat-vitals','Acompio':'pub-uat-acompio','BBB':'pub-uat-bbb','Brownbook':'pub-uat-brownbook','Cylex':'pub-uat-cylex','Find-Open':'pub-uat-find-open','HomeAdvisor':'pub-uat-homeadvisor','HotFrog':'pub-uat-hotfrog','Iglobal':'pub-uat-iglobal','My Local Services':'pub-uat-my-local-services','Nextdoor':'pub-uat-nextdoor','Page24':'pub-uat-page24','ShowMeLocal':'pub-uat-showmelocal','Tupalo':'pub-uat-tupalo'}
+const GROUPS = [
+  ['Connections', ['Google Maps','Google Assistant','Waze','Gemini','Facebook']],
+  ['Direct Opt-in', ['Apple Maps','Bing Maps','Uber','HERE','Instagram','Snapchat','Amazon Alexa','TomTom','Navmii','Booking.com','Expedia','Healthgrades','Wellness.com','WebMD','RateMDs','Vitals','Acompio','BBB','Brownbook','Cylex','Find-Open','HomeAdvisor','HotFrog','Iglobal','My Local Services','Nextdoor','Page24','ShowMeLocal','Tupalo']]
+]
+const SYNCED_ON = '30-Dec-2026'  // sample date
+const synced = '<span class="status"><span class="ms" role="img" aria-label="Synced" title="Synced">check</span></span>'
+// publishers already live, shown first as the product does
+const active = `<section><h2>Active Listings</h2><ul><li class="head" aria-hidden="true"><span>Name</span><span>Status</span><span>Last Synced</span></li>`
+const letter = t => `<i class="letter">${t}</i>`
+const logo = name => `<span class="logo" aria-hidden="true">${LOGOS[name] ? `<img src="assets/${LOGOS[name]}.svg" alt="">` : letter(name[0])}</span>`
+const row = name => {
+  const on = name === 'Google Business Profile'
+  return `<li class="${on ? 'on' : ''}" data-name="${name.toLowerCase()}"><span class="name">${logo(name)}${name}</span>` +
+    (on ? `${synced}<span class="dash">${SYNCED_ON}</span>`
+        : `<span class="status">-</span><span class="dash"></span><button type="button" class="opt" aria-label="Opt-in ${name}">Opt-in</button>`) + '</li>'
+}
+// Closed in the product until "View All Publishers"; this prototype does not open them
+const closed = (title, stack, more) => `<section><h2>${title}</h2><ul><li class="closed" data-name="${title.toLowerCase()}"><span class="name"><span class="stack" aria-hidden="true">${stack.map(s => `<span>${s}</span>`).join('')}${more ? `<em>${more}</em>` : ''}</span><span class="view">View All Publishers<span class="ms" aria-hidden="true">expand_more</span></span></span><span class="status">-</span><span class="dash">-</span><button type="button" class="opt" aria-label="Opt-in all ${title}">Opt-in All</button></li></ul></section>`
+const img = f => `<img src="assets/${f}" alt="">`
+document.querySelector('main').innerHTML =
+  active + row('Google Business Profile') + '</ul></section>' +
+  GROUPS.map(([title, names]) => `<section><h2>${title}</h2><ul>${names.map(row).join('')}</ul></section>`).join('') +
+  closed('Thryv', [letter('Y'), letter('S'), letter('D')]) +
+  closed('Data Aggregators', [img('pub-x-yahoo.svg'), img('pub-x-safari.svg'), img('pub-x-esri.png'), img('pub-x-mapbox.svg')], '+91')
+
+let requested = 0
+document.querySelector('main').onclick = e => {
+  const b = e.target.closest('.opt')
+  if (!b) return
+  const li = b.closest('li')
+  li.querySelector('.status').textContent = 'Requested'
+  b.remove()
+  if (li.classList.contains('closed')) return
+  requested++
+  document.getElementById('requested').textContent = requested
+  document.getElementById('opted').textContent = `${requested + 1}/133`
+}
+document.getElementById('search').oninput = e => {
+  const q = e.target.value.trim().toLowerCase()
+  let shown = 0
+  document.querySelectorAll('main section').forEach(s => {
+    let any = false
+    s.querySelectorAll('li:not(.head)').forEach(li => { li.hidden = !li.dataset.name.includes(q); any ||= !li.hidden })
+    s.hidden = !any
+    shown += any
+  })
+  document.querySelector('.none').hidden = !!shown
+}
+</script>
+</html>

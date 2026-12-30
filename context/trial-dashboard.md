@@ -1,5 +1,7 @@
 # Trial dashboard after onboarding
 
+> **2026-12-30 (PM):** older versions moved out of this repo to `~/Downloads/Dashboard-iterations/`. Paths below starting `prototypes/`, `prototype/` or `research/`, and `V2Walkthrough/ai-rec-options.html` (now `card-options/`), are found there.
+
 **Current direction · 29 December 2026**
 [Onboarding map in FigJam, Section 1](https://www.figma.com/board/2wnm28g0qIiBYFYFwa783A/Onboarding?node-id=8-199)
 
@@ -81,3 +83,32 @@ Sarah wants to move from 3.8 to 4.0. She has already replied to reviews and conf
 - On return, can the owner see what changed since their last action?
 
 The detailed checklist, priority rules, limited-data cases and ongoing experience for paying customers remain open. See [open questions](open-questions.md).
+
+### Publisher list on the walkthrough dashboard (2026-12-30)
+
+- **Decided by the PM:** top card shows average rating, total reviews and profile completeness (no "details found" count, no publisher count).
+- **Decided by the PM:** a short list of 5 or 6 publishers with status, Google Business Profile first as opted in, the rest not, and "View more publishers" leading to the product's Listing Publishers page. Modelled on a Semrush listing scan.
+- **Proposed** (Claude): title "Get found in more places", the row wording, and the six publishers chosen. No visit numbers, because we have no source for them.
+- **Decided by the PM:** the list sits under the top card, above Reviews.
+- **Decided by the PM (later the same day):** profile completeness comes before average rating; the third column is "Details", reading "Missed opportunity" with the directory’s monthly visits, as Semrush does. This replaces the "What it means" wording and the "no visit numbers" note above. The figures are **samples** (Bing and Facebook copied from the Semrush screenshot, the rest made up); the product needs a real, permitted source before showing them.
+- **Decided by the PM:** overlapping publisher logos with a "+N" circle as the last one, then "View all publishers" (replaces the number in the link), like the Data Aggregators row; rebuild Listing Publishers in the walkthrough.
+- **Built (Claude, sample data):** `V2Walkthrough/publishers.html`, opened by the link or the sidebar. It follows the UAT Listing Publishers page (read on 2026-12-30): search, filter, four counts (133 publishers, United States), Connections, Direct Opt-in, and closed Thryv and Data Aggregators sections. Missing logos were copied from the UAT page as `assets/pub-uat-*.svg` (approved by the PM, 2026-12-30); these are other companies’ marks, and the GitHub repository is public. Foursquare, on the dashboard list, is not in the two open groups on UAT (it may sit inside a closed section; not checked).
+- **Proposed** (Claude, 2026-12-30, PM disliked the earlier card): AI Recommendations shows a preview of the updated profile (draft description, "Coffee Shop" replacing "Café", amenities) with the changes highlighted, beside a one-line explanation and one button. Informed by a Mobbin search (preview-before-approve patterns). Sample content.
+- **Decided by the PM** (2026-12-30, on a voice call): the publisher stack shows logos only, no "+N" count, followed by "View all publishers".
+- **PM direction** (2026-12-30, voice call): the AI recommendation "should be very simple"; the preview design was rejected. **Proposed** (Claude), now on the dashboard: one line, "3 profile updates are ready", and a "Review" button. Alternatives in `V2Walkthrough/ai-rec-options.html`.
+- **Decided by the PM** (2026-12-30, voice call): order is top numbers, publishers, AI Recommendations, then Reviews last. The design of the recommendation card is still open (three versions shown in chat).
+- **Decided by the PM, for now** (2026-12-30, voice call): the recommendation card is version A (rows for description, category, amenities) with a single button at the bottom. Sample content.
+- **Decided by the PM** (2026-12-30): the card is titled "AI profile suggestions", and the Description row shows "Added" followed by the new description itself (sample text).
+- **Decided by the PM** (2026-12-30): Location Details explains each AI change the way the Reviews V2 onboarding profile does (competitor and review facts). The figures are invented sample text and need a real data source.
+- **Decided by the PM** (2026-12-30): the card title is "Profile suggestions" (replaces "AI profile suggestions"), with the AI icon the PM supplied.
+- **Decided by the PM** (2026-12-30): the welcome screen (no location yet) runs edge to edge with 24px side margins, replacing the centred column on that screen.
+- **Decided by the PM** (2026-12-30): the dashboard after a location is added stays a centred column; only the welcome screen is full width.
+- **Decided by the PM** (2026-12-30): the "Find your business on Google" screen follows the onboarding's last screen (illustration on top), with a search bar and results in place of the button. Results show no website column and no "I don't see my business" row. The illustration content and text are **Proposed**.
+- **Decided by the PM** (2026-12-30): before "Dismiss", the welcome screen keeps the "Getting started" checklist with "Add location"; the illustration and search design is only for the dismissed state.
+- **Decided by the PM** (2026-12-30): the find-business screen must not reuse the onboarding's illustration. A map with a pinned business is **Proposed** in its place.
+- **Decided by the PM** (2026-12-30): the find-business screen must say clearly that the user only needs to search for their business to get started, ending with no sign-in required. The exact wording ("Search for your business to get started") is **Proposed**.
+- **Decided by the PM** (2026-12-30): search results follow Figma "AI Onboarding - Reviews", node 6256:5004, without the website column and the "I don't see my business" row. Addresses are sample data.
+- **Decided by the PM** (2026-12-30): in the dashboard publisher table, the status reads "Missed opportunity" instead of "Not opted in", and the last column is "Directory’s monthly visits" with numbers only. Visit figures are sample data; the Google Business Profile row shows a dash (no figure yet).
+- **Decided by the PM** (2026-12-30): the overview has four metrics, adding "Publishers listed: 1" (not "1 of 6"), each with a second line of context. The "Nearby cafés" figures are sample data; a real source and the definition of "nearby" are **open**.
+- **Decided by the PM** (2026-12-30): publisher statuses in the dashboard table are subtle badges (design system, Md), with the opted-in row reading "Opted in" ("You’re here" was tried and dropped the same day).
+- **Decided by the PM** (2026-12-30): the overview cards show no second line (no "Nearby cafés", update count or publisher name). This replaces the second-line part of the four-metric decision above.

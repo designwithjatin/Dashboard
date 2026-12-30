@@ -59,7 +59,7 @@
     const font = document.createElement('link')
     font.rel = 'stylesheet'
     // Includes the dashboard's own icon names (forum, language): this face takes over the same family.
-    font.href = 'https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20,400,0..1,0&icon_names=call,cancel,close,expand_more,forum,language,local_cafe,location_on,room_service,schedule,search,star&display=block'
+    font.href = 'https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20,400,0..1,0&icon_names=arrow_forward,call,cancel,check,close,expand_more,forum,language,local_cafe,location_on,room_service,schedule,search,star&display=block'
     const style = document.createElement('style')
     style.id = 'publicDataStyle'
     style.textContent = CSS

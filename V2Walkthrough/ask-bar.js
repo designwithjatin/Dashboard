@@ -5,7 +5,7 @@
   if (!main || !out) return
 
   // A private icon face: the page's subsets of "Material Symbols Rounded" override each other
-  const icons = 'https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20,300,0,0&icon_names=arrow_upward,check,close,expand_more,stop_circle&display=block'
+  const icons = 'https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20,300,0,0&icon_names=check,close,expand_more,send,stop_circle&display=block'
   fetch(icons).then(r => r.text()).then(css => {
     const url = css.match(/url\(([^)]+)\)/)
     if (url) new FontFace('AskBarSymbols', `url(${url[1]})`, { weight: '300' }).load().then(f => document.fonts.add(f))
@@ -16,7 +16,7 @@
   const style = document.createElement('style')
   style.textContent = `
 #askBusiness{position:fixed;z-index:18;left:90px;right:0;padding:16px 24px 8px;background:linear-gradient(rgba(248,249,250,0),#F8F9FA 24px);pointer-events:none;font-size:14px;line-height:18px;color:#18181A}
-main:not(:has(#content .pc)) #askBusiness,main:has(#detailsFrame:not([hidden])) #askBusiness{display:none}
+main:not(:has(#content .pc)) #askBusiness,main:has(.subframe:not([hidden])) #askBusiness{display:none}
 #askBusiness.open{z-index:22}
 .ab-inner{max-width:640px;margin:0 auto;transition:max-width .2s ease}
 .ab-inner>*{pointer-events:auto}
@@ -41,7 +41,7 @@ main:not(:has(#content .pc)) #askBusiness,main:has(#detailsFrame:not([hidden])) 
 #askBusiness .ab-sum{font-style:italic;font-size:12px;line-height:16px}
 .ab-sum[aria-expanded=true] .ab-i{transform:rotate(180deg)}
 .ab-steps{margin:0 0 8px}
-.ab-form{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;margin:0;padding:6px 8px 6px 16px;border:1.5px solid transparent;border-radius:8px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,rgba(255,203,0,.45),rgba(15,103,234,.45)) border-box;box-shadow:0 2px 8px rgba(0,0,0,.08);cursor:text}
+.ab-form{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;margin:0;padding:10px 8px 10px 16px;border:1.5px solid transparent;border-radius:8px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,rgba(255,203,0,.45),rgba(15,103,234,.45)) border-box;box-shadow:0 2px 8px rgba(0,0,0,.08);cursor:text}
 .open .ab-form{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,rgba(255,203,0,.7),rgba(15,103,234,.7)) border-box;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .tall .ab-form{flex-wrap:wrap;padding-top:12px}
 .ab-form>img{width:20px;height:20px;flex:none}
@@ -69,9 +69,9 @@ main:not(:has(#content .pc)) #askBusiness,main:has(#detailsFrame:not([hidden])) 
   bar.id = 'askBusiness'
   bar.innerHTML = `<div class="ab-inner">
 <section class="ab-panel" aria-label="Answers" hidden><div class="ab-head"><span>Sample answers</span><button type="button" class="ab-x" aria-label="Close answers">${icon('close')}</button></div><div class="ab-thread" role="log" aria-live="polite" tabindex="0"></div></section>
-<form class="ab-form"><img src="assets/ai-filled.svg" alt=""><textarea rows="1" aria-label="Ask about your business" placeholder="Ask about your business"></textarea><button type="submit" class="ab-go" aria-label="Send" disabled>${icon('arrow_upward')}</button></form>
+<form class="ab-form"><img src="assets/ai-filled.svg" alt=""><textarea rows="1" aria-label="Ask about your business" placeholder="Ask about your business"></textarea><button type="submit" class="ab-go" aria-label="Send" disabled>${icon('send')}</button></form>
 <div class="ab-pills" role="group" aria-label="Suggested questions"></div></div>`
-  main.insertBefore(bar, document.getElementById('detailsFrame'))
+  main.insertBefore(bar, document.getElementById('subframes'))
   const $ = s => bar.querySelector(s)
   const panel = $('.ab-panel'), thread = $('.ab-thread'), form = $('.ab-form'), box = $('textarea'), go = $('.ab-go'), pills = $('.ab-pills')
 
@@ -79,10 +79,9 @@ main:not(:has(#content .pc)) #askBusiness,main:has(#detailsFrame:not([hidden])) 
   function facts() {
     const stat = [...out.querySelectorAll('.pc-stats .pc-num')].map(d => parseFloat(d.textContent))
     return {
-      rating: stat[0], total: stat[1],
+      rating: stat[1], total: stat[2],
       shown: out.querySelectorAll('#publicData .pd-card').length,
-      profile: out.querySelector('.pc-foot span')?.textContent || '',
-      details: out.querySelector('.pc-foot small')?.textContent || '',
+      profile: stat[0],
       area: document.getElementById('branch').textContent
     }
   }
@@ -95,19 +94,19 @@ main:not(:has(#content .pc)) #askBusiness,main:has(#detailsFrame:not([hidden])) 
     { q: 'What are reviewers saying?', step: f => `Read ${f.shown} public reviews`,
       a: f => `${THEMES[f.area] || ''} This is from the ${f.shown} public reviews only, out of ${f.total}.` },
     { q: 'What should I fix first?', step: () => 'Checked your profile details',
-      a: f => `${f.profile}, with ${f.details}. A good place to start is the business description, the first item under AI Recommendations.` },
+      a: f => `Your profile is ${f.profile}% complete. A good place to start is the business description, one of the profile suggestions.` },
     { q: 'Why can’t I see all reviews?', step: () => 'Checked your Google connection',
       a: f => `Google isn’t connected, so only ${f.shown} of ${f.total} reviews show here. Connect your Google account to see and reply to the rest.` }
   ]
   const OTHER = { step: () => 'Checked what is on this dashboard',
-    a: f => `This prototype only has sample answers. Right now I can see a ${f.rating} average rating from ${f.total} reviews, ${f.shown} public reviews and a ${f.profile.toLowerCase()}. Try one of the suggested questions.` }
+    a: f => `This prototype only has sample answers. Right now I can see a ${f.rating} average rating from ${f.total} reviews, ${f.shown} public reviews and a profile that is ${f.profile}% complete. Try one of the suggested questions.` }
 
   let timers = [], stop = null, area = ''
 
   function sync() {
     const busy = !!stop
     go.classList.toggle('stop', busy)
-    go.innerHTML = icon(busy ? 'stop_circle' : 'arrow_upward')
+    go.innerHTML = icon(busy ? 'stop_circle' : 'send')
     go.setAttribute('aria-label', busy ? 'Stop' : 'Send')
     go.disabled = !busy && !box.value.trim()
     const answering = !panel.hidden

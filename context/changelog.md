@@ -3,6 +3,50 @@
 One line per session that changes the project or this folder. Newest at the top.
 Format: `YYYY-MM-DD — agent/person — what changed — context files touched`
 
+- 2026-12-30 — Claude — Overview cards: second lines removed (PM) — trial-dashboard.md, changelog.md
+- 2026-12-30 — Claude — Opted-in badge reads "Opted in" again (PM) — trial-dashboard.md, changelog.md
+- 2026-12-30 — Claude — Publisher statuses are design system subtle badges: "You’re here" (green) and "Missed opportunity" (warm) (PM) — trial-dashboard.md, changelog.md
+- 2026-12-30 — Claude — Overview: fourth metric "Publishers listed" and a second line on each card (PM) — trial-dashboard.md, changelog.md
+- 2026-12-30 — Claude — Publisher table: "Missed opportunity" status and a "Directory’s monthly visits" column, ordered by visits (PM) — trial-dashboard.md, changelog.md
+- 2026-12-30 — Claude — Find-business search icon set to Material weight 300, as the design system specifies (PM) — changelog.md
+- 2026-12-30 — Claude — Search icon on the find-business screen lined up with the text (it sat 2px low) — changelog.md
+- 2026-12-30 — Claude — Find-business heading reduced to 18/22 (PM) — changelog.md
+- 2026-12-30 — Claude — Find-business screen: search results matched to the PM’s Figma design; less space above the map — changelog.md, trial-dashboard.md
+- 2026-12-30 — Claude — Find-business screen: heading now says to search to get started, ending "No sign-in required" (PM’s direction) — trial-dashboard.md, changelog.md
+- 2026-12-30 — Claude — Find-business screen: white card removed, content sits on the page background (PM asked to try) — changelog.md
+- 2026-12-30 — Claude — Find-business screen: new map illustration, replacing the one borrowed from onboarding (PM) — trial-dashboard.md, changelog.md
+- 2026-12-30 — Claude — Noted the PM’s call: checklist screen stays as it is — trial-dashboard.md, changelog.md
+- 2026-12-30 — Claude — Welcome screen after "Dismiss": onboarding-style illustration with a search bar and result list instead of a button (PM) — trial-dashboard.md, changelog.md
+- 2026-12-30 — Claude — Noted the PM’s call: dashboard stays centred — trial-dashboard.md, changelog.md
+- 2026-12-30 — Claude — Welcome screen (no location yet) now spans the full width with 24px side margins (PM) — trial-dashboard.md, changelog.md
+- 2026-12-30 — Claude — Profile suggestions AI icon enlarged to 28px (PM) — changelog.md
+- 2026-12-30 — Claude — Card retitled "Profile suggestions" with the PM’s AI icon (assets/ai-badge.svg) — trial-dashboard.md, changelog.md
+- 2026-12-30 — Claude — Sidebar icons (filled and outline) taken from UAT; inner pages load ahead in their own frames, fixing the slow or stuck switching (PM) — changelog.md
+- 2026-12-30 — Claude — Publishers page: Google Business Profile moved to an "Active Listings" section; synced status is a check icon only (PM) — changelog.md
+- 2026-12-30 — Claude — Sidebar highlights Location Details on that page; browser autofill blocked on its fields (PM) — changelog.md
+- 2026-12-30 — Claude — Location Details AI notes now use the onboarding (Reviews V2) reasoning style; competitor figures are sample text (PM) — trial-dashboard.md, changelog.md
+- 2026-12-30 — Claude — Location Details: ZIP code pre-filled so the page opens with no errors (PM) — changelog.md
+- 2026-12-30 — Claude — Sidebar icon now turns yellow for the open page, e.g. Listing Publishers (PM) — changelog.md
+- 2026-12-30 — Claude — Publisher visit pills enlarged to 14/18 (PM) — changelog.md
+- 2026-12-30 — Claude — Recommendation card titled "AI profile suggestions"; Description row shows the drafted text (PM) — trial-dashboard.md, changelog.md
+- 2026-12-30 — Claude — Moved older versions (prototypes, research, card options) to ~/Downloads/Dashboard-iterations (PM) — architecture.md, decisions.md, tasks.md, dashboard.md, trial-dashboard.md, changelog.md
+- 2026-12-30 — Claude — AI Recommendations is now version A: three rows and one "Review updates" button (PM, "for now") — trial-dashboard.md, changelog.md
+- 2026-12-30 — Claude — Walkthrough: AI Recommendations moved above Reviews; Reviews now last (PM) — trial-dashboard.md, changelog.md
+- 2026-12-30 — Claude — AI Recommendations simplified to one line with "Review"; three options in ai-rec-options.html (PM: "very simple") — trial-dashboard.md, changelog.md
+- 2026-12-30 — Claude — Publisher row: "+123" removed, two more logos, link closer; fixed stretched Apple, Bing and Foursquare logos (PM) — trial-dashboard.md, changelog.md
+- 2026-12-30 — Claude — AI Recommendations is now a highlighted preview of the updated profile (Mobbin references; Proposed) — trial-dashboard.md, changelog.md
+- 2026-12-30 — Claude — AI Recommendations redesigned to show the drafted description, category change and amenities, not instructions; Proposed (PM asked for a better design) — trial-dashboard.md, changelog.md
+- 2026-12-30 — Claude — Publisher stack refined: softer border, "+123" as its own pill, arrow icon on "View all publishers"; replaces the exact UAT match on the dashboard (PM) — changelog.md
+- 2026-12-30 — Claude — Publisher logo stacks matched to the UAT Data Aggregators row: 24px circles, #E0E0E0 border, grey logos, 11px "+N" on #F2F5F5 (PM) — changelog.md
+- 2026-12-30 — Claude — Publisher logo stack now ends in a "+123" circle with "View all publishers", like Data Aggregators (PM) — trial-dashboard.md, changelog.md
+- 2026-12-30 — Claude — Copied missing publisher logos from UAT into the Listing Publishers prototype (PM approved) — trial-dashboard.md, changelog.md
+- 2026-12-30 — Claude — Listing Publishers prototype rebuilt to match the UAT page (PM asked to read it in Chrome) — trial-dashboard.md, changelog.md
+- 2026-12-30 — Claude — Listing Publishers prototype: "Third party" and "Data aggregators" shown as closed sections instead of an open list (PM) — trial-dashboard.md, changelog.md
+- 2026-12-30 — Claude — Walkthrough: overlapping publisher logos with "View 127 more publishers", opening a new Listing Publishers page (publishers.html) (PM) — trial-dashboard.md, changelog.md
+- 2026-12-30 — Claude — Walkthrough: profile completeness now comes first; publisher "Details" column shows "Missed opportunity" with directory monthly visits, sample figures (PM) — trial-dashboard.md, changelog.md
+- 2026-12-30 — Claude — Publisher list stays above Reviews (decided by the PM) — trial-dashboard.md, changelog.md
+- 2026-12-30 — Claude — Walkthrough: "listings opted in" stat replaced by profile completeness; added "Get found in more places" list (6 publishers, only Google opted in, sample) with "View more publishers" (PM) — trial-dashboard.md, changelog.md
+- 2026-12-30 — Claude — Walkthrough ask bar: send icon restored, input slightly taller (PM) — changelog.md
 - 2026-12-30 — Claude — Walkthrough: buttons set to the design system medium size (32px, regular, 2px corners, hover and pressed blues) (PM) — changelog.md
 - 2026-12-30 — Claude — Walkthrough ask bar: stays one line until Enter or longer text; send button uses a weight-300 arrow and pale blue disabled state per design system; fixed blank numbers in sample answers (PM) — changelog.md
 - 2026-12-30 — Claude — Walkthrough dashboard: removed the "Google not connected" label (PM) — changelog.md

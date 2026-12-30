@@ -1,5 +1,7 @@
 # Dashboard: design direction
 
+> **2026-12-30 (PM):** older versions moved out of this repo to `~/Downloads/Dashboard-iterations/`. Paths below starting `prototypes/`, `prototype/` or `research/`, and `V2Walkthrough/ai-rec-options.html` (now `card-options/`), are found there.
+
 > **2026-12-29 (PM): fresh start.** Everything below describes earlier iterations, now in `prototypes/`. Paths below such as `prototype/…`, `index.html` or `AI Native.html` are old. Use [the current brief](trial-dashboard.md) for new work.
 
 Status labels: **[PM]** = decided or stated by the PM. **[Proposed]** = suggested in brainstorming, not yet confirmed.

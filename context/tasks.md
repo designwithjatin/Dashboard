@@ -1,5 +1,7 @@
 # Tasks
 
+> **2026-12-30 (PM):** older versions moved out of this repo to `~/Downloads/Dashboard-iterations/`. Paths below starting `prototypes/`, `prototype/` or `research/`, and `V2Walkthrough/ai-rec-options.html` (now `card-options/`), are found there.
+
 Update this file whenever work starts, changes status or finishes. Format: `- [ ] Task (owner, date) — note`.
 
 ## In progress

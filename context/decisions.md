@@ -1,7 +1,15 @@
 # Decisions log
 
+> **2026-12-30 (PM):** older versions moved out of this repo to `~/Downloads/Dashboard-iterations/`. Paths below starting `prototypes/`, `prototype/` or `research/`, and `V2Walkthrough/ai-rec-options.html` (now `card-options/`), are found there.
+
 Add new entries at the top. Format: date, decision, who decided, why. Record reversals here too; don't delete old entries.
 
+
+## 2026-12-30: only the current version stays in the project (PM)
+
+- **Decision:** the primary `Dashboard` folder keeps only the version being worked on (`V2Walkthrough/`) and the project notes.
+- **Done:** `prototypes/`, `research/` and the card options page moved to `~/Downloads/Dashboard-iterations/`. Nothing deleted.
+- **Effect:** not yet committed. Once committed, these files leave the repository but stay in its history.
 ## 2026-12-30: work continues on a copy of the walkthrough
 - **Decided by:** PM
 - **Decision:** `V2Walkthrough/` in this project is the fresh starting point. All older pages, including research pages, are under `prototypes/`.

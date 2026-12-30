@@ -1,5 +1,7 @@
 # Architecture
 
+> **2026-12-30 (PM):** older versions moved out of this repo to `~/Downloads/Dashboard-iterations/`. Paths below starting `prototypes/`, `prototype/` or `research/`, and `V2Walkthrough/ai-rec-options.html` (now `card-options/`), are found there.
+
 > **Mostly TBD.** No code exists in this project folder yet, and the PM hasn't described the stack. The first agent that has access to the codebase should fill this in and log it in changelog.md. Don't guess.
 
 ## Known
