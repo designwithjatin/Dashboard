@@ -3,6 +3,7 @@
 One line per session that changes the project or this folder. Newest at the top.
 Format: `YYYY-MM-DD — agent/person — what changed — context files touched`
 
+- 2026-12-30 — Claude — Added vercel.json so the Vercel site serves V2Walkthrough (fixes "page not found") — architecture.md, changelog.md
 - 2026-12-30 — Claude — Overview cards: second lines removed (PM) — trial-dashboard.md, changelog.md
 - 2026-12-30 — Claude — Opted-in badge reads "Opted in" again (PM) — trial-dashboard.md, changelog.md
 - 2026-12-30 — Claude — Publisher statuses are design system subtle badges: "You’re here" (green) and "Missed opportunity" (warm) (PM) — trial-dashboard.md, changelog.md

@@ -26,3 +26,7 @@
 - How analytics events are fired (Mixpanel / PostHog SDK)
 - Feature flags / A/B testing tool for trial experiments
 - Build, test and deploy steps
+
+## Hosting (2026-12-30)
+
+The `main` branch deploys to Vercel (project `designwithjatin-dashboard`). `vercel.json` at the root makes the site serve only `V2Walkthrough/`, with no build step.
