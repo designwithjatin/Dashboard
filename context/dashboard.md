@@ -419,3 +419,7 @@ For the dashboard: a Listings user has no review features, Reports or Library. "
 - **Campaigns (PM, 2026-12-29):** a campaigns table (name, status, contacts) sits beside Latest reviews, following the PM's table reference. Rows in the draft are the reference's sample values.
 - **Unreplied reviews (PM, 2026-12-29):** follow the PM's Figma review card: full review text, a reply field, "Generate reply" and "Templates" on hover (labels are inferred, the spec gave only layer names). The existing AI reply tools are shown even though phase 1 adds no new AI. Sample reply rate is now 99% with 2 to reply, to match.
 - **Small metric cards (PM, 2026-12-29):** the trend (or note, stars, icons) sits to the right of the number, not under it.
+
+## Loading state (2026-12-30)
+
+**Decided by the PM:** the dashboard has a skeleton loader. **Proposed:** shaped like the overview cards and publisher table, shown for 0.8s after the user picks their business.
