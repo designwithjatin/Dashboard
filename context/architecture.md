@@ -29,4 +29,6 @@
 
 ## Hosting (2026-12-30)
 
+Live address (changed 2026-12-31, the old `designwithjatin-dashboard.vercel.app` no longer works): https://reviewsdashboard.vercel.app/
+
 The `main` branch deploys to Vercel (project `designwithjatin-dashboard`). `vercel.json` at the root makes the site serve only `V2Walkthrough/`, with no build step.

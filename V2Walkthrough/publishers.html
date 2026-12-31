@@ -72,8 +72,11 @@ const GROUPS = [
 const found = '<span class="status"><span class="pill"><i class="found" aria-hidden="true"></i><span>Listing found</span></span></span>'
 const letter = t => `<i class="letter">${t}</i>`
 const logo = name => `<span class="logo" aria-hidden="true">${LOGOS[name] ? `<img src="assets/${LOGOS[name]}.svg" alt="">` : letter(name[0])}</span>`
+// added through "I don't see my business": Google has no listing for it yet
+let manual = false
+try { manual = !!JSON.parse(sessionStorage.getItem('sp-biz'))?.manual } catch {}
 const row = name => {
-  const on = name === 'Google Business Profile'
+  const on = !manual && name === 'Google Business Profile'
   return `<li class="${on ? 'on' : ''}" data-name="${name.toLowerCase()}"><span class="name">${logo(name)}${name}</span>` +
     (on ? `${found}<span class="dash"></span>`
         : `<span class="status">-</span><span class="dash"></span><button type="button" class="opt" aria-label="Opt-in ${name}">Opt-in</button>`) + '</li>'
@@ -87,6 +90,8 @@ document.querySelector('main').innerHTML =
   closed('Data Aggregators', [img('pub-x-yahoo.svg'), img('pub-x-safari.svg'), img('pub-x-esri.png'), img('pub-x-mapbox.svg')], '+91')
 
 let requested = 0
+const listed = manual ? 0 : 1
+document.getElementById('opted').textContent = `${listed}/133`
 document.querySelector('main').onclick = e => {
   const b = e.target.closest('.opt')
   if (!b) return
@@ -96,7 +101,7 @@ document.querySelector('main').onclick = e => {
   if (li.classList.contains('closed')) return
   requested++
   document.getElementById('requested').textContent = requested
-  document.getElementById('opted').textContent = `${requested + 1}/133`
+  document.getElementById('opted').textContent = `${requested + listed}/133`
 }
 document.getElementById('search').oninput = e => {
   const q = e.target.value.trim().toLowerCase()

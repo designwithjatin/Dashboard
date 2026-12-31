@@ -8,7 +8,7 @@
 <title>SocialPilot · From search to profile review</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20,300..400,0..1,0&icon_names=arrow_forward,cancel,check,close,forum,language,location_on,search&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20,300..400,0..1,0&icon_names=add,arrow_forward,cancel,check,close,forum,language,location_on,search&display=block">
 <style>
 :root{--nav:#293545;--yellow:#ffcb00;--brand:#0f67ea;--ink:#18181a;--ink2:#5f6166;--ink3:#777a80;--bg:#f8f9fa;--line:#d8d8d8;--soft:#f2f2f2;--ai:#0f67ea;--aiwash:#ecf3fd}
 *{box-sizing:border-box}
@@ -124,7 +124,10 @@ main{margin-left:90px;min-height:100vh;display:flex;flex-direction:column}
 .pubs .stack>span+span{margin-left:-6px}
 .pubs .stack img{width:16px;height:16px;object-fit:contain;filter:grayscale(1)}
 .pubs .morej{display:inline-flex;align-items:center;gap:4px;margin:0;padding:0;border:0;background:none;font-size:14px;line-height:18px;color:#0f67ea}
-.pubs .morej:hover{color:#004fd2}
+.pubs /* the PM's internal link icon, on links that go to another page of the product */
+.int-link{width:16px;height:16px;flex:none}
+.airec .flatj{display:inline-flex;align-items:center;gap:4px}
+.morej:hover{color:#004fd2}
 .pubs .morej .ms{width:16px;height:16px;font-size:16px;line-height:16px}
 @media(max-width:600px){.pubs thead{display:none}.pubs tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid #f2f2f2;padding:8px 0}.pubs th,.pubs td{border:0;padding:4px 0}.pubs td:last-child{grid-column:1/-1}}
 .pc-stats p{margin:0;font-size:12px;line-height:16px;color:#5f6166}
@@ -335,7 +338,7 @@ summary{cursor:pointer;color:var(--brand)}
 <button class="bluej" onclick="start()">Go to dashboard</button></article></div>
 <dialog id="pop"></dialog>
 <small id="state" hidden></small>
-<script src="biz.js?v=1"></script>
+<script src="biz.js?v=3"></script>
 <script>
 const el=id=>document.getElementById(id),pop=el('pop'),out=el('content')
 let area='',dismissed=false,skipped=false,saved=false,desc='',category='',secondary='Café',primary='Coffee shop'
@@ -373,7 +376,7 @@ function suggest(now){
 const q=el('find').value.trim(), box=el('found')
 if(q.length<LIVE_MIN){box.hidden=true;box.innerHTML='';stopSearch();return}
 // the list opens only once it has something in it, never as an empty box
-liveSearch(q,busy=>{const b=el('found');if(!b)return;b.hidden=!b.parentElement.contains(document.activeElement);b.innerHTML=busy?loadingRows():found.map((r,i)=>`<button type="button" onclick="selectPlace(${i})"><i class="av" aria-hidden="true">${esc(r.name[0])}</i><span class="txt"><span class="who"><b>${esc(r.name)}</b><span class="tag">${esc(r.category)}</span></span><span class="about"><span class="rate">${r.rating.toFixed(1)}${STAR}<i class="dot"></i>${r.total} reviews</span><span class="sep"></span><span class="addr">${esc(r.address)}</span></span></span></button>`).join('')},now===true)
+liveSearch(q,busy=>{const b=el('found');if(!b)return;b.hidden=!b.parentElement.contains(document.activeElement);b.innerHTML=busy?loadingRows():found.map((r,i)=>`<button type="button" onclick="selectPlace(${i})"><i class="av" aria-hidden="true">${esc(r.name[0])}</i><span class="txt"><span class="who"><b>${esc(r.name)}</b><span class="tag">${esc(r.category)}</span></span><span class="about"><span class="rate">${r.rating.toFixed(1)}${STAR}<i class="dot"></i>${r.total} reviews</span><span class="sep"></span><span class="addr">${esc(r.address)}</span></span></span></button>`).join('')+createRow()},now===true)
 }
 function findEnter(){const b=el('found').querySelector('button');if(b)b.click();else suggest(true)}
 function openBox(title,html){pop.innerHTML='<header class="mhead"><h2>'+title+'</h2><button class="iconj" type="button" aria-label="Close" onclick="pop.close()"><span class="ms" aria-hidden="true">close</span></button></header><div class="mbody">'+html+'</div>';pop.showModal()}
@@ -387,7 +390,7 @@ function results(){
 const q=el('q').value.trim(), typed=el('q').value!==''
 el('qBtn').setAttribute('aria-label',typed?'Clear search':'Search');el('qBtn').innerHTML='<span class="ms'+(typed?' fill':'')+'" aria-hidden="true">'+(typed?'cancel':'search')+'</span>'
 if(q.length<LIVE_MIN){stopSearch();el('hits').innerHTML='<div class="emptyj">'+ILLUS+'</div>';return}
-liveSearch(q,busy=>{const h=el('hits');if(!h)return;h.innerHTML=busy?loadingRows():found.map((r,i)=>'<button class="hit" onclick="selectPlace('+i+')"><i class="hit-av" aria-hidden="true">'+esc(r.name[0])+'</i><span><b>'+esc(r.name)+'</b><small>'+esc(r.address)+'</small></span></button>').join('')})
+liveSearch(q,busy=>{const h=el('hits');if(!h)return;h.innerHTML=busy?loadingRows():found.map((r,i)=>'<button class="hit" onclick="selectPlace('+i+')"><i class="hit-av" aria-hidden="true">'+esc(r.name[0])+'</i><span><b>'+esc(r.name)+'</b><small>'+esc(r.address)+'</small></span></button>').join('')+'<button class="hit" onclick="createBusiness()"><i class="hit-av" aria-hidden="true">+</i><span><b>I don’t see my business</b><small>Create a new Google business profile</small></span></button>'})
 }
 function selectPlace(i){if(!found[i])return;biz=found[i];BIZ.save(biz);area=biz.area;stopSearch();pop.close();el('brand').textContent=biz.name;el('branch').textContent=area;skeleton();clearTimeout(loading);loading=setTimeout(()=>{profile();if(SUBPAGES[location.hash])switchPage(true)},800)}
 let loading
@@ -404,21 +407,21 @@ const PUBLISHERS=[
 ['Foursquare','pub-foursquare','9.0M']]
 function publishers(){return `<section class="panelj pubs" aria-labelledby="pubsTitle"><h2 id="pubsTitle">Get found in more places</h2>
 <table><thead><tr><th scope="col">Publisher</th><th scope="col">Status</th><th scope="col">Directory’s monthly visits</th></tr></thead><tbody>${PUBLISHERS.map(([name,logo,visits,on])=>`<tr${on?'':' class="off"'}><th scope="row"><span><img src="assets/${logo}.svg" alt="" width="20" height="20">${name}</span></th><td>${on?'<span class="pill-found"><i aria-hidden="true"></i><span>Listing found</span></span>':'<span class="badge warning"><i class="missed" aria-hidden="true"></i><span>Missed opportunity</span></span>'}</td><td class="visits">${on?'-':`<b>${visits}</b> visits`}</td></tr>`).join('')}</tbody></table>
-<div class="pubmore"><span class="stack" aria-hidden="true">${['pub-x-yahoo.svg','pub-x-safari.svg','pub-x-esri.png','pub-x-mapbox.svg','pub-x-duckduckgo.svg','pub-x-osm.png'].map(f=>`<span><img src="assets/${f}" alt=""></span>`).join('')}</span><button type="button" class="morej" onclick="publishersPage()">View all publishers<span class="ms" aria-hidden="true">arrow_forward</span></button></div></section>`}
+<div class="pubmore"><span class="stack" aria-hidden="true">${['pub-x-yahoo.svg','pub-x-safari.svg','pub-x-esri.png','pub-x-mapbox.svg','pub-x-duckduckgo.svg','pub-x-osm.png'].map(f=>`<span><img src="assets/${f}" alt=""></span>`).join('')}</span><button type="button" class="morej" onclick="publishersPage()">View all publishers<svg class="int-link" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.14,7.8L6.81,17.13q-0.21,0.21-0.52,0.2T5.77,17.12T5.56,16.6t0.21-0.52l9.32-9.33H6.89q-0.32,0-0.53-0.22T6.14,6T6.36,5.47T6.89,5.25h9.85q0.38,0 0.64,0.26t0.26,0.64V16q0,0.32-0.22,0.53t-0.53,0.22t-0.53-0.22T16.14,16V7.8Z"/></svg></button></div></section>`}
 function profile(){
 stage(saved?'Draft saved':skipped?'Review later':'Dashboard')
 out.innerHTML=`
 <div class="greet"><img src="assets/ai-filled.svg" alt="" width="20" height="20"><h1>Hi John!</h1></div>
 <section class="panelj pc"><div class="pc-stats"><div><p class="pc-num">75%<span class="trackj" aria-hidden="true"><i style="width:75%"></i></span></p><p>Profile completeness</p></div><div><p class="pc-num">${biz.rating.toFixed(1)}<span class="pc-stars" aria-hidden="true">${[1,2,3,4,5].map(n=>`<img src="assets/review-star${n<=Math.round(biz.rating)?'':'-empty'}.svg" alt="">`).join('')}</span></p><p>Average rating</p></div><div><p class="pc-num">${biz.total}</p><p>Total reviews</p></div><div><p class="pc-num">1/133</p><p>Listings found</p></div></div></section>
 ${publishers()}
-<section class="panelj airec"><h2 class="rec-head"><img src="assets/ai-badge.svg" alt="" width="28" height="28">Profile suggestions</h2><dl class="rec-rows"><div><dt>Description</dt><dd>Added “${esc(biz.description)}”</dd></div><div><dt>Category</dt><dd>${biz.listed===biz.category?'Choose a more specific category than “Local Business”':`Change “${esc(biz.listed)}” to “${esc(biz.category)}”`}</dd></div><div><dt>Amenities</dt><dd>Add ${biz.amenities.join(' and ')}</dd></div></dl><button type="button" class="flatj" onclick="fixes()">Review updates</button></section>`
+<section class="panelj airec"><h2 class="rec-head"><img src="assets/ai-badge.svg" alt="" width="28" height="28">Profile suggestions</h2><dl class="rec-rows"><div><dt>Description</dt><dd>Added “${esc(biz.description)}”</dd></div><div><dt>Category</dt><dd>${biz.listed===biz.category?'Choose a more specific category than “Local Business”':`Changed “${esc(biz.listed)}” to “${esc(biz.category)}”`}</dd></div><div><dt>Amenities</dt><dd>Added ${biz.amenities.join(' and ')}</dd></div></dl><button type="button" class="flatj" onclick="fixes()">Review updates<svg class="int-link" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.14,7.8L6.81,17.13q-0.21,0.21-0.52,0.2T5.77,17.12T5.56,16.6t0.21-0.52l9.32-9.33H6.89q-0.32,0-0.53-0.22T6.14,6T6.36,5.47T6.89,5.25h9.85q0.38,0 0.64,0.26t0.26,0.64V16q0,0.32-0.22,0.53t-0.53,0.22t-0.53-0.22T16.14,16V7.8Z"/></svg></button></section>`
 publicData(out,biz)
  setTimeout(()=>Object.keys(SUBPAGES).forEach(frameFor))
 
 }
 const frames={}
 function frameFor(hash){
- const page=SUBPAGES[hash], src=page.src+'?b='+encodeURIComponent(biz.key)
+ const page=SUBPAGES[hash], src=page.src+'?b='+encodeURIComponent(biz.key+(biz.rev?'|'+biz.rev:''))
  let f=frames[hash]
  if(!f){f=frames[hash]=document.createElement('iframe');f.className='subframe';f.hidden=true;f.title=page.title;f.dataset.src=src;f.src=src;el('subframes').append(f)}
  else if(f.dataset.src!==src){f.dataset.src=src;f.contentWindow.location.replace(src)}
@@ -433,7 +436,7 @@ function switchPage(open){
  document.querySelector('.current').textContent=page?page.title:'Dashboard'
  document.querySelectorAll('.side a').forEach(a=>{let active=a.textContent.trim()===(page?page.side:'Dashboard');a.classList.toggle('on',active);  if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
  stage(page?page.title:'Dashboard')
- window.aiPilot?.show(page?.title==='Location Details',biz.key)
+ window.aiPilot?.show(page?.title==='Location Details',biz.key+(biz.rev?'|'+biz.rev:''))
  window.scrollTo(0,0)
 }
 function openSub(hash){
@@ -502,11 +505,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.open)mini.open
 </style>
 <script>
 el('company').onclick=()=>openBox('Brand','<p>'+esc(el('brand').textContent)+'</p>')
-el('place').onclick=()=>area?openBox('Selected location','<p>'+esc(biz.name+' · '+area+', '+biz.city)+'</p>'):searchModal()
-document.querySelector('.guide').onclick=()=>openBox('Dashboard help',area?'<p>Review profile suggestions or open Getting started to see your remaining steps.</p>':'<p>Select Location to search for a business and add it to your dashboard.</p>')
+el('place').onclick=()=>area?openBox('Selected location','<p>'+esc([...new Set([biz.name,area,biz.city])].filter(Boolean).join(' · '))+'</p>'):searchModal()
+document.querySelector('.guide').onclick=()=>openBox('Dashboard help',area&&biz.manual?'<p>Answer the questions, or select Review profile to check your details.</p>':area?'<p>Review profile suggestions or open Getting started to see your remaining steps.</p>':'<p>Select Location to search for a business and add it to your dashboard.</p>')
 new MutationObserver(()=>{el('initial').textContent=el('brand').textContent[0]}).observe(el('brand'),{childList:true})
 </script><style>
 #content:has(.detailsj){padding-bottom:160px}
 @media(max-width:1460px){#mini{bottom:128px}#content:has(.detailsj){padding-bottom:208px}}
 @media(max-width:760px){#mini{bottom:144px}}
-</style><script src="public-data.js?v=15"></script><script src="ask-bar.js?v=12"></script><script src="ai-answers.js?v=1"></script><script src="ai-pilot.js?v=17"></script></body></html>
+</style><script src="public-data.js?v=16"></script><script src="ask-bar.js?v=12"></script><script src="ai-answers.js?v=2"></script><script src="manual-flow.js?v=3"></script>
+<script src="ai-pilot.js?v=18"></script></body></html>

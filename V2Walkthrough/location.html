@@ -105,13 +105,14 @@ progress::-webkit-progress-value{background:#FFDC53;border-radius:4px}
           </div>
         </section>
 </div></div>
-<script src="biz.js?v=1"></script>
+<script src="biz.js?v=3"></script>
 <script>
-const get=id=>document.getElementById(id),biz=BIZ.load(),{area,city,noun}=biz,generic=biz.listed===biz.category
+const get=id=>document.getElementById(id),biz=BIZ.load(),{area,city,noun}=biz,generic=biz.listed===biz.category&&(!biz.manual||biz.category==='Local Business')
 const set=(id,v)=>{get(id).value=v},note=(id,t)=>{get(id).querySelector('span').textContent=t}
 get('nickname').textContent=area;get('loc-id').textContent=biz.id
 set('form-name',biz.name);set('form-address',biz.street);set('form-city',city);set('form-state',biz.state);set('form-zip',biz.zip)
-set('form-website',biz.website);set('form-lat',biz.lat.toFixed(6));set('form-lng',biz.lng.toFixed(6))
+set('form-website',biz.website);set('form-lat',biz.lat?biz.lat.toFixed(6):'');set('form-lng',biz.lng?biz.lng.toFixed(6):'')
+if(biz.manual)set('form-phone',biz.phone)
 get('primary-cat').replaceChildren(...[...new Set([biz.category,biz.listed,biz.extra])].map(t=>new Option(t,t)))
 set('secondary-cat',generic?biz.extra:biz.listed)
 set('about-desc',biz.description);set('about-short',biz.short)
@@ -127,6 +128,18 @@ note('note-desc',`Your profile had no description. This one says what you offer 
 note('note-short','Kept under 150 characters so Google doesn’t cut it off in search results.')
 note('note-amenities',`Added ${biz.amenities.join(' and ')}. Many of the ${noun} near you list them. Confirm both before you publish.`)
 note('note-language',`Set to English, the language most reviews of ${city} ${noun} are written in.`)
+if(biz.manual){
+ const head=document.querySelector('.form-card__note');head.lastChild.textContent='Added from what you searched for.'
+ note('note-primary',generic?'Your name doesn’t say what you sell. Pick the category that fits best.':`Picked “${biz.category}” from your business name. Change it if it doesn’t fit.`)
+ note('note-secondary',`Added “${biz.extra}” as a second way to be found. Change it if it doesn’t fit.`)
+ if(!generic)set('secondary-cat',biz.extra)
+ note('note-desc','Written from your business name, category and city. Check that it says what you offer.')
+ note('note-additional',`Added “${added}” to start with. Keep it only if it fits your business.`)
+ note('note-amenities',`Added ${biz.amenities.join(' and ')} to start with. Remove anything you don’t offer.`)
+ note('note-language','Set to English. Change it if your customers use another language.')
+ const done=55+[biz.phone,biz.street,biz.zip].filter(Boolean).length*5,progress=document.querySelector('#toolbar progress')
+ progress.value=done;progress.previousElementSibling.textContent=done+'% completed'
+}
 get('adjust').onclick=()=>get('form-lat').select()
 
 const cards=[...document.querySelectorAll('.form-card')],links=get('links')
@@ -187,10 +200,11 @@ addEventListener('message',e=>{
  setTimeout(()=>{
   document.querySelectorAll('.ai-note').forEach(n=>{document.querySelector('[aria-describedby="'+n.id+'"]')?.removeAttribute('aria-describedby');n.hidden=true})
   const fill=(id,v)=>{const el=get(id);el.value=v;el.dispatchEvent(new Event('input'))}
-  if(!generic){fill('primary-cat',biz.listed);fill('secondary-cat',biz.category)}
+  if(!generic&&!biz.manual){fill('primary-cat',biz.listed);fill('secondary-cat',biz.category)}
   const kind=(generic?'business':biz.listed.toLowerCase())
-  fill('about-desc',biz.name+' is a '+kind+' in '+area+', '+city+'.')
-  fill('about-short',(generic?'Local business':biz.listed)+' in '+area+', '+city+'.')
+  const place=[...new Set(biz.manual?[biz.city]:[area,city])].filter(Boolean).join(', '),at=place?' in '+place:''
+  fill('about-desc',biz.name+' is a '+kind+at+'.')
+  fill('about-short',(generic?'Local business':biz.listed)+at+'.')
   get('note-amenities').closest('.field').querySelectorAll('.tag').forEach((t,i)=>{if(i)t.remove()})
   validate();sk.remove()
  },1200)

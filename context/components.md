@@ -93,3 +93,7 @@ Location Details uses Figma "Reviews Sidebar" node 5140:29226: 36px rows, 1.5px 
 48px floating button (Figma "AI - Location Report" 4498:66925) with the gradient AI icon; panel 480 x 620px (smaller than Figma's 543 x 660, PM) with the yellow-to-blue AI border, title "AI Pilot", numbered follow-up options and a typing box. Location Details only.
 
 AI Pilot footer (PM's CSS): 16px padding, top line `#F2F2F2`; 40px field `#F2F5F5`, 4px radius, 24px send button (`#C5DBFA` when empty).
+
+## Missing business conversation (2026-12-31)
+
+**[PM]** Opened by "I don't see my business" at the end of the search results (wording from Reviews V2 onboarding). The dashboard shows no metrics; AI shows its reasoning, creates the business profile, says it is almost ready and asks for the mobile number. **[Proposed]** It also asks for street address and PIN/ZIP (and city if unknown), each skippable; "Review profile" opens Location Details.

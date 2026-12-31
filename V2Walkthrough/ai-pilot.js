@@ -99,7 +99,7 @@
   const bottom = () => { thread.scrollTop = thread.scrollHeight }
   function start() {
     clearTimeout(timer); timer = 0; plain = false; box.value = ''; typed()
-    thread.innerHTML = '<img class="ap-ai" src="assets/ai-filled.svg" alt="AI Pilot"><p>Business profile is ready for review. You can make changes, or publish right away!</p>'
+    thread.innerHTML = '<img class="ap-ai" src="assets/ai-filled.svg" alt="AI Pilot"><p>' + (BIZ.load().manual ? 'Your business profile is almost ready. Check the details, and fill in anything that’s still empty.' : 'Business profile is ready for review. You can make changes, or publish right away!') + '</p>'
     question(QUESTION, ['connect', 'change', 'explain'])
     thread.scrollTop = 0
   }
@@ -125,7 +125,7 @@
       question(QUESTION, ['connect', 'explain'])
       box.focus()
     }),
-    explain: () => reply(OPTIONS.explain, plain ? '<p>I filled your profile using your public Google listing and made small edits to a few fields.</p><p>Nothing is published until you connect Google.</p>' : '<p>I filled your profile using your public Google listing, then suggested a category, description, short description, amenities and language. Each suggestion has its reason under the field.</p><p>Nothing is published until you connect Google.</p>', () =>
+    explain: () => reply(OPTIONS.explain, BIZ.load().manual ? '<p>I created your profile from the name and city you typed, and picked a category and description to start with.</p><p>Nothing is published until you connect Google.</p>' : plain ? '<p>I filled your profile using your public Google listing and made small edits to a few fields.</p><p>Nothing is published until you connect Google.</p>' : '<p>I filled your profile using your public Google listing, then suggested a category, description, short description, amenities and language. Each suggestion has its reason under the field.</p><p>Nothing is published until you connect Google.</p>', () =>
       question(QUESTION, ['connect', 'change']))
   }
 

@@ -3,6 +3,10 @@
 One line per session that changes the project or this folder. Newest at the top.
 Format: `YYYY-MM-DD — agent/person — what changed — context files touched`
 
+- 2026-12-31 — Claude — "I don't see my business" turns the dashboard into a conversation that builds the business profile (PM); Listing Publishers shows no Google listing for it — trial-dashboard.md, components.md, changelog.md
+- 2026-12-31 — Claude — Profile suggestions on the dashboard are worded in past tense (PM) — changelog.md
+- 2026-12-31 — Claude — Internal link icon on "Review updates" and "View all publishers" (PM) — changelog.md
+- 2026-12-31 — Claude — Noted the new live address — architecture.md, changelog.md
 - 2026-12-31 — Claude — Search bar clear button uses the design system icon button, not the browser cross (PM) — changelog.md
 - 2026-12-31 — Claude — Search loading placeholders are the same size as the results — changelog.md
 - 2026-12-31 — Claude — 16px between the help button and Connect Google (PM) — changelog.md

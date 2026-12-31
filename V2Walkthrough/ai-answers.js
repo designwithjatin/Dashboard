@@ -5,6 +5,15 @@
   window.aiAnswer = function (question, biz, removed) {
     const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const q = String(question ?? '').toLowerCase();
+    if (biz.manual) {
+      const own = [
+        [/publish|\blive\b|connect/, 'Nothing is published yet. Your details only go to Google after you connect your Google Business Profile.'],
+        [/phone|mobile|contact|number/, biz.phone ? `Your profile shows ${esc(biz.phone)}. You can change it on this page.` : 'There’s no phone number yet. Add yours so customers can contact you.'],
+        [/missing|complet|empty|left|address|zip|pin\b/, 'Check the phone number, street address, PIN or ZIP code and website. I can’t know these, so I only fill in what you give me.'],
+        [/descri|\babout\b|categor/, 'I wrote these from your business name and city. Change anything that isn’t right.']
+      ].find(([test]) => test.test(q));
+      return `<p>${own ? own[1] : 'You picked “I don’t see my business”, so I only used what you typed. You can edit any field on this page.'}</p>`;
+    }
     const category = esc(biz.category), listed = esc(biz.listed), extra = esc(biz.extra);
     const city = esc(biz.city), noun = esc(biz.noun);
     const amenities = (biz.amenities || []).map(esc).join(' and ');

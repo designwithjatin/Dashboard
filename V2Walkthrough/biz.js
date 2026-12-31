@@ -250,8 +250,26 @@
 
     const search = q => buildResults(q).list.map(profile);
     let current;
+    // "I don't see my business": only what the typed text tells us. No phone, address, rating or reviews.
+    function manual(q) {
+      const p = parseQuery(q);
+      // Keep the whole typed name ("Dr. Mehta Dental"), up to a comma or "in / at / near"
+      p.name = titleCase(q.replace(/\s+/g, ' ').trim().split(/,| (?:in|at|near) /i)[0]);
+      const [listed, extra, amenities, offers, themes] = KINDS[p.category];
+      const city = p.city || '';
+      const centre = COORDS[city];
+      const place = p.area ? `${p.area}, ${city}` : city;
+      return {
+        manual: true, key: 'manual|' + q, name: p.name, category: p.category, noun: p.noun, listed: p.category, extra, amenities, offers, themes,
+        area: p.area || city || p.name, city, state: (CITIES[city] || {}).state || '', zip: '', street: '', address: city, phone: '', website: '',
+        lat: centre ? centre[0] : 0, lng: centre ? centre[1] : 0, id: String(10000 + hash(q) % 90000), rating: 0, total: 0, reviews: [],
+        description: `${p.name}${place ? ' in ' + place : ''} offers ${offers}.`,
+        short: `${p.category === 'Local Business' ? 'Local business' : p.category}${place ? ' in ' + place : ''}.`.slice(0, 150)
+      };
+    }
+
     window.BIZ = {
-      search,
+      search, manual,
       save(b) { current = b; try { sessionStorage.setItem('sp-biz', JSON.stringify(b)) } catch {} },
       // Falls back to a sample café when a page is opened on its own
       load() {
