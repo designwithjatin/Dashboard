@@ -3,6 +3,7 @@
 One line per session that changes the project or this folder. Newest at the top.
 Format: `YYYY-MM-DD — agent/person — what changed — context files touched`
 
+- 2026-12-31 — Claude — Bigger completed tick (20px) in Getting started, localhost and design file — changelog.md
 - 2026-12-31 — Claude — Search loading rows now have 16px side padding, round avatars and dividers, like the results — changelog.md
 - 2026-12-31 — Claude — 16px side padding on business search results (localhost and design file) — changelog.md
 - 2026-12-31 — Claude — PM wanted more room in the Add Location modal, not less: 64px header, 16px gaps, 56px rows, 16px bottom padding (localhost and design file) — changelog.md
