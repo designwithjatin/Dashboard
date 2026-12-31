@@ -3,6 +3,8 @@
 One line per session that changes the project or this folder. Newest at the top.
 Format: `YYYY-MM-DD — agent/person — what changed — context files touched`
 
+- 2026-12-31 — Claude — PM wanted more room in the Add Location modal, not less: 64px header, 16px gaps, 56px rows, 16px bottom padding (localhost and design file) — changelog.md
+- 2026-12-31 — Claude — Tightened Add Location modal spacing (shorter header, 8px gaps, 48px rows) on localhost and the design file — changelog.md
 - 2026-12-31 — Claude — Fixed pill showing with the checklist card, full width after Dismiss, missing icons, and city in the location breadcrumb — changelog.md
 - 2026-12-31 — Claude — Localhost matched to the design file: headline, greeting and checklist card after adding a location (PM) — trial-dashboard.md, changelog.md
 - 2026-12-31 — Claude — Removed AI Pilot from Location Details and deleted ai-pilot.js and ai-answers.js (PM) — trial-dashboard.md, changelog.md
