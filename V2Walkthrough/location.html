@@ -2,7 +2,7 @@
 <!-- refreshing restarts the walkthrough at onboarding -->
 <script>if(window===top&&performance.getEntriesByType('navigation')[0]?.type==='reload')location.replace('index.html')</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Location Details</title><link rel="stylesheet" href="styles.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20,300,0,0&icon_names=badge,error,warning&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20,300,0,0&icon_names=badge,check,close,error,warning&display=block">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>body,button,input,select,textarea{font-family:var(--font)}
 body{background:var(--srf-page);height:auto;display:block;padding:0 24px 60px}
@@ -42,7 +42,17 @@ progress::-webkit-progress-value{background:#FFDC53;border-radius:4px}
 .msg{display:flex;align-items:center;gap:8px;font:var(--body-xs);color:#EE3819}
 .msg--warn{color:#D97F02}
 .msg[hidden],.ai-note[hidden]{display:none}
-.ai-note{max-width:640px;margin:0}
+.ai-note{max-width:none;margin:0}
+.ai-note>span{flex:1;min-width:0}
+/* upright 14px so the suggestion and its reason are easy to read */
+.ai-note{font:var(--body-sm)}
+.ai-note b{display:block;margin-bottom:4px;font-weight:600;color:var(--txt-primary)}
+.sg-acts{display:flex;align-items:center;gap:8px;margin:8px 0 0 -8px;font-style:normal}
+.sg-btn{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border:0;border-radius:2px;background:none;color:var(--brand-primary);font:var(--body-sm);cursor:pointer}
+.sg-btn:hover{background:#ECF3FD}
+.sg-btn--flat{color:var(--txt-secondary)}
+.sg-btn--flat:hover{color:#18181A}
+.sg-undo{padding:0;border:0;background:none;color:var(--brand-primary);font:var(--body-xs);text-decoration:underline;cursor:pointer}
 @media(max-width:720px){body{padding:0 8px 40px}#bar{padding:8px 0}#toolbar{height:32px}.form-card__divider{display:none}.geo-map{height:200px}#layout{display:block}#links{display:flex;overflow-x:auto;scrollbar-width:none;top:48px;z-index:3;background:var(--srf-page);padding:4px 0;margin-bottom:8px}#links button{width:auto;flex:none;white-space:nowrap;padding:0 12px;border-left:0;border-bottom:1.5px solid #d8d8d8}#links button.active{border-bottom-color:var(--brand-primary)}.cols,.form-row{display:flex;flex-direction:column;align-items:stretch;gap:16px}.cols>*,.form-row>*{width:100%;flex:none}.form-half{width:100%}.input--area-lg{height:130px}.input--area-sm{height:74px}.form-card{scroll-margin-top:96px}}
 </style><body><div id="bar"><div id="toolbar"><span>75% completed</span><progress value="75" max="100" aria-label="Profile completion"></progress></div></div>
 <div id="layout"><nav id="links" aria-label="Location sections"></nav><div class="profile-form">
@@ -111,9 +121,10 @@ if(biz.manual)set('form-phone',biz.phone)
 get('primary-cat').replaceChildren(...[...new Set([biz.category,biz.listed,biz.extra])].map(t=>new Option(t,t)))
 set('secondary-cat',generic?biz.extra:biz.listed)
 set('about-desc',biz.description);set('about-short',biz.short)
-const tags=(noteId,names)=>{const box=get(noteId).closest('.field').querySelector('[data-tags]'),first=box.querySelector('.tag'),input=box.querySelector('input')
+const chip=document.querySelector('.tag').cloneNode(true)
+const tags=(noteId,names)=>{const box=get(noteId).closest('.field').querySelector('[data-tags]'),input=box.querySelector('input')
  box.querySelectorAll('.tag').forEach(t=>t.remove())
- names.forEach(n=>{const t=first.cloneNode(true);t.firstChild.textContent=n;t.querySelector('button').setAttribute('aria-label','Remove '+n);input.before(t)})}
+ names.forEach(n=>{const t=chip.cloneNode(true);t.firstChild.textContent=n;t.querySelector('button').setAttribute('aria-label','Remove '+n);input.before(t)})}
 const added=generic?'Retail':biz.extra
 tags('note-additional',[added]);tags('note-amenities',biz.amenities)
 note('note-primary',generic?'Your public profile doesn’t say what kind of business this is. Pick the category that fits best so nearby searches can match you.':`Suggested “${biz.category}” instead of the “${biz.listed}” on your Google profile. 8 of the 10 top-ranked ${noun} in ${city} use it, so it’s what nearby searches match first.`)
@@ -176,12 +187,64 @@ checks.forEach(([input])=>get(input).addEventListener('input',validate))
 validate()
 
 // The reason no longer applies once the user changes the value
-const dropNote=el=>{const n=el.closest('.field')?.querySelector('.ai-note');if(n){n.hidden=true;el.closest('.field').querySelector('[aria-describedby="'+n.id+'"]')?.removeAttribute('aria-describedby')}}
+const dropNote=el=>{const n=el.closest('.field')?.querySelector('.ai-note');if(n){n.hidden=true;window.dropped?.(n.id);el.closest('.field').querySelector('[aria-describedby="'+n.id+'"]')?.removeAttribute('aria-describedby')}}
 document.querySelectorAll('[aria-describedby^="note-"]:not([aria-label])').forEach(el=>el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>dropNote(el)))
 document.querySelectorAll('[data-count]').forEach(t=>{t.oninput=()=>t.nextElementSibling.textContent=t.value.length+(t.maxLength>0?' / '+t.maxLength:'');t.oninput()})
 document.querySelectorAll('[data-tags]').forEach(d=>{
- const input=d.querySelector('input'),template=d.querySelector('.tag').cloneNode(true)
+ const input=d.querySelector('input'),template=chip.cloneNode(true)
  d.onclick=e=>{const btn=e.target.closest('button');if(btn){dropNote(d);btn.parentElement.remove()}}
  input.onkeydown=e=>{if(e.key==='Enter'&&input.value.trim()){let t=template.cloneNode(true);dropNote(d);t.firstChild.textContent=input.value.trim();t.querySelector('button').setAttribute('aria-label','Remove '+input.value);input.before(t);input.value=''}}
 })
+
+// A business found in search keeps what its profile has; changes are only offered on top.
+// A new one ("I don't see my business") has no profile yet, so the one generated above is filled in directly.
+const progressBar=document.querySelector('#toolbar progress'),base=progressBar.value,states={},points={},items={}
+// the top bar lists the same suggestions in its side panel
+function report(){
+ const done=base+Object.keys(states).reduce((n,id)=>n+(states[id]==='Accepted'?points[id]:0),0)
+ progressBar.value=done;progressBar.previousElementSibling.textContent=done+'% completed'
+ if(parent!==window)parent.postMessage({type:'suggestions',done,items:Object.values(items).map(({decide,...i})=>({...i,state:states[i.id]||''})),states:{Description:states['note-desc']||'',Category:states['note-primary']||'',Amenities:states['note-amenities']||''}},'*')
+}
+function suggest(id,value,reason,apply,worth=0){
+ const p=get(id),icon=p.querySelector('img');points[id]=worth
+ const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
+ const action=(cls,glyph,text,fn)=>{const b=el('button',cls);b.type='button';if(glyph){const i=el('span','ms',glyph);i.setAttribute('aria-hidden','true');b.append(i)}b.append(text);b.onclick=fn;return b}
+ const decide=state=>{
+  states[id]=state;apply(state==='Accepted');validate()
+  if(!state)return offer()
+  const body=el('span','',state+'. ');body.append(action('sg-undo','',' Undo',()=>decide('')));p.replaceChildren(icon,body);report()
+ }
+ const offer=()=>{
+  const body=el('span'),acts=el('span','sg-acts')
+  acts.append(action('sg-btn','check','Accept',()=>decide('Accepted')),action('sg-btn sg-btn--flat','close','Reject',()=>decide('Rejected')))
+  body.append(el('b','','Suggested: '+value),reason,acts);p.replaceChildren(icon,body);report()
+ }
+ items[id]={id,value,reason,decide,section:p.closest('.form-card').querySelector('h2').textContent,label:p.closest('.field').querySelector('.field__label').textContent.replace('*','').trim()}
+ apply(false)
+ // what the field holds before any decision, shown beside the suggestion in the side panel
+ const box=p.closest('.field')
+ if(items[id])Object.assign(items[id],{list:!!apply.list,now:apply.list?[...box.querySelectorAll('.tag')].map(t=>t.firstChild.textContent).join(', '):box.querySelector('textarea,select,input').value})
+ offer()
+}
+// editing a field yourself drops its suggestion from the list too
+window.dropped=id=>{if(items[id]){delete items[id];report()}}
+addEventListener('message',e=>{if(e.source===parent&&e.data?.type==='decide')items[e.data.id]?.decide(e.data.state)})
+const field=(input,value,was)=>on=>{const e=get(input);e.value=on?value:was;if(e.oninput)e.oninput()}
+const chips=(id,names,was)=>Object.assign(on=>tags(id,on?names:was),{list:true})
+const keep=(input,value,noteId)=>{field(input,value,value)(true);get(noteId).hidden=true}
+// the generated secondary category shouldn't be listed a second time
+if(biz.manual&&get('secondary-cat').value===added){tags('note-additional',[]);get('note-additional').hidden=true}
+if(!biz.manual){
+ const about=`Welcome to ${biz.name} in ${area}, ${city}.`,line=`${biz.listed} in ${area}, ${city}.`,[has,missing]=biz.amenities
+ set('secondary-cat',biz.extra);get('note-secondary').hidden=true
+ get('note-language').hidden=true
+ if(!generic&&biz.listed!==biz.category)suggest('note-primary',biz.category,`8 of the 10 top-ranked ${noun} in ${city} use it instead of “${biz.listed}”, so it’s what nearby searches match first.`,field('primary-cat',biz.category,biz.listed))
+ const extraCategory=generic?added:biz.listed
+ suggest('note-additional',extraCategory,generic?'Another way for nearby searches to match you. Accept it only if it fits this location.':`Keeps you in “${biz.listed}” searches if you change your main category.`,chips('note-additional',[extraCategory],[]),5)
+ suggest('note-desc','“'+biz.description+'”',`Yours only says where you are. This one adds what you offer, which people look for when comparing ${noun} in ${city}.`,field('about-desc',biz.description,about),5)
+ if(biz.short===line)keep('about-short',line,'note-short')
+ else suggest('note-short','“'+biz.short+'”','Matches the suggested category, and stays short enough for Google to show in full.',field('about-short',biz.short,line),5)
+ suggest('note-amenities',missing,`Many of the ${noun} near you list it too. Accept only if you offer it.`,chips('note-amenities',biz.amenities,[has]),5)
+}
+validate()
 </script></body></html>

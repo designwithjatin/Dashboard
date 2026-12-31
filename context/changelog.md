@@ -3,6 +3,32 @@
 One line per session that changes the project or this folder. Newest at the top.
 Format: `YYYY-MM-DD — agent/person — what changed — context files touched`
 
+- 2026-12-31 — Claude — Dashboard card renamed "Profile suggestions" and shows all suggestions, no "View more" (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Dashboard suggestions card flattened: no section boxes, labels, intro line or Apply; dividers between items (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Suggestion field labels are 12px grey, values 14px black, on the card and side panel (PM) — changelog.md
+- 2026-12-31 — Claude — Dashboard suggestions card uses the side panel design with Apply; "View more suggestions" moved from the panel to the card (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Suggestions panel shows only the suggestion, without the current profile value (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Suggestions panel shows "On your profile now" vs "We suggest", description and category first, rest behind "View more" (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Dashboard shows the suggestions card and reviews side by side, 50/50 (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Suggestions panel drops "Update to" before suggested descriptions (PM) — changelog.md
+- 2026-12-31 — Claude — Rebuilt the suggestions side panel to the PM's Figma frame (node 9189:103914) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Researched suggestion patterns in Chrome and added option I (profile check) to the design file — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Suggestions panel sections use the secondary border #F2F2F2 (PM) — changelog.md
+- 2026-12-31 — Claude — Added 4 consent-first card options (E–H) to the design file; Mobbin needs the PM to log in — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Suggestions side panel is all white with bordered sections (PM) — changelog.md
+- 2026-12-31 — Claude — Made a design file with 4 options for the dashboard suggestions card (Mobbin not reachable) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Dashboard "Review suggestions" button is now tertiary (PM) — changelog.md
+- 2026-12-31 — Claude — Suggestions side panel: one section open at a time, no reasoning in the panel (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Suggestions side panel: brought back tertiary Accept/Reject; suggested value stays in primary text (PM) — changelog.md
+- 2026-12-31 — Claude — Suggestions side panel: one container per section with a regular-weight header (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Suggestions side panel made quieter: section header bands with counts, only headers bold, neutral Accept/Reject (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Location Details suggestion text now spans the full field width (PM) — changelog.md
+- 2026-12-31 — Claude — Rebuilt the dashboard suggestions card as "on your profile now" vs "we suggest", with why, and nothing changing without consent (PM asked) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Location Details: removed suggestion panels, added a suggestions pill in the top bar and a side panel grouped by section (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Found businesses keep their profile with suggestions on top; new businesses get a generated profile with nothing to accept or reject (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Suggestion text on Location Details is upright 14px on a light panel, for readability (PM) — changelog.md
+- 2026-12-31 — Claude — After adding a location the greeting and Getting started card stay in place; only the sections below load (PM) — changelog.md
+- 2026-12-31 — Claude — Location Details suggestions now have Accept, Reject and Undo (PM); dashboard card wording follows — trial-dashboard.md, changelog.md
 - 2026-12-31 — Claude — Bigger completed tick (20px) in Getting started, localhost and design file — changelog.md
 - 2026-12-31 — Claude — Search loading rows now have 16px side padding, round avatars and dividers, like the results — changelog.md
 - 2026-12-31 — Claude — 16px side padding on business search results (localhost and design file) — changelog.md
