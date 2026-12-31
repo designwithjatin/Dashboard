@@ -1,34 +1,10 @@
 // Public Google reviews, shown below the recommendations card.
 // Only fields the Places API (New) returns without the owner's sign-in. All values are fictional sample data.
-//   publicData(container, area, index)  // index 0..2: Navrangpura, Bodakdev, Prahlad Nagar
+//   publicData(container, business)  // a profile from biz.js
 (function () {
-  const TOTALS = [84, 67, 93] // must match profile() in dashboard.html
-
-  // Places returns at most 5 reviews, ordered by relevance (not by date). Shape: [rating, when, text]
-  const REVIEWS = [
-    [
-      [5, '2 weeks ago', 'Good cold brew and a calm corner to work from in the afternoon.'],
-      [3, 'a month ago', 'Coffee was nice, but we waited a while for our order on a Sunday.'],
-      [5, '3 months ago', 'Friendly team. They helped me pick beans to take home.'],
-      [4, '5 months ago', 'Comfortable seating and a good cappuccino. Gets busy in the evening.'],
-      [4, '8 months ago', 'Nice sandwiches with the coffee. Parking took a few minutes.']
-    ],
-    [
-      [4, 'a week ago', 'Flat white was well made. The place was a little loud at lunch.'],
-      [5, 'a month ago', 'My usual stop for a morning coffee. Quick takeaway service.'],
-      [3, '2 months ago', 'Liked the coffee, though most tables were taken when we visited.'],
-      [5, '6 months ago', 'Lovely spot to catch up with friends. Try the cold coffee.'],
-      [4, 'a year ago', 'Good drinks and polite staff.']
-    ],
-    [
-      [5, '3 weeks ago', 'Bright space, good pour over and helpful staff.'],
-      [5, '2 months ago', 'Great for a quiet meeting. The hazelnut latte was lovely.'],
-      [4, '4 months ago', 'Good coffee. I would like a few more snack options.'],
-      [3, '7 months ago', 'Service was slow that day, but the drinks were fine.'],
-      [5, 'a year ago', 'Ordered for delivery and it arrived neatly packed.']
-    ]
-  ]
+  // Reviewer names are made up
   const NAMES = ['Aarav M.', 'Neha P.', 'Rohan D.', 'Isha K.', 'Kabir S.']
+
   const CSS = `
 #publicData{margin-top:16px;background:#fff;border-radius:8px;padding:24px;font-size:14px;line-height:18px;color:#18181a}
 #publicData h2{margin:0 0 16px;font-weight:400}
@@ -68,11 +44,11 @@
 
   const stars = n => `<span class="pd-stars" role="img" aria-label="${n} out of 5 stars">${[1, 2, 3, 4, 5].map(i => `<img src="assets/review-star${i <= n ? '' : '-empty'}.svg" alt="">`).join('')}</span>`
   const dot = '<span class="pd-dot" aria-hidden="true"></span>'
-  window.publicData = function (container, area, index) {
+  window.publicData = function (container, biz) {
     assets()
     container.querySelector('#publicData')?.remove()
 
-    const reviews = REVIEWS[index].map(([rating, when, text], i) => {
+    const reviews = biz.reviews.map(([rating, when, text], i) => {
       const mood = rating === 5 ? 'positive' : 'neutral'
       return `
       <article class="pd-card" tabindex="0">
@@ -81,7 +57,7 @@
           <b>${NAMES[i]}</b>${dot}<span>${when}</span>${dot}${stars(rating)}
           <img src="assets/sentiment-${mood}.svg" alt="${mood} sentiment" width="16" height="16">
         </div>
-        <p>${text}</p>
+        <p>${BIZ.esc(text)}</p>
         <div class="pd-gate">
           <img src="assets/google-g-badge.svg" alt="" width="20" height="20">
           <span>To view &amp; manage replies,</span>
@@ -98,7 +74,7 @@
       <div class="pd-banner">
         <img src="assets/google-g-mark.svg" alt="" width="16" height="16">
         <button type="button" class="pd-link">Connect Google Account</button>
-        <span>to see and reply to ${TOTALS[index] - 5} more reviews</span>
+        <span>to see and reply to ${biz.total - 5} more reviews</span>
       </div>
       <div class="pd-list">${reviews}</div>`
 

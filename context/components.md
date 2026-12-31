@@ -79,3 +79,17 @@ Text and icon warning: `color/text/warning` and `color/icon/warning`, both `#d97
 **Icon source [PM, 2026-12-25]:** Material Design only (Material Symbols Rounded). Exceptions for existing product and design system icons are listed in AGENTS.md §5.
 
 **Design system mapping [PM rule, 2026-12-25; the mapping choices are Proposed]:** greeting 18/22, lead 16/20, big numbers 24/28, body and links 14/18, labels and helper text 12/16. Trend and "+23" use Success `#5CB85C`; "105 waiting", the keyword dot and tooltip bar use Warning `#D97F02`. The token list has no star colour; `#ffcb00` (from the AI gradient) is kept for stars and the tab underline.
+
+## Modals (decided by the PM, 2026-12-31)
+
+Guideline: Figma "Modals design", node 123:156236 (file `WsFlJfUl1qbzAF5aaDdQp1`). Grey `#f8f9fa` panel, 8px radius; title styled as a tab with a 4px yellow underline; 24px close icon; content in white 4px-radius cards with 16px padding and gaps. The dashboard popups keep their own width and height.
+
+## In-page section list (decided by the PM, 2026-12-31)
+
+Location Details uses Figma "Reviews Sidebar" node 5140:29226: 36px rows, 1.5px left line (`#d8d8d8`), active row has a blue line and blue semibold text, no background.
+
+## AI Pilot panel (decided by the PM, 2026-12-31)
+
+48px floating button (Figma "AI - Location Report" 4498:66925) with the gradient AI icon; panel 543 x 660px (as in Figma) with the yellow-to-blue AI border, title "AI Pilot", numbered follow-up options and a typing box. Location Details only.
+
+AI Pilot footer (PM's CSS): 16px padding, top line `#F2F2F2`; 40px field `#F2F5F5`, 4px radius, 24px send button (`#C5DBFA` when empty).

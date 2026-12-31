@@ -1,4 +1,6 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Location Details</title><link rel="stylesheet" href="styles.css">
+<!doctype html><html lang="en"><meta charset="utf-8">
+<!-- refreshing restarts the walkthrough at onboarding -->
+<script>if(window===top&&performance.getEntriesByType('navigation')[0]?.type==='reload')location.replace('index.html')</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Location Details</title><link rel="stylesheet" href="styles.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20,300,0,0&icon_names=badge,error,warning&display=block">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
@@ -12,9 +14,10 @@ progress::-webkit-progress-bar{background:var(--dvdr-secondary);border-radius:4p
 progress::-webkit-progress-value{background:#FFDC53;border-radius:4px}
 #layout{display:grid;grid-template-columns:minmax(160px,16%) minmax(0,1fr);gap:24px}
 #links{position:sticky;top:66px;align-self:start}
-#links button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:32px;background:none;text-align:left;padding:0 8px;border:0;border-radius:2px;font:var(--body-sm);color:var(--txt-primary);cursor:pointer}
-#links button.active{color:var(--brand-primary)}
-#links button:disabled{color:var(--txt-secondary);cursor:default}
+/* in-page tabs, Figma "Reviews Sidebar" 5140:29226 */
+#links button{display:flex;align-items:center;justify-content:space-between;gap:4px;width:100%;height:36px;background:none;text-align:left;padding:0 8px 0 16px;border:0;border-left:1.5px solid #d8d8d8;border-radius:0;font:var(--body-sm);color:var(--txt-primary);cursor:pointer}
+#links button.active{border-left-color:var(--brand-primary);color:var(--brand-primary);font-weight:600}
+#links button:disabled{cursor:default}
 .dot{width:6px;height:6px;border-radius:50%;background:#EE3819;flex:none}
 #links .ms{color:#D97F02}
 .profile-form{padding:0;overflow:visible}
@@ -40,7 +43,7 @@ progress::-webkit-progress-value{background:#FFDC53;border-radius:4px}
 .msg--warn{color:#D97F02}
 .msg[hidden],.ai-note[hidden]{display:none}
 .ai-note{max-width:640px;margin:0}
-@media(max-width:720px){body{padding:0 8px 40px}#bar{padding:8px 0}#toolbar{height:32px}.form-card__divider{display:none}.geo-map{height:200px}#layout{display:block}#links{display:flex;overflow-x:auto;scrollbar-width:none;top:48px;z-index:3;background:var(--srf-page);padding:4px 0;margin-bottom:8px}#links button{width:auto;flex:none;white-space:nowrap}.cols,.form-row{display:flex;flex-direction:column;align-items:stretch;gap:16px}.cols>*,.form-row>*{width:100%;flex:none}.form-half{width:100%}.input--area-lg{height:130px}.input--area-sm{height:74px}.form-card{scroll-margin-top:96px}}
+@media(max-width:720px){body{padding:0 8px 40px}#bar{padding:8px 0}#toolbar{height:32px}.form-card__divider{display:none}.geo-map{height:200px}#layout{display:block}#links{display:flex;overflow-x:auto;scrollbar-width:none;top:48px;z-index:3;background:var(--srf-page);padding:4px 0;margin-bottom:8px}#links button{width:auto;flex:none;white-space:nowrap;padding:0 12px;border-left:0;border-bottom:1.5px solid #d8d8d8}#links button.active{border-bottom-color:var(--brand-primary)}.cols,.form-row{display:flex;flex-direction:column;align-items:stretch;gap:16px}.cols>*,.form-row>*{width:100%;flex:none}.form-half{width:100%}.input--area-lg{height:130px}.input--area-sm{height:74px}.form-card{scroll-margin-top:96px}}
 </style><body><div id="bar"><div id="toolbar"><span>75% completed</span><progress value="75" max="100" aria-label="Profile completion"></progress></div></div>
 <div id="layout"><nav id="links" aria-label="Location sections"></nav><div class="profile-form">
         <div class="strip"><span><img src="assets/info.svg" alt="" width="16" height="16"><b>Nickname:</b><span id="nickname"></span></span><span><span class="ms" aria-hidden="true">badge</span><b>ID:</b><span id="loc-id"></span></span></div>
@@ -97,16 +100,28 @@ progress::-webkit-progress-value{background:#FFDC53;border-radius:4px}
           </div>
         </section>
 </div></div>
+<script src="biz.js?v=1"></script>
 <script>
-const get=id=>document.getElementById(id),area=new URLSearchParams(location.search).get('area')||'Navrangpura'
-// Fictional sample data: approximate area centres, not a real outlet
-const places={Navrangpura:[23.0365,72.5611,'10421','380009'],Bodakdev:[23.0395,72.5066,'10422','380054'],'Prahlad Nagar':[23.0120,72.5108,'10423','380015']}
-const [lat,lng,id,zip]=places[area]||places.Navrangpura
-get('nickname').textContent=area;get('loc-id').textContent=id
-get('form-address').value=area;get('form-zip').value=zip
-get('form-lat').value=lat.toFixed(6);get('form-lng').value=lng.toFixed(6)
-get('about-desc').value='Third Wave Coffee in '+area+', Ahmedabad serves specialty coffee, from rich espresso to cold brew. Stop by for a quick takeaway or settle in with a freshly brewed cup.'
-get('about-short').value='Specialty coffee, espresso and cold brew in '+area+', Ahmedabad.'
+const get=id=>document.getElementById(id),biz=BIZ.load(),{area,city,noun}=biz,generic=biz.listed===biz.category
+const set=(id,v)=>{get(id).value=v},note=(id,t)=>{get(id).querySelector('span').textContent=t}
+get('nickname').textContent=area;get('loc-id').textContent=biz.id
+set('form-name',biz.name);set('form-address',biz.street);set('form-city',city);set('form-state',biz.state);set('form-zip',biz.zip)
+set('form-website',biz.website);set('form-lat',biz.lat.toFixed(6));set('form-lng',biz.lng.toFixed(6))
+get('primary-cat').replaceChildren(...[...new Set([biz.category,biz.listed,biz.extra])].map(t=>new Option(t,t)))
+set('secondary-cat',generic?biz.extra:biz.listed)
+set('about-desc',biz.description);set('about-short',biz.short)
+const tags=(noteId,names)=>{const box=get(noteId).closest('.field').querySelector('[data-tags]'),first=box.querySelector('.tag'),input=box.querySelector('input')
+ box.querySelectorAll('.tag').forEach(t=>t.remove())
+ names.forEach(n=>{const t=first.cloneNode(true);t.firstChild.textContent=n;t.querySelector('button').setAttribute('aria-label','Remove '+n);input.before(t)})}
+const added=generic?'Retail':biz.extra
+tags('note-additional',[added]);tags('note-amenities',biz.amenities)
+note('note-primary',generic?'Your public profile doesn’t say what kind of business this is. Pick the category that fits best so nearby searches can match you.':`Suggested “${biz.category}” instead of the “${biz.listed}” on your Google profile. 8 of the 10 top-ranked ${noun} in ${city} use it, so it’s what nearby searches match first.`)
+note('note-secondary',generic?`Added “${biz.extra}” as a second way to be found. Change it if it doesn’t fit.`:`Kept “${biz.listed}”, the category on your Google profile, so you still show up for those searches nearby.`)
+note('note-additional',`Added “${added}”. Only 2 of your 10 closest competitors list it, so it helps you stand out. Keep it only if it fits this location.`)
+note('note-desc',`Your profile had no description. This one says what you offer and where you are, the details people look for when comparing ${noun} in ${city}.`)
+note('note-short','Kept under 150 characters so Google doesn’t cut it off in search results.')
+note('note-amenities',`Added ${biz.amenities.join(' and ')}. Many of the ${noun} near you list them. Confirm both before you publish.`)
+note('note-language',`Set to English, the language most reviews of ${city} ${noun} are written in.`)
 get('adjust').onclick=()=>get('form-lat').select()
 
 const cards=[...document.querySelectorAll('.form-card')],links=get('links')

@@ -3,6 +3,41 @@
 One line per session that changes the project or this folder. Newest at the top.
 Format: `YYYY-MM-DD — agent/person — what changed — context files touched`
 
+- 2026-12-31 — Claude — AI Pilot footer built from the PM's CSS — components.md, changelog.md
+- 2026-12-31 — Claude — New AI Pilot question and options; removed the take-out-AI-changes action (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — AI Pilot message: "Business profile is ready for review", no "your" (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — New AI Pilot opening message (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — AI Pilot: removed the question counter footer (PM) — changelog.md
+- 2026-12-31 — Claude — AI Pilot opens with its question, one-line options, typed yes/no answers (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — AI Pilot panel matched to the Figma frame (size, header, messages, question card) — components.md, changelog.md
+- 2026-12-31 — Claude — "Connect Google and continue" does nothing for now (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — AI Pilot button and chat on Location Details (ai-pilot.js, ai-answers.js): follow-ups, remove/restore AI changes, typed questions with sample answers (PM) — components.md, trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Removed the bottom prototype bar; refreshing goes to onboarding (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Greeting: AI icon centred on "Hi John!" — changelog.md
+- 2026-12-31 — Claude — Fourth overview card: "Listings found" 1/133 (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Location Details section list matches the Figma sidebar (PM) — components.md, changelog.md
+- 2026-12-31 — Claude — Profile suggestions: divider above "Review updates" (PM) — changelog.md
+- 2026-12-31 — Claude — Publisher table: MapQuest replaces Instagram, visits checked on Semrush (Apple Maps unverified), missed-row logos in black and white (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Profile suggestions: AI icon sits on the title baseline — changelog.md
+- 2026-12-31 — Claude — Status badges: text centred on the icon — changelog.md
+- 2026-12-31 — Claude — "Missed opportunity" uses the icon SVG the PM supplied — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — "Missed opportunity" has an upside-down exclamation in a circle (PM; the bare version was rejected) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Status badge text and icon are text secondary (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Add location popup: search and results sit inside the white card (PM) — changelog.md
+- 2026-12-31 — Claude — Popups follow the PM’s modal guideline, at their current size (PM) — components.md, changelog.md
+- 2026-12-31 — Claude — Add location popup: removed "See your Google rating and reviews." (PM) — changelog.md
+- 2026-12-31 — Claude — "Missed opportunity" matches "Listing found": small caps, 14px semibold (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — "Listing found" text and icon are text primary (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — "Listing found" text no longer sits above the icon — changelog.md
+- 2026-12-31 — Claude — "Review updates" is a tertiary (flat) button (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Restored the public reviews styles lost in the generated-profile change — changelog.md
+- 2026-12-31 — Claude — "Missed opportunity" badge is fully rounded (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Listing Publishers: status column lines up across all rows — changelog.md
+- 2026-12-31 — Claude — "Listing found" pill: 14px text, 24px tall, icon and text centred (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Dashboard table shows Google as the "Listing found" pill (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — "Listing found" is a small-caps pill with a grey publisher icon, from the PM’s Figma CSS (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Search generates results and a full sample profile for any business, as onboarding does (PM); new V2Walkthrough/biz.js — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Publishers page: "Active Listings" removed; Google Business Profile is the first Connections row and reads "Listing found" (PM) — trial-dashboard.md, changelog.md
 - 2026-12-30 — Claude — Dashboard shows a short skeleton loader after picking a business (PM) — dashboard.md, changelog.md
 - 2026-12-30 — Claude — Added vercel.json so the Vercel site serves V2Walkthrough (fixes "page not found") — architecture.md, changelog.md
 - 2026-12-30 — Claude — Overview cards: second lines removed (PM) — trial-dashboard.md, changelog.md

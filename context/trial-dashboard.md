@@ -112,3 +112,25 @@ The detailed checklist, priority rules, limited-data cases and ongoing experienc
 - **Decided by the PM** (2026-12-30): the overview has four metrics, adding "Publishers listed: 1" (not "1 of 6"), each with a second line of context. The "Nearby cafés" figures are sample data; a real source and the definition of "nearby" are **open**.
 - **Decided by the PM** (2026-12-30): publisher statuses in the dashboard table are subtle badges (design system, Md), with the opted-in row reading "Opted in" ("You’re here" was tried and dropped the same day).
 - **Decided by the PM** (2026-12-30): the overview cards show no second line (no "Nearby cafés", update count or publisher name). This replaces the second-line part of the four-metric decision above.
+- **Decided by the PM** (2026-12-31): the Publishers page has no "Active Listings" section. Google Business Profile is the first row of "Connections", with the status "Listing found" and the sidebar's Listing Publishers icon. This reverses the 2026-12-30 Active Listings decision.
+- **Decided by the PM** (2026-12-31): the business search generates results and a profile for any business typed, the way the Reviews V2 onboarding does.
+- **Proposed** (2026-12-31): the sample content behind it — category-based suggestions, reviews and AI notes, ratings 3.9–4.6, 40–239 reviews (`V2Walkthrough/biz.js`).
+- **Decided by the PM** (2026-12-31): "Listing found" is a small pill (info subtle background, tertiary text and icon, 12px semibold small caps), using design system colours.
+- **Decided by the PM** (2026-12-31): the dashboard publisher table uses the same "Listing found" pill for Google, replacing the "Opted in" badge.
+- **Decided by the PM** (2026-12-31): the "Listing found" pill uses 14px text (24px tall), replacing the 12px size.
+- **Decided by the PM** (2026-12-31): the "Missed opportunity" badge is fully rounded (48px), matching the "Listing found" pill.
+- **Decided by the PM** (2026-12-31): "Review updates" on the Profile suggestions card is a tertiary (design system Flat) button.
+- **Decided by the PM** (2026-12-31): the "Listing found" pill text and icon are black (text primary), replacing tertiary.
+- **Decided by the PM** (2026-12-31): "Missed opportunity" uses the same text style as "Listing found" (small caps, 14px semibold), keeping its warm background.
+- **Decided by the PM** (2026-12-31): both status badges use text secondary for text and icon (black drew too much attention).
+- **Decided by the PM** (2026-12-31): the "Missed opportunity" badge has an inverted exclamation in a circle (Material "error", turned 180°); a bare version with no circle was rejected.
+- **Decided by the PM** (2026-12-31): the "Missed opportunity" badge uses the PM’s own SVG (upright exclamation in a circle), replacing the inverted one.
+- **Decided by the PM** (2026-12-31): no Instagram in the dashboard publisher table (Yelp is not a SocialPilot publisher); logos on "Missed opportunity" rows are black and white.
+- **Proposed** (2026-12-31): MapQuest takes Instagram’s row. Monthly visits from Semrush’s free listing scan (2026-12-31, searched "Brewgold Cafe & Artisan Roastery"): Facebook 3.1B, Bing 650.8M, MapQuest 30.7M, Foursquare 9.0M. Apple Maps 500M is unverified: Semrush showed no figure.
+- **Decided by the PM** (2026-12-31): the fourth overview card reads "Listings found" with 1/n, n being all publishers. **Proposed:** n = 133, the total on the Listing Publishers page.
+- **Decided by the PM** (2026-12-31): no "Restart prototype" bottom bar; refreshing any dashboard page starts again at onboarding.
+- **Decided by the PM** (2026-12-31): Location Details has a floating AI button that opens "AI Pilot". It starts with one message (profile is ready) and follow-ups (Connect Google and continue, I don't want the AI changes, Help me understand), and should answer questions about anything on the page (sample answers in the prototype). **Proposed:** exact wording, the panel starting closed, and "remove" being reversible.
+- **Decided by the PM** (2026-12-31): "Connect Google and continue" (top button and AI Pilot option) is a dead click for now; the sign-in flow comes after PM feedback.
+- **Decided by the PM** (2026-12-31): AI Pilot follow-ups are one line each, with no descriptions; the AI's question is up front and users can type any answer. **Proposed:** the panel opens by itself on Location Details.
+- **Decided by the PM** (2026-12-31): AI Pilot opening message: "Business profile is ready for review. You can make changes, or publish right away!"
+- **Decided by the PM** (2026-12-31): AI Pilot question is "Do all AI corrections align with your business details?" with "Yes they do, Connect Google" (dead click), "I have a few changes" and "Help me understand what's happening". This replaces the earlier follow-ups, including removing the AI changes.

@@ -85,14 +85,9 @@ main:not(:has(#content .pc)) #askBusiness,main:has(.subframe:not([hidden])) #ask
       area: document.getElementById('branch').textContent
     }
   }
-  const THEMES = {
-    Navrangpura: 'People mention the coffee, the friendly team and comfortable seating. Waiting time, evening crowds and parking come up too.',
-    Bodakdev: 'People mention the coffee, quick takeaway and polite staff. Noise at lunch and busy tables come up too.',
-    'Prahlad Nagar': 'People mention the coffee, helpful staff and the bright space. Slow service and a wish for more snacks come up too.'
-  }
   const QUESTIONS = [
     { q: 'What are reviewers saying?', step: f => `Read ${f.shown} public reviews`,
-      a: f => `${THEMES[f.area] || ''} This is from the ${f.shown} public reviews only, out of ${f.total}.` },
+      a: f => `${BIZ.load().themes} This is from the ${f.shown} public reviews only, out of ${f.total}.` },
     { q: 'What should I fix first?', step: () => 'Checked your profile details',
       a: f => `Your profile is ${f.profile}% complete. A good place to start is the business description, one of the profile suggestions.` },
     { q: 'Why can’t I see all reviews?', step: () => 'Checked your Google connection',
@@ -216,7 +211,7 @@ main:not(:has(#content .pc)) #askBusiness,main:has(.subframe:not([hidden])) #ask
   addEventListener('resize', () => { grow(); layout() })
   // A new location starts a new conversation
   new MutationObserver(() => {
-    const now = document.getElementById('branch').textContent
+    const now = document.getElementById('brand').textContent + '|' + document.getElementById('branch').textContent
     if (now !== area) { area = now; stop?.(); thread.textContent = ''; setOpen(false) }
     layout()
   }).observe(out, { childList: true })
