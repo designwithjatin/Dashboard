@@ -224,6 +224,22 @@
         'People mention helpful staff and good service. Waiting time comes up too.',
         ['Helpful staff and good service.', 'We had to wait a little.', 'Easy to find and well organised.', 'Fair prices.', 'Would visit again.']]
     };
+    // A second and third sentence for the suggested description, drawn from what each kind is known for
+    const MORE = {
+      'Coffee Shop': 'Drop in for a morning cappuccino or settle into a comfortable seat with your laptop, and pair your cup with a fresh sandwich. Our friendly team can also help you pick beans to brew at home.',
+      'Dessert Shop': 'Choose from a range of flavours, with generous portions for sharing or treating yourself. Our staff are happy to let you try before you pick, and we pack takeaway orders with care.',
+      'Bakery': 'Pick up soft bread for the week or order a custom cake for your next celebration. Our team will help you choose, with fair prices on everyday favourites.',
+      'Restaurant': 'Join us for a relaxed meal with family and friends, with generous portions and attentive service. If you are staying in, we deliver your order warm and well packed.',
+      'Beauty Salon': 'From haircuts to facials, our team talks you through the options before starting. Book ahead and enjoy your visit in a clean, comfortable space.',
+      'Fitness Centre': 'Train with patient, attentive coaches on well-kept equipment, or join a group class to stay motivated. Beginners and regulars are both welcome.',
+      'Medical Clinic': 'We take the time to explain your diagnosis and next steps clearly, in a clean and calm setting. Booking a visit is simple, and we follow up after your consultation.',
+      'Hotel': 'Settle into a clean room with a comfortable bed and start the day with a good breakfast. Our front desk team is on hand to help throughout your stay.',
+      'Clothing Store': 'Browse quality fabrics at fair prices, from daily wear to festive outfits. Our staff can help you find the right fit and you can try it on before you buy.',
+      'Gift Shop': 'Find something thoughtful for birthdays, weddings and housewarmings. Tell us who it is for and we will suggest ideas, then wrap it neatly at the counter.',
+      'Coaching Centre': 'Small batches give every student time to ask questions and clear doubts. We share study material and keep parents updated on progress.',
+      'Coworking Space': 'Work from a comfortable desk, take calls in a quiet cabin or book a meeting room for your team. Our front desk helps keep the day running smoothly.',
+      'Local Business': 'Visit us for helpful service and fair prices from a team that takes time to understand what you need.'
+    };
     const WHEN = ['2 weeks ago', 'a month ago', '3 months ago', '5 months ago', '8 months ago'];
     const STARS = [5, 3, 5, 4, 4];
     const AREA_ZIP = { Navrangpura: '380009', Bodakdev: '380054', 'Prahlad Nagar': '380015' };
@@ -242,7 +258,7 @@
         lat: Number(r.lat || 23.0225), lng: Number(r.lng || 72.5714), id: String(10000 + h % 90000),
         rating: (39 + h % 8) / 10, total: 40 + h % 200,
         website: 'https://' + (r.name.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'business') + '.example.com',
-        description: `${r.name} in ${area}, ${r.city} offers ${offers}.`,
+        description: `${r.name} in ${area}, ${r.city} offers ${offers}. ${MORE[r.category]}`,
         short: `${r.category === 'Local Business' ? 'Local business' : r.category} in ${area}, ${r.city}.`.slice(0, 150),
         reviews: texts.map((text, i) => [STARS[i], WHEN[i], text])
       };

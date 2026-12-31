@@ -3,6 +3,8 @@
 One line per session that changes the project or this folder. Newest at the top.
 Format: `YYYY-MM-DD — agent/person — what changed — context files touched`
 
+- 2026-12-31 — Claude — Longer, more realistic description suggestion per business type (PM; sample text, not real business facts) — changelog.md
+- 2026-12-31 — Claude — Added "View all suggestions" on the dashboard card, opening Location Details with the panel — trial-dashboard.md, changelog.md
 - 2026-12-31 — Claude — Dashboard card renamed "Profile suggestions" and shows all suggestions, no "View more" (PM) — trial-dashboard.md, changelog.md
 - 2026-12-31 — Claude — Dashboard suggestions card flattened: no section boxes, labels, intro line or Apply; dividers between items (PM) — trial-dashboard.md, changelog.md
 - 2026-12-31 — Claude — Suggestion field labels are 12px grey, values 14px black, on the card and side panel (PM) — changelog.md

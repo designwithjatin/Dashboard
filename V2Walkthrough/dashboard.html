@@ -332,7 +332,7 @@ summary{cursor:pointer;color:var(--brand)}
 <button class="bluej" onclick="start()">Go to dashboard</button></article></div>
 <dialog id="pop"></dialog>
 <small id="state" hidden></small>
-<script src="biz.js?v=3"></script>
+<script src="biz.js?v=4"></script>
 <script>
 const el=id=>document.getElementById(id),pop=el('pop'),out=el('content')
 let area='',dismissed=false,skipped=false,saved=false,desc='',category='',secondary='Café',primary='Coffee shop'
@@ -481,7 +481,10 @@ function renderDashCard(){
 const box=out.querySelector('.airec .sg-list'),all=frames['#location-details']?.sg||[]
 if(!box||!all.length)return
 const main=i=>i.id==='note-desc'||i.id==='note-primary'
-fill(box,[...suggestionSections(all.filter(main)),...suggestionSections(all.filter(i=>!main(i)))])
+// the link goes where they can be applied: Location Details with the panel open
+const b=document.createElement('button');b.type='button';b.className='rec-cta';b.dataset.id='all';b.textContent='View all suggestions'
+b.onclick=()=>{fixes();if(el('sg-panel').hidden)document.querySelector('.sg-pill').click()}
+fill(box,[...suggestionSections(all.filter(main)),...suggestionSections(all.filter(i=>!main(i))),b])
 }
 function closeSuggestions(){const panel=el('sg-panel');if(panel.hidden)return;panel.hidden=true;document.querySelector('.sg-pill').setAttribute('aria-expanded','false')}
 // Keep the dashboard card in step with what was accepted or rejected on Location Details
