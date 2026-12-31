@@ -12,7 +12,7 @@
 /* Cards, banner and hover note as in Reviews V2 onboarding when Google sign-in is skipped */
 #publicData .pd-card{background:#fff;border-radius:8px}
 #publicData .pd-banner{background:#f8f9fa;border-radius:8px}
-#publicData .pd-banner{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:15px;margin:0 0 16px}
+#publicData .pd-banner{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:15px;margin:16px 0 0}
 #publicData .pd-banner img{margin-right:4px}
 #publicData .pd-link{border:0;background:none;padding:0;color:#0f67ea;font:inherit;cursor:pointer}
 #publicData .pd-link:hover{text-decoration:underline}
@@ -71,12 +71,12 @@
     section.setAttribute('aria-label', 'Google reviews')
     section.innerHTML = `
       <h2>Reviews</h2>
+      <div class="pd-list">${reviews}</div>
       <div class="pd-banner">
         <img src="assets/google-g-mark.svg" alt="" width="16" height="16">
         <button type="button" class="pd-link">Connect Google Account</button>
         <span>to see and reply to ${biz.total - 5} more reviews</span>
-      </div>
-      <div class="pd-list">${reviews}</div>`
+      </div>`
 
     // Same stop as the top-bar button: the prototype ends before Google sign-in
     section.querySelectorAll('.pd-link').forEach(b => { b.onclick = () => document.getElementById('connect').click() })
