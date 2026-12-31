@@ -90,6 +90,6 @@ Location Details uses Figma "Reviews Sidebar" node 5140:29226: 36px rows, 1.5px 
 
 ## AI Pilot panel (decided by the PM, 2026-12-31)
 
-48px floating button (Figma "AI - Location Report" 4498:66925) with the gradient AI icon; panel 543 x 660px (as in Figma) with the yellow-to-blue AI border, title "AI Pilot", numbered follow-up options and a typing box. Location Details only.
+48px floating button (Figma "AI - Location Report" 4498:66925) with the gradient AI icon; panel 480 x 620px (smaller than Figma's 543 x 660, PM) with the yellow-to-blue AI border, title "AI Pilot", numbered follow-up options and a typing box. Location Details only.
 
 AI Pilot footer (PM's CSS): 16px padding, top line `#F2F2F2`; 40px field `#F2F5F5`, 4px radius, 24px send button (`#C5DBFA` when empty).

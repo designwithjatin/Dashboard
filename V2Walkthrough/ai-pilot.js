@@ -5,7 +5,7 @@
   style.textContent = `
 #aiFab{position:fixed;right:24px;bottom:24px;z-index:25;width:48px;height:48px;display:grid;place-items:center;padding:0;border:0;border-radius:48px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12);cursor:pointer}
 #aiFab img{width:24px;height:24px}
-#aiPilot{position:fixed;right:24px;bottom:82px;z-index:25;width:543px;max-width:calc(100vw - 32px);height:min(660px,calc(100dvh - 106px));display:flex;flex-direction:column;border:2px solid transparent;border-radius:8px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#FFCB00,#0F67EA) border-box;box-shadow:0 51px 54px rgba(15,103,234,.08),0 11px 14px rgba(15,103,234,.09),0 5px 6px rgba(15,103,234,.1),0 -6px 16px rgba(255,220,83,.08),0 -3px 8px rgba(255,220,83,.1);font-size:14px;line-height:18px;color:#18181A;text-align:left}
+#aiPilot{position:fixed;right:24px;bottom:82px;z-index:25;width:480px;max-width:calc(100vw - 32px);height:min(620px,calc(100dvh - 106px));display:flex;flex-direction:column;border:2px solid transparent;border-radius:8px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#FFCB00,#0F67EA) border-box;box-shadow:0 51px 54px rgba(15,103,234,.08),0 11px 14px rgba(15,103,234,.09),0 5px 6px rgba(15,103,234,.1),0 -6px 16px rgba(255,220,83,.08),0 -3px 8px rgba(255,220,83,.1);font-size:14px;line-height:18px;color:#18181A;text-align:left}
 #aiPilot[hidden],#aiFab[hidden]{display:none}
 #aiPilot header{flex:none;display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 16px;border-bottom:1px solid #F2F2F2}
 #aiPilot h2{margin:0;font-size:18px;line-height:22px;font-weight:600}
@@ -25,7 +25,6 @@
 .ap-you>small{display:block;margin-bottom:4px;font-size:12px;line-height:16px;font-weight:600;color:#5F6166}
 .ap-you>div{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:8px;background:#EDF5FF;overflow-wrap:anywhere}
 .ap-you b{display:flex;align-items:center;gap:4px;font-weight:600}
-.ap-you .ap-i{font-size:16px;line-height:16px;width:16px;height:16px}
 .ap-card{margin-top:8px;border:1px solid #F2F2F2;border-radius:6px;overflow:hidden}
 .ap-ask{padding:16px}
 .ap-card h3{margin:0 0 8px;padding-left:4px;font-size:14px;line-height:18px;font-weight:600;color:#777A80}
@@ -48,7 +47,7 @@
   document.head.append(style)
 
   // Material Symbols under a private name, so the page's own icon subsets don't override it
-  const icons = 'https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20,300,0,0&icon_names=close,drag_indicator,help,history,send,subdirectory_arrow_right&display=block'
+  const icons = 'https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20,300,0,0&icon_names=close,drag_indicator,help,history,send&display=block'
   fetch(icons).then(r => r.text()).then(css => {
     const url = css.match(/url\(([^)]+)\)/)
     if (url) new FontFace('ApSymbols', `url(${url[1]})`, { weight: '300' }).load().then(f => document.fonts.add(f))
@@ -82,7 +81,7 @@
     change: 'I have a few changes',
     explain: 'Help me understand what’s happening'
   }
-  let key = null, timer = 0, wanted = true
+  let plain = false, key = null, timer = 0, wanted = false
 
   const add = html => {
     const node = document.createElement('div')
@@ -99,14 +98,14 @@
   }
   const bottom = () => { thread.scrollTop = thread.scrollHeight }
   function start() {
-    clearTimeout(timer); timer = 0; box.value = ''; typed()
+    clearTimeout(timer); timer = 0; plain = false; box.value = ''; typed()
     thread.innerHTML = '<img class="ap-ai" src="assets/ai-filled.svg" alt="AI Pilot"><p>Business profile is ready for review. You can make changes, or publish right away!</p>'
     question(QUESTION, ['connect', 'change', 'explain'])
     thread.scrollTop = 0
   }
   function reply(said, html, then) {
     thread.querySelector('.ap-card')?.remove()
-    const you = add(`<small>YOU</small><div><b>${icon('subdirectory_arrow_right')}Ask AI</b><span></span></div>`)
+    const you = add(`<small>YOU</small><div><b><img src="assets/ask-ai-arrow.svg" alt="" width="16" height="16">Ask AI</b><span></span></div>`)
     you.className = 'ap-you'
     you.querySelector('div>span:last-child').textContent = said
     const wait = add('<p class="ap-wait">Working on it…</p>')
@@ -126,8 +125,17 @@
       question(QUESTION, ['connect', 'explain'])
       box.focus()
     }),
-    explain: () => reply(OPTIONS.explain, '<p>I filled your profile using your public Google listing, then suggested a category, description, short description, amenities and language. Each suggestion has its reason under the field.</p><p>Nothing is published until you connect Google.</p>', () =>
+    explain: () => reply(OPTIONS.explain, plain ? '<p>I filled your profile using your public Google listing and made small edits to a few fields.</p><p>Nothing is published until you connect Google.</p>' : '<p>I filled your profile using your public Google listing, then suggested a category, description, short description, amenities and language. Each suggestion has its reason under the field.</p><p>Nothing is published until you connect Google.</p>', () =>
       question(QUESTION, ['connect', 'change']))
+  }
+
+  // "I don't want AI changes": the page reloads with lighter edits and no AI reasons
+  function takeOut(said) {
+    reply(said, '<p>Done. I removed the AI reasoning and made only small changes to those fields.</p>', () => {
+      plain = true
+      document.querySelector('.subframe[title="Location Details"]')?.contentWindow.postMessage({ ai: 'plain' }, '*')
+      question('Do these details look right?', ['connect', 'change'])
+    })
   }
 
   function open(yes) {
@@ -157,11 +165,12 @@
     const text = box.value.trim()
     if (!text || timer) return
     box.value = ''
+    if (/\b(don[’']?t want|do not want|remove|undo|revert|without|no)\b[^.?!]{0,30}\bai\b/i.test(text)) return takeOut(text)
     const answer = /^(yes|yeah|yep|sure|ok(ay)?|publish( it)?|go ahead)\b/i.test(text)
       ? '<p>Great. I’ll publish it once Google is connected. Nothing is live yet.</p>'
       : /^(no|nope|not now|don[’']?t publish)\b/i.test(text)
         ? '<p>Okay, I won’t publish anything. You can keep editing your profile.</p>'
-        : window.aiAnswer(text, BIZ.load(), false)
+        : window.aiAnswer(text, BIZ.load(), plain)
     reply(text, answer, () =>
       question(QUESTION, ['connect', 'change', 'explain']))
   }
@@ -169,7 +178,7 @@
   // Called by the page switcher; a different business starts a new conversation
   window.aiPilot = {
     show(on, business) {
-      if (on && business !== key) { key = business; wanted = true; start() }
+      if (on && business !== key) { key = business; wanted = false; start() }
       fab.hidden = !on
       open(on && wanted)
     }

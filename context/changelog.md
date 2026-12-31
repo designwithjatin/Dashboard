@@ -3,6 +3,16 @@
 One line per session that changes the project or this folder. Newest at the top.
 Format: `YYYY-MM-DD — agent/person — what changed — context files touched`
 
+- 2026-12-31 — Claude — Search bar clear button uses the design system icon button, not the browser cross (PM) — changelog.md
+- 2026-12-31 — Claude — Search loading placeholders are the same size as the results — changelog.md
+- 2026-12-31 — Claude — 16px between the help button and Connect Google (PM) — changelog.md
+- 2026-12-31 — Claude — Help button follows the 32px icon button (20px icon, hover) (PM) — changelog.md
+- 2026-12-31 — Claude — "Ask AI" uses the PM's arrow icon — changelog.md
+- 2026-12-31 — Claude — Typing "I don't want AI changes" reloads Location Details with lighter edits (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — AI Pilot stays closed until its button is clicked (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — AI Pilot panel slightly taller, 620px (PM) — components.md, changelog.md
+- 2026-12-31 — Claude — AI Pilot panel a little smaller, 480 x 580 (PM) — components.md, changelog.md
+- 2026-12-31 — Claude — Search: no empty box under the bar before results load — changelog.md
 - 2026-12-31 — Claude — AI Pilot footer built from the PM's CSS — components.md, changelog.md
 - 2026-12-31 — Claude — New AI Pilot question and options; removed the take-out-AI-changes action (PM) — trial-dashboard.md, changelog.md
 - 2026-12-31 — Claude — AI Pilot message: "Business profile is ready for review", no "your" (PM) — trial-dashboard.md, changelog.md
