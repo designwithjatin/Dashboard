@@ -3,6 +3,24 @@
 One line per session that changes the project or this folder. Newest at the top.
 Format: `YYYY-MM-DD — agent/person — what changed — context files touched`
 
+- 2026-12-31 — Claude — Fixed pill showing with the checklist card, full width after Dismiss, missing icons, and city in the location breadcrumb — changelog.md
+- 2026-12-31 — Claude — Localhost matched to the design file: headline, greeting and checklist card after adding a location (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Removed AI Pilot from Location Details and deleted ai-pilot.js and ai-answers.js (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Add Location modal: regular-weight title, close follows the design system icon button, icons at weight 300 (PM), localhost and design file — components.md, changelog.md
+- 2026-12-31 — Claude — Removed the publisher card and the "Listings found" metric from the dashboard and design file screen 4 (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Noted the PM’s understanding that LDE only offers publisher opt-in — open-questions.md, changelog.md
+- 2026-12-31 — Claude — Noted that LDE gives us no listing presence or traffic data today (PM); alternative for the publisher list proposed in chat, prototype unchanged — open-questions.md, changelog.md
+- 2026-12-31 — Claude — Checklist headline now uses the socialpilot.co/reviews wording (PM comment), design file and prototype — dashboard.html; trial-dashboard.md
+- 2026-12-31 — Claude — Prototype now matches the design file: new checklist headline and Add location button, new Add Location modal with results dropdown (Google/Facebook rows not wired) — dashboard.html; trial-dashboard.md, components.md
+- 2026-12-31 — Claude — Design file: checklist copy changes from PM comments; Add Location modal now follows the AIDA MVP Figma (search OR Google / Facebook / Add new location) — changelog.md
+- 2026-12-31 — Claude — Made a Claude Design file (private) with the checklist and Add a location modal: https://claude.ai/artifact/CLLdCvm9sdUGxgrsYyauKZ — changelog.md
+- 2026-12-31 — Claude — New-business chat: no profile card, one message ending with a tertiary "View profile" (PM) — changelog.md, components.md, trial-dashboard.md
+- 2026-12-31 — Claude — New-business chat asks about the business with reasons, one reply per answer, as in onboarding (PM) — changelog.md, components.md
+- 2026-12-31 — Claude — New-business summary and first question are one message with a tidier profile card (PM) — changelog.md
+- 2026-12-31 — Claude — New-business chat uses the earlier AI dashboard's reasoning animation and the ask bar's input (PM) — changelog.md
+- 2026-12-31 — Claude — Bigger "Add a location" pop-up, 640 x 520 (PM) — changelog.md
+- 2026-12-31 — Claude — "I don't see my business" row styled as in onboarding (PM) — changelog.md
+- 2026-12-31 — Claude — Less padding and spacing on the pop-up search results (PM) — changelog.md
 - 2026-12-31 — Claude — "I don't see my business" turns the dashboard into a conversation that builds the business profile (PM); Listing Publishers shows no Google listing for it — trial-dashboard.md, components.md, changelog.md
 - 2026-12-31 — Claude — Profile suggestions on the dashboard are worded in past tense (PM) — changelog.md
 - 2026-12-31 — Claude — Internal link icon on "Review updates" and "View all publishers" (PM) — changelog.md

@@ -62,3 +62,5 @@ _None yet._
 - (2026-12-28) Listings dashboard: does the product have a profile completeness score, a per-publisher activity log and duplicate detection?
 - (2026-12-29) Phase 1: what are today's baselines for trial conversion, feature discovery and repeat users, and which events define the last two?
 - (2026-12-29) Listing analytics: which Google metrics will we fetch and show, how much history does Google give and with what delay, and what (if anything) comes from publishers other than Google?
+- (2026-12-31) **From the PM:** we are not getting listing presence or directory traffic data from LDE today, and it may not be in the SocialPilot–LDE deal. To confirm: does the contract allow a presence check for a business that has not opted in? Until then, can the dashboard show "Missed opportunity", "Listings found" or monthly visits at all? (**Proposed** by Claude: no.)
+- (2026-12-31) **From the PM, their understanding of LDE:** it is only a middleman that lets customers opt into publishers through an API; we don't think we get anything else from it. So plan the trial dashboard without presence or traffic data.

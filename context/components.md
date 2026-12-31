@@ -90,6 +90,8 @@ Location Details uses Figma "Reviews Sidebar" node 5140:29226: 36px rows, 1.5px 
 
 ## AI Pilot panel (decided by the PM, 2026-12-31)
 
+**Removed (decided by the PM, 2026-12-31):** the chatbot is no longer on Location Details. The notes below are history.
+
 48px floating button (Figma "AI - Location Report" 4498:66925) with the gradient AI icon; panel 480 x 620px (smaller than Figma's 543 x 660, PM) with the yellow-to-blue AI border, title "AI Pilot", numbered follow-up options and a typing box. Location Details only.
 
 AI Pilot footer (PM's CSS): 16px padding, top line `#F2F2F2`; 40px field `#F2F5F5`, 4px radius, 24px send button (`#C5DBFA` when empty).
@@ -97,3 +99,13 @@ AI Pilot footer (PM's CSS): 16px padding, top line `#F2F2F2`; 40px field `#F2F5F
 ## Missing business conversation (2026-12-31)
 
 **[PM]** Opened by "I don't see my business" at the end of the search results (wording from Reviews V2 onboarding). The dashboard shows no metrics; AI shows its reasoning, creates the business profile, says it is almost ready and asks for the mobile number. **[Proposed]** It also asks for street address and PIN/ZIP (and city if unknown), each skippable; "Review profile" opens Location Details.
+- Questions (PM, 2026-12-31: ask meaningful questions as onboarding does): city if unknown, what people come to you for, mobile number, street address, PIN. Each says why it matters; the reply and next question are one message. Wording is Proposed.
+- **Decided by the PM** (2026-12-31): the new-business chat shows no business details card; one message ends with a tertiary "View profile" button. This replaces the card and "Review profile".
+
+## Add Location modal (decided by the PM, 2026-12-31)
+
+- 640px wide. Tab-style title, close icon button. White body, 16px gaps.
+- Design system search input (32px; search, or filled cancel once typed). Results open as a dropdown over the modal after 3 characters, ending with "I don’t see my business".
+- "OR" divider, then three 56px rows with dividers, no outline: Google Business Profile, Facebook, Add new location.
+
+- **Decided by the PM** (2026-12-31): the Add Location title is regular weight; close is the design system icon button (Flat Secondary, 32px, 20px Material close); chevrons are Material icons. Icons use weight 300.
