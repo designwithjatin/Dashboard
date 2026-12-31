@@ -8,7 +8,7 @@
 <title>SocialPilot · From search to profile review</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20,300..400,0..1,0&icon_names=add,arrow_forward,cancel,check,close,forum,language,location_on,search&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20,300..400,0..1,0&icon_names=add,add_location,arrow_forward,cancel,check,check_circle,chevron_right,close,forum,language,location_on,search&display=block">
 <style>
 :root{--nav:#293545;--yellow:#ffcb00;--brand:#0f67ea;--ink:#18181a;--ink2:#5f6166;--ink3:#777a80;--bg:#f8f9fa;--line:#d8d8d8;--soft:#f2f2f2;--ai:#0f67ea;--aiwash:#ecf3fd}
 *{box-sizing:border-box}
@@ -75,7 +75,7 @@ main{margin-left:90px;min-height:100vh;display:flex;flex-direction:column}
 #connect .btn-primary__g img{display:block;width:14px;height:14px}
 @media(max-width:850px){.crumbs:has(#connect:not([hidden])) .pill,.crumbs:has(#connect:not([hidden])) .chev{display:none}}
 
-.pc-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0}
+.pc-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
 @media(max-width:600px){.pc-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.pc-stats>div:nth-child(3){padding-left:0;border:0}}
 .pc-stats .trackj{flex:1;max-width:160px;margin:0}
 .pc-stats>div{padding:0 16px;border-left:1px solid #f2f2f2}
@@ -83,7 +83,7 @@ main{margin-left:90px;min-height:100vh;display:flex;flex-direction:column}
 /* skeleton loader, shaped like the dashboard */
 .sk{display:block;height:16px;border-radius:4px;background:linear-gradient(90deg,#f2f2f2 25%,#f8f9fa 50%,#f2f2f2 75%) 0 0/200% 100%;animation:sk 1.2s linear infinite}
 .sk-stats .sk+.sk{margin-top:8px}
-.sk-hit{padding:12px 16px;border:0}
+.sk-hit{padding:8px 16px;margin-bottom:8px;border:0}
 /* room to scroll the last result above the prototype strip */
 #content:has(#found:not([hidden])) .findj{padding-bottom:240px}
 .sk-row{display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid #f2f2f2}
@@ -100,36 +100,9 @@ main{margin-left:90px;min-height:100vh;display:flex;flex-direction:column}
 .findlist .sk-row .sk{height:14px}
 .findlist .sk-row>.sk{height:24px;border-radius:80px}
 @media(prefers-reduced-motion:reduce){.sk{animation:none}}
-.pubs h2{margin:0 0 16px;font-size:16px;line-height:20px;font-weight:400}
-.pubs table{width:100%;border-collapse:collapse;font-size:14px;line-height:18px;text-align:left}
-.pubs th,.pubs td{padding:12px 16px 12px 0;border-bottom:1px solid #f2f2f2;font-weight:400;text-align:left;vertical-align:middle}
-.pubs thead th{padding-top:0;font-size:12px;line-height:16px;color:#5f6166}
-.pubs th img{object-fit:contain}
-.pubs tr.off th img{filter:grayscale(1)}
-.pubs th span{display:flex;align-items:center;gap:8px}
-/* design system badge: Md, subtle, dark text, circular, no border */
-.pubs .badge{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:48px;font-size:14px;line-height:18px;font-weight:600;font-variant:all-small-caps;color:#5f6166;white-space:nowrap}
-.pubs .pill-found{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:48px;background:#edf4ff;color:#5f6166;font-size:14px;line-height:18px;font-weight:600;font-variant:all-small-caps;white-space:nowrap}
-/* trim the line box to the small-cap height so the letters centre on the icon */
-.pubs .pill-found span,.pubs .badge span{text-box:trim-both ex alphabetic}
-.pubs .pill-found i{width:16px;height:16px;flex:none;background:#5f6166;-webkit-mask:url(assets/nav-publishers.svg) center/contain no-repeat;mask:url(assets/nav-publishers.svg) center/contain no-repeat}
-.pubs .badge.warning{background:#fff8ed;gap:4px}
-/* icon SVG supplied by the PM, coloured like the label */
-.pubs .badge .missed{width:16px;height:16px;flex:none;background:#5f6166;-webkit-mask:url(assets/missed-opportunity.svg) center/contain no-repeat;mask:url(assets/missed-opportunity.svg) center/contain no-repeat}
-.pubs td{color:#5f6166}
-.pubs .visits b{font-weight:400;font-size:16px;line-height:20px;color:#18181a}
-.pubs .pubmore{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
-.pubs .stack{display:flex}
-.pubs .stack>span{display:grid;place-items:center;width:24px;height:24px;border:1px solid #f2f2f2;border-radius:50%;background:#fff}
-.pubs .stack>span+span{margin-left:-6px}
-.pubs .stack img{width:16px;height:16px;object-fit:contain;filter:grayscale(1)}
-.pubs .morej{display:inline-flex;align-items:center;gap:4px;margin:0;padding:0;border:0;background:none;font-size:14px;line-height:18px;color:#0f67ea}
-.pubs /* the PM's internal link icon, on links that go to another page of the product */
+/* the PM's internal link icon, on links that go to another page of the product */
 .int-link{width:16px;height:16px;flex:none}
 .airec .flatj{display:inline-flex;align-items:center;gap:4px}
-.morej:hover{color:#004fd2}
-.pubs .morej .ms{width:16px;height:16px;font-size:16px;line-height:16px}
-@media(max-width:600px){.pubs thead{display:none}.pubs tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid #f2f2f2;padding:8px 0}.pubs th,.pubs td{border:0;padding:4px 0}.pubs td:last-child{grid-column:1/-1}}
 .pc-stats p{margin:0;font-size:12px;line-height:16px;color:#5f6166}
 .pc-stats p.pc-num{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-bottom:4px;font-size:18px;line-height:22px;color:#18181a}
 .pc-stars{display:inline-flex;gap:4px}
@@ -207,7 +180,7 @@ small{font-size:12px;line-height:16px;color:var(--ink2)}
 .buttons{margin-top:24px;flex-wrap:wrap}
 #content{width:min(100%,1040px);margin:32px auto 96px;padding:0 24px}
 /* the welcome screen (no location yet) runs edge to edge, 24px each side */
-#content:has(.copyj,.findj){width:100%}
+#content:has(.copyj,.findj,.pc){width:100%}
 #content:has(.findj){margin-top:0}
 /* find your business: illustration, title, search (layout of the onboarding's last screen) */
 #content .findj{background:none;display:flex;flex-direction:column;align-items:center;min-height:calc(100dvh - 186px);padding:8px 16px 24px;text-align:center}
@@ -257,6 +230,13 @@ small{font-size:12px;line-height:16px;color:var(--ink2)}
 .stepj{padding:16px;display:flex;align-items:center;gap:12px;color:var(--ink2)}
 .stepj:first-child{background:var(--bg);border-right:3px solid var(--brand);color:var(--ink);font-weight:600}
 .stepj:before{content:"";width:12px;height:12px;border:1px solid var(--ink3);border-radius:50%}
+.gs .stepj:first-child{background:none;border-right:0;color:var(--ink2);font-weight:400}
+.gs .stepj.now{background:var(--bg);border-right:3px solid var(--brand);color:var(--ink);font-weight:600}
+.gs .stepj.done:before{display:none}
+.gs .done-ic{width:14px;height:14px;font-size:14px;line-height:14px;color:#5cb85c}
+.gs .cn{display:inline-flex;align-items:center;gap:8px}
+.gs .ghostj{color:#0f67ea;border-color:#0f67ea}
+.gs .ghostj:hover{background:#ecf3fd}
 .copyj{padding:20px 32px;border-left:1px solid var(--soft)}
 .copyj p{max-width:460px}
 .tagj{font-size:12px;line-height:16px;background:var(--aiwash);color:#0054d1;display:inline-block;padding:4px 8px;border-radius:4px}
@@ -267,19 +247,19 @@ dialog{color:inherit;width:min(530px,94vw);border:0;border-radius:8px;padding:0;
 /* modal guideline (Figma "Modals design"): tab-style title, grey body, white cards */
 .mhead{display:flex;flex:none;align-items:center;justify-content:space-between;gap:16px;min-height:58px;padding:16px}
 #pop .mhead h2{margin:0;padding:0 8px 4px;border-bottom:4px solid #ffcb00;font-size:14px;line-height:18px;font-weight:400;color:#18181a}
-.mhead .iconj .ms{width:24px;height:24px;font-size:24px;line-height:24px}
+.mhead .iconj .ms{width:20px;height:20px;font-size:20px;line-height:20px;font-variation-settings:"FILL" 0,"wght" 300}
+.mhead .iconj:hover{background:#ecf3fd;color:#18181a}
+.mhead .iconj:active{background:#ecf3fd;color:#0b4dad}
 .mbody{margin:0 16px 16px;padding:16px;background:#fff;border-radius:4px}
 .mbody>:first-child{margin-top:0}
 .mbody>:last-child{margin-bottom:0}
 .mbody .buttons{margin-top:16px}
-#pop:has(#q) .mbody{display:flex;flex:1;min-height:0;flex-direction:column}
 dialog::backdrop{background:rgba(24,24,26,.64)}
 input,textarea{border:1px solid var(--line);width:100%;border-radius:2px;padding:12px;font:inherit;color:inherit}
 .ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;font-size:20px;line-height:20px;width:20px;height:20px;overflow:hidden;white-space:nowrap;font-variation-settings:"FILL" 0}
 .ms.fill{font-variation-settings:"FILL" 1}
 .iconj{display:grid;place-items:center;flex:none;width:32px;height:32px;padding:0;border:0;border-radius:2px;background:none;color:#5f6166}
 .iconj:hover{background:#f2f5f5;color:#18181a}
-#pop[open]:has(#q){height:min(496px,90dvh);display:flex;flex-direction:column;overflow:hidden}
 #pop .leadj{margin:4px 0 16px}
 #pop label{display:block;margin-bottom:4px}
 .searchj{display:flex;flex:none;height:32px;background:#f2f5f5;border:1px solid #f2f2f2;border-radius:2px}
@@ -289,23 +269,38 @@ input,textarea{border:1px solid var(--line);width:100%;border-radius:2px;padding
 .searchj .iconj{height:100%}
 .searchj .iconj:hover{background:none}
 #hits{flex:1;min-height:0;overflow-y:auto;margin:16px 0 0}
-.emptyj{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16px 0}
-.emptyj p{max-width:360px;margin-top:16px}
-.emptyj p:first-child{margin:0;color:#18181a}
-.illus{width:100%;max-width:288px;text-align:left}
-.illus img{display:block}
-.il-biz{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#fff;border:1px solid #c5dbfa;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
-.il-logo{width:32px;height:32px}
-.il-biz b{display:block;margin-bottom:4px;font-weight:400;font-size:14px;line-height:18px;color:#18181a}
+/* Add Location modal (from the design file) */
+.addj{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:241px}
+#pop.al{width:min(640px,94vw);overflow:visible}
+#pop.al .mhead{padding:16px 32px}
+#pop.al .mbody{display:flex;flex-direction:column;gap:16px;padding:16px 16px 0}
+.al-find{position:relative}
+.al .searchj .iconj{width:32px;height:32px;margin:-1px 3px -1px 0}
+.al .searchj .iconj:hover{background:rgba(0,0,0,.04)}
+.al .searchj .ms{font-variation-settings:"wght" 300}
+.al .searchj .ms.fill{font-variation-settings:"FILL" 1,"wght" 300}
+.al .searchj input::placeholder{color:#5f6166}
+.al #hits{position:absolute;left:0;right:0;top:36px;z-index:2;max-height:min(320px,50dvh);overflow-y:auto;margin:0;background:#fff;border:1px solid #89b9ff;border-radius:4px;box-shadow:0 8px 12px rgba(0,0,0,.12)}
+.al #hits[hidden]{display:none}
+.al #hits .hit{gap:12px;padding:8px;margin:0;border:0;border-radius:0}
+.al #hits .hit+.hit{border-top:1px solid #f2f2f2}
+.al #hits .hit:hover,.al #hits .hit:focus-visible{background:#f8f9fa;box-shadow:none}
+.al #hits .hit small{margin-top:2px;font-size:12px;line-height:16px}
+.al #hits .sk-hit{margin:0}
+.al #hits button.hit b{font-weight:400;color:#18181a}
+.al #hits button.hit small{color:#5f6166}
+.al-or{display:flex;align-items:center;gap:8px;font-size:12px;line-height:16px;color:#777a80}
+.al-or:before,.al-or:after{content:"";flex:1;height:1px;background:#f2f2f2}
+.al-list{margin-top:-16px}
+.al-row{display:flex;align-items:center;gap:16px;width:100%;height:56px;padding:0 8px;border:0;background:#fff;font:400 14px/18px "Source Sans 3",sans-serif;color:#18181a;text-align:left;cursor:pointer}
+.al-row+.al-row{border-top:1px solid #f2f2f2}
+.al-row:hover{background:#f8f9fa}
+.al-row>span:nth-child(2){flex:1}
+.al-row .al-pin{width:24px;height:24px;font-size:24px;line-height:24px;color:#0f67ea}
+.al-row .al-go{color:#777a80;font-variation-settings:"FILL" 0,"wght" 300}
 .il-stars{display:flex;gap:4px}
 .il-stars img{width:12px;height:12px}
-.il-review{display:flex;gap:12px;margin:8px 16px 0;padding:12px 0 4px}
-.il-review+.il-review{border-top:1px solid #f2f2f2}
-.il-review>div{flex:1}
-.il-av{width:24px;height:24px;border-radius:50%;background:#f2f5f5}
-.il-line{display:block;height:4px;margin-top:8px;border-radius:4px;background:#f2f2f2}
-.il-line.short{width:60%}
-.hit{display:flex;text-align:left;gap:12px;align-items:center;padding:16px;margin-bottom:16px;background:#fff;border:1px solid #f2f2f2;border-radius:4px;width:100%;transition:border-color .15s,box-shadow .15s}
+.hit{display:flex;text-align:left;gap:12px;align-items:center;padding:8px 16px;margin-bottom:8px;background:#fff;border:1px solid #f2f2f2;border-radius:4px;width:100%;transition:border-color .15s,box-shadow .15s}
 .hit:hover,.hit:focus-visible{border-color:#89b9ff;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .hit:focus-visible{outline-offset:-2px}
 .hit span{flex:1;min-width:0}
@@ -323,7 +318,7 @@ summary{cursor:pointer;color:var(--brand)}
 #goal .trackj{margin:24px 0 16px}
 #goal .between{color:var(--ink2)}
 #goal .bluej{margin-top:40px}
-@media(max-width:760px){.side,.acts .ib,.acts .hide,.acts i,.t span:first-child{display:none}main{margin:0}.stepsj,.detailsj{grid-template-columns:1fr}.stepsj .stepj:not(:first-child){display:none}.copyj{padding:20px 0 0;border:0}#content{padding:0 12px}.panelj{padding:16px}.crumbs,.tabs{padding:12px;flex-wrap:wrap}.between{flex-wrap:wrap}}
+@media(max-width:760px){.side,.acts .ib,.acts .hide,.acts i,.t span:first-child{display:none}main{margin:0}.stepsj,.detailsj{grid-template-columns:1fr}.stepsj .stepj:not(:first-child){display:none}.gs .stepj:not(.now){display:none}.gs .stepj.now{display:flex}.copyj{padding:20px 0 0;border:0}#content{padding:0 12px}.panelj{padding:16px}.crumbs,.tabs{padding:12px;flex-wrap:wrap}.between{flex-wrap:wrap}}
 </style>
 <div id="content"></div>
 <style>
@@ -350,8 +345,8 @@ function start(){document.body.classList.remove('intro');home()}
 function home(){
 stage('No location')
 if(dismissed){out.innerHTML=finder();return}
-out.innerHTML='<div class="between"><h1>Welcome to SocialPilot Reviews</h1></div><section class="panelj">'+(dismissed?'':'<div class="between"><h3>Getting started</h3><div class="rowj"><small>0 of 4 completed</small><button class="quietj" onclick="dismissed=true;home()">Dismiss</button></div></div><div class="stepsj"><div>'+['Add a location','Connect review platforms','Import contacts','Create a campaign'].map(t=>'<div class="stepj">'+t+'</div>').join('')+'</div>')+
-'<div class="copyj"><h2>Find your business on Google</h2><p>Choose your location to see your public profile and find details you can improve.</p><div class="buttons"><button class="bluej" onclick="searchModal()">'+(dismissed?'Search for your business':'Add location')+'</button><small>No Google sign-in needed</small></div></div>'+(dismissed?'':'</div>')+'</section>'}
+out.innerHTML='<div class="greet"><h1>Hi John!</h1></div><section class="panelj">'+(dismissed?'':'<div class="between"><h3>Getting started</h3><div class="rowj"><small>0 of 4 completed</small><button class="quietj" onclick="dismissed=true;home()">Dismiss</button></div></div><div class="stepsj"><div>'+['Add a location','Connect review platforms','Import contacts','Create a campaign'].map(t=>'<div class="stepj">'+t+'</div>').join('')+'</div>')+
+'<div class="copyj"><h2>Drive Growth With Reviews and Listings</h2><p>Give customers the confidence to find, trust and choose you easily.</p><div class="buttons"><button class="bluej addj" onclick="searchModal()"><span class="ms" aria-hidden="true">add</span>Add location</button></div></div>'+(dismissed?'':'</div>')+'</section>'}
 const STAR='<img src="assets/review-star.svg" alt="">'
 function finder(){
 const pin=(cls,x,y)=>'<span class="ms '+cls+'"'+(x?' style="left:'+x+'%;top:'+y+'%"':'')+'>location_on</span>'
@@ -379,41 +374,40 @@ if(q.length<LIVE_MIN){box.hidden=true;box.innerHTML='';stopSearch();return}
 liveSearch(q,busy=>{const b=el('found');if(!b)return;b.hidden=!b.parentElement.contains(document.activeElement);b.innerHTML=busy?loadingRows():found.map((r,i)=>`<button type="button" onclick="selectPlace(${i})"><i class="av" aria-hidden="true">${esc(r.name[0])}</i><span class="txt"><span class="who"><b>${esc(r.name)}</b><span class="tag">${esc(r.category)}</span></span><span class="about"><span class="rate">${r.rating.toFixed(1)}${STAR}<i class="dot"></i>${r.total} reviews</span><span class="sep"></span><span class="addr">${esc(r.address)}</span></span></span></button>`).join('')+createRow()},now===true)
 }
 function findEnter(){const b=el('found').querySelector('button');if(b)b.click();else suggest(true)}
-function openBox(title,html){pop.innerHTML='<header class="mhead"><h2>'+title+'</h2><button class="iconj" type="button" aria-label="Close" onclick="pop.close()"><span class="ms" aria-hidden="true">close</span></button></header><div class="mbody">'+html+'</div>';pop.showModal()}
-const ILLUS='<div class="illus" aria-hidden="true"><div class="il-biz"><img class="il-logo" src="assets/platform-gbp.svg" alt=""><div><b>Your business</b><span class="il-stars"><img src="assets/review-star.svg" alt=""><img src="assets/review-star.svg" alt=""><img src="assets/review-star.svg" alt=""><img src="assets/review-star.svg" alt=""><img src="assets/review-star-empty.svg" alt=""></span></div></div><div class="il-review"><i class="il-av"></i><div><span class="il-stars"><img src="assets/review-star.svg" alt=""><img src="assets/review-star.svg" alt=""><img src="assets/review-star.svg" alt=""><img src="assets/review-star.svg" alt=""><img src="assets/review-star.svg" alt=""></span><i class="il-line"></i><i class="il-line short"></i></div></div><div class="il-review"><i class="il-av"></i><div><span class="il-stars"><img src="assets/review-star.svg" alt=""><img src="assets/review-star.svg" alt=""><img src="assets/review-star.svg" alt=""><img src="assets/review-star.svg" alt=""><img src="assets/review-star-empty.svg" alt=""></span><i class="il-line"></i><i class="il-line short"></i></div></div></div>'
+function openBox(title,html){pop.className='';pop.innerHTML='<header class="mhead"><h2>'+title+'</h2><button class="iconj" type="button" aria-label="Close" onclick="pop.close()"><span class="ms" aria-hidden="true">close</span></button></header><div class="mbody">'+html+'</div>';pop.showModal()}
 function searchModal(){
 stopSearch()
-openBox('Add a location','<div class="searchj"><input id="q" aria-label="Search for your business" placeholder="Search for your business" autocomplete="off" oninput="results()"><button class="iconj" type="button" id="qBtn" onclick="searchAction()"></button></div><div id="hits" aria-live="polite"></div>')
+const row=(icon,label,more='')=>'<button class="al-row" type="button"'+more+'>'+icon+'<span>'+label+'</span><span class="ms al-go" aria-hidden="true">chevron_right</span></button>'
+const logo=n=>'<img src="assets/platform-'+n+'.svg" alt="" width="24" height="24">'
+// Google and Facebook stay unwired until the sign-in flow is designed (PM)
+openBox('Add Location','<div class="al-find"><div class="searchj"><input id="q" aria-label="Search your business" placeholder="Search your business" autocomplete="off" oninput="results()"><button class="iconj" type="button" id="qBtn" onclick="searchAction()"></button></div><div id="hits" aria-live="polite" hidden></div></div><div class="al-or">OR</div><div class="al-list">'+row(logo('gbp'),'Google Business Profile')+row(logo('facebook'),'Facebook')+row('<span class="ms al-pin" aria-hidden="true">add_location</span>','Add new location',' onclick="addNew()"')+'</div>')
+pop.className='al'
 el('q').focus();results()}
+// a new location needs its name first: with nothing typed, ask for it in the search field
+function addNew(){const q=el('q');if(q.value.trim())createBusiness();else{q.placeholder='Type your business name to add it';q.focus()}}
 function searchAction(){const q=el('q');if(q.value){q.value='';results()}q.focus()}
 function results(){
 const q=el('q').value.trim(), typed=el('q').value!==''
 el('qBtn').setAttribute('aria-label',typed?'Clear search':'Search');el('qBtn').innerHTML='<span class="ms'+(typed?' fill':'')+'" aria-hidden="true">'+(typed?'cancel':'search')+'</span>'
-if(q.length<LIVE_MIN){stopSearch();el('hits').innerHTML='<div class="emptyj">'+ILLUS+'</div>';return}
-liveSearch(q,busy=>{const h=el('hits');if(!h)return;h.innerHTML=busy?loadingRows():found.map((r,i)=>'<button class="hit" onclick="selectPlace('+i+')"><i class="hit-av" aria-hidden="true">'+esc(r.name[0])+'</i><span><b>'+esc(r.name)+'</b><small>'+esc(r.address)+'</small></span></button>').join('')+'<button class="hit" onclick="createBusiness()"><i class="hit-av" aria-hidden="true">+</i><span><b>I don’t see my business</b><small>Create a new Google business profile</small></span></button>'})
+if(q.length<LIVE_MIN){stopSearch();el('hits').hidden=true;el('hits').innerHTML='';return}
+liveSearch(q,busy=>{const h=el('hits');if(!h)return;h.hidden=false;h.innerHTML=busy?loadingRows():found.map((r,i)=>'<button class="hit" onclick="selectPlace('+i+')"><i class="hit-av" aria-hidden="true">'+esc(r.name[0])+'</i><span><b>'+esc(r.name)+'</b><small>'+esc(r.address)+'</small></span></button>').join('')+'<button class="hit nb-new" onclick="createBusiness()"><i class="hit-av nb-av" aria-hidden="true"><img src="assets/nb-add.svg" alt="" width="16" height="16"></i><span><b>I don’t see my business</b><small>Create a new Google business profile</small></span></button>'})
 }
-function selectPlace(i){if(!found[i])return;biz=found[i];BIZ.save(biz);area=biz.area;stopSearch();pop.close();el('brand').textContent=biz.name;el('branch').textContent=area;skeleton();clearTimeout(loading);loading=setTimeout(()=>{profile();if(SUBPAGES[location.hash])switchPage(true)},800)}
+function selectPlace(i){if(!found[i])return;biz=found[i];BIZ.save(biz);area=biz.area;stopSearch();pop.close();el('brand').textContent=biz.name;el('branch').textContent=[area,biz.city].filter(Boolean).join(', ');skeleton();clearTimeout(loading);loading=setTimeout(()=>{profile();if(SUBPAGES[location.hash])switchPage(true)},800)}
 let loading
 function skeleton(){
 const bar=(w,h)=>'<span class="sk" style="width:'+w+(h?';height:'+h+'px':'')+'"></span>'
-out.innerHTML='<div role="status" aria-label="Loading dashboard"><div class="greet">'+bar('120px',22)+'</div><section class="panelj"><div class="pc-stats sk-stats">'+('<div>'+bar('64px',22)+bar('112px')+'</div>').repeat(4)+'</div></section><section class="panelj">'+bar('200px',20)+'<div style="margin-top:16px">'+('<div class="sk-row">'+bar('20px',20)+bar('160px')+'<span style="flex:1"></span>'+bar('96px',24)+'</div>').repeat(6)+'</div></section></div>'}
-// Monthly visits as shown by Semrush’s free listing scan, 2026-12-31. Apple Maps is a sample figure: Semrush gave none.
-const PUBLISHERS=[
-['Google Business Profile','platform-gbp',null,true],
-['Facebook','platform-facebook','3.1B'],
-['MapQuest','pub-x-mapquest','30.7M'],
-['Bing Maps','pub-bing','650.8M'],
-['Apple Maps','pub-apple','500M'],
-['Foursquare','pub-foursquare','9.0M']]
-function publishers(){return `<section class="panelj pubs" aria-labelledby="pubsTitle"><h2 id="pubsTitle">Get found in more places</h2>
-<table><thead><tr><th scope="col">Publisher</th><th scope="col">Status</th><th scope="col">Directory’s monthly visits</th></tr></thead><tbody>${PUBLISHERS.map(([name,logo,visits,on])=>`<tr${on?'':' class="off"'}><th scope="row"><span><img src="assets/${logo}.svg" alt="" width="20" height="20">${name}</span></th><td>${on?'<span class="pill-found"><i aria-hidden="true"></i><span>Listing found</span></span>':'<span class="badge warning"><i class="missed" aria-hidden="true"></i><span>Missed opportunity</span></span>'}</td><td class="visits">${on?'-':`<b>${visits}</b> visits`}</td></tr>`).join('')}</tbody></table>
-<div class="pubmore"><span class="stack" aria-hidden="true">${['pub-x-yahoo.svg','pub-x-safari.svg','pub-x-esri.png','pub-x-mapbox.svg','pub-x-duckduckgo.svg','pub-x-osm.png'].map(f=>`<span><img src="assets/${f}" alt=""></span>`).join('')}</span><button type="button" class="morej" onclick="publishersPage()">View all publishers<svg class="int-link" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.14,7.8L6.81,17.13q-0.21,0.21-0.52,0.2T5.77,17.12T5.56,16.6t0.21-0.52l9.32-9.33H6.89q-0.32,0-0.53-0.22T6.14,6T6.36,5.47T6.89,5.25h9.85q0.38,0 0.64,0.26t0.26,0.64V16q0,0.32-0.22,0.53t-0.53,0.22t-0.53-0.22T16.14,16V7.8Z"/></svg></button></div></section>`}
+out.innerHTML='<div role="status" aria-label="Loading dashboard"><div class="greet">'+bar('120px',22)+'</div><section class="panelj"><div class="pc-stats sk-stats">'+('<div>'+bar('64px',22)+bar('112px')+'</div>').repeat(3)+'</div></section><section class="panelj">'+bar('200px',20)+'<div style="margin-top:16px">'+('<div class="sk-row">'+bar('20px',20)+bar('160px')+'<span style="flex:1"></span>'+bar('96px',24)+'</div>').repeat(3)+'</div></section></div>'}
+// The checklist stays above the dashboard once a location is added (design file, screen 4)
+function setupCard(){
+const step=(t,c)=>'<div class="stepj'+(c?' '+c:'')+'">'+(c==='done'?'<span class="ms fill done-ic" aria-label="Completed">check_circle</span>':'')+t+'</div>'
+return '<section class="panelj gs"><div class="between"><h3>Getting started</h3><div class="rowj"><small>1 of 4 completed</small><button class="quietj" type="button" onclick="dismissSetup()">Dismiss</button></div></div><div class="stepsj"><div>'+step('Add a location','done')+step('Connect review platforms','now')+step('Import contacts')+step('Create a campaign')+'</div><div class="copyj"><h2>Connect your review platforms</h2><p>See '+(biz.total?'all '+biz.total+' reviews':'your reviews')+' in one place, reply to them and publish your profile fixes.</p><div class="buttons"><button class="bluej cn" type="button"><img src="assets/google-g-badge.svg" alt="" width="20" height="20">Connect Google</button><button class="bluej ghostj cn" type="button"><img src="assets/platform-facebook.svg" alt="" width="16" height="16">Connect Facebook</button></div></div></div></section>'}
+// once dismissed, the steps stay reachable from the floating Getting started pill
+function dismissSetup(){dismissed=true;out.querySelector('.gs').remove()}
 function profile(){
 stage(saved?'Draft saved':skipped?'Review later':'Dashboard')
 out.innerHTML=`
-<div class="greet"><img src="assets/ai-filled.svg" alt="" width="20" height="20"><h1>Hi John!</h1></div>
-<section class="panelj pc"><div class="pc-stats"><div><p class="pc-num">75%<span class="trackj" aria-hidden="true"><i style="width:75%"></i></span></p><p>Profile completeness</p></div><div><p class="pc-num">${biz.rating.toFixed(1)}<span class="pc-stars" aria-hidden="true">${[1,2,3,4,5].map(n=>`<img src="assets/review-star${n<=Math.round(biz.rating)?'':'-empty'}.svg" alt="">`).join('')}</span></p><p>Average rating</p></div><div><p class="pc-num">${biz.total}</p><p>Total reviews</p></div><div><p class="pc-num">1/133</p><p>Listings found</p></div></div></section>
-${publishers()}
+<div class="greet"><h1>Hi John!</h1></div>${dismissed?'':setupCard()}
+<section class="panelj pc"><div class="pc-stats"><div><p class="pc-num">75%<span class="trackj" aria-hidden="true"><i style="width:75%"></i></span></p><p>Profile completeness</p></div><div><p class="pc-num">${biz.rating.toFixed(1)}<span class="pc-stars" aria-hidden="true">${[1,2,3,4,5].map(n=>`<img src="assets/review-star${n<=Math.round(biz.rating)?'':'-empty'}.svg" alt="">`).join('')}</span></p><p>Average rating</p></div><div><p class="pc-num">${biz.total}</p><p>Total reviews</p></div></div></section>
 <section class="panelj airec"><h2 class="rec-head"><img src="assets/ai-badge.svg" alt="" width="28" height="28">Profile suggestions</h2><dl class="rec-rows"><div><dt>Description</dt><dd>Added “${esc(biz.description)}”</dd></div><div><dt>Category</dt><dd>${biz.listed===biz.category?'Choose a more specific category than “Local Business”':`Changed “${esc(biz.listed)}” to “${esc(biz.category)}”`}</dd></div><div><dt>Amenities</dt><dd>Added ${biz.amenities.join(' and ')}</dd></div></dl><button type="button" class="flatj" onclick="fixes()">Review updates<svg class="int-link" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.14,7.8L6.81,17.13q-0.21,0.21-0.52,0.2T5.77,17.12T5.56,16.6t0.21-0.52l9.32-9.33H6.89q-0.32,0-0.53-0.22T6.14,6T6.36,5.47T6.89,5.25h9.85q0.38,0 0.64,0.26t0.26,0.64V16q0,0.32-0.22,0.53t-0.53,0.22t-0.53-0.22T16.14,16V7.8Z"/></svg></button></section>`
 publicData(out,biz)
  setTimeout(()=>Object.keys(SUBPAGES).forEach(frameFor))
@@ -432,11 +426,10 @@ function switchPage(open){
  const page=open?SUBPAGES[location.hash]:null
  const shown=page?frameFor(location.hash):null
  Object.values(frames).forEach(f=>f.hidden=f!==shown)
- el('connect').hidden=page?.title!=='Location Details';out.hidden=!!page; mini.hidden=!!page
+ el('connect').hidden=page?.title!=='Location Details';out.hidden=!!page; mini.hidden=!!page||!area||!out.querySelector('.pc')||!!out.querySelector('.gs')
  document.querySelector('.current').textContent=page?page.title:'Dashboard'
  document.querySelectorAll('.side a').forEach(a=>{let active=a.textContent.trim()===(page?page.side:'Dashboard');a.classList.toggle('on',active);  if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
  stage(page?page.title:'Dashboard')
- window.aiPilot?.show(page?.title==='Location Details',biz.key+(biz.rev?'|'+biz.rev:''))
  window.scrollTo(0,0)
 }
 function openSub(hash){
@@ -481,7 +474,7 @@ document.querySelectorAll('.side a,.tabs button').forEach(x=>x.onclick=e=>{e.pre
 </details>
 <script>
 const mini=el('mini')
-new MutationObserver(()=>{mini.hidden=!area||!out.querySelector('.pc')}).observe(out,{childList:true})
+new MutationObserver(()=>{mini.hidden=!area||!out.querySelector('.pc')||!!out.querySelector('.gs')}).observe(out,{childList:true})
 document.addEventListener('click',e=>{if(!mini.contains(e.target))mini.open=false})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.open)mini.open=false})
 </script><style>
@@ -506,11 +499,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.open)mini.open
 <script>
 el('company').onclick=()=>openBox('Brand','<p>'+esc(el('brand').textContent)+'</p>')
 el('place').onclick=()=>area?openBox('Selected location','<p>'+esc([...new Set([biz.name,area,biz.city])].filter(Boolean).join(' · '))+'</p>'):searchModal()
-document.querySelector('.guide').onclick=()=>openBox('Dashboard help',area&&biz.manual?'<p>Answer the questions, or select Review profile to check your details.</p>':area?'<p>Review profile suggestions or open Getting started to see your remaining steps.</p>':'<p>Select Location to search for a business and add it to your dashboard.</p>')
+document.querySelector('.guide').onclick=()=>openBox('Dashboard help',area&&biz.manual?'<p>Answer the questions, or select View profile to check your details.</p>':area?'<p>Review profile suggestions or open Getting started to see your remaining steps.</p>':'<p>Select Location to search for a business and add it to your dashboard.</p>')
 new MutationObserver(()=>{el('initial').textContent=el('brand').textContent[0]}).observe(el('brand'),{childList:true})
 </script><style>
 #content:has(.detailsj){padding-bottom:160px}
 @media(max-width:1460px){#mini{bottom:128px}#content:has(.detailsj){padding-bottom:208px}}
 @media(max-width:760px){#mini{bottom:144px}}
-</style><script src="public-data.js?v=16"></script><script src="ask-bar.js?v=12"></script><script src="ai-answers.js?v=2"></script><script src="manual-flow.js?v=3"></script>
-<script src="ai-pilot.js?v=18"></script></body></html>
+</style><script src="public-data.js?v=17"></script><script src="ask-bar.js?v=12"></script><script src="manual-flow.js?v=10"></script></body></html>
