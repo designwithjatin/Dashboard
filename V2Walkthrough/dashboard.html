@@ -286,7 +286,9 @@ input,textarea{border:1px solid var(--line);width:100%;border-radius:2px;padding
 .al #hits .hit+.hit{border-top:1px solid #f2f2f2}
 .al #hits .hit:hover,.al #hits .hit:focus-visible{background:#f8f9fa;box-shadow:none}
 .al #hits .hit small{margin-top:2px;font-size:12px;line-height:16px}
-.al #hits .sk-hit{margin:0}
+.al #hits .sk-hit{display:flex;align-items:center;gap:12px;margin:0;padding:8px 16px;border:0;border-radius:0}
+.al #hits .sk-hit+.sk-hit{border-top:1px solid #f2f2f2}
+.al #hits .sk-hit>.sk:first-child{flex:none;border-radius:50%}
 .al #hits button.hit b{font-weight:400;color:#18181a}
 .al #hits button.hit small{color:#5f6166}
 .al-or{display:flex;align-items:center;gap:8px;font-size:12px;line-height:16px;color:#777a80}
