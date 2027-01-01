@@ -3,6 +3,17 @@
 One line per session that changes the project or this folder. Newest at the top.
 Format: `YYYY-MM-DD — agent/person — what changed — context files touched`
 
+- 2027-01-01 — Claude — Fixed review cards overlapping on hover after connecting — changelog.md
+- 2027-01-01 — Claude — Removed the Listings overview section for now (PM) — trial-dashboard.md, changelog.md
+- 2027-01-01 — Claude — Renamed the metric to Unreplied reviews (PM) — trial-dashboard.md, changelog.md
+- 2027-01-01 — Claude — Renamed Listing health to Listings overview (PM) — trial-dashboard.md, changelog.md
+- 2027-01-01 — Claude — Moved the overview and listing health titles outside their cards (PM) — trial-dashboard.md, changelog.md
+- 2027-01-01 — Claude — Locations overview title, separate Unanswered reviews metric, Listing health dividers (PM) — trial-dashboard.md, changelog.md
+- 2027-01-01 — Claude — Standardised dashboard card titles (PM) — trial-dashboard.md, changelog.md
+- 2027-01-01 — Claude — Built Connect Google on localhost (account screen, profile picker, connected dashboard); not pushed — trial-dashboard.md, changelog.md
+- 2027-01-01 — Claude — Recorded PM order: overview cards, then Listing health — trial-dashboard.md, changelog.md
+- 2027-01-01 — Claude — Recorded PM decision: Feedback received and Live campaigns are full cards like Reviews and Profile suggestions — trial-dashboard.md, changelog.md
+- 2027-01-01 — Claude — Recorded PM decision: no metric is removed on authentication; Google performance placement open — trial-dashboard.md, changelog.md
 - 2027-01-01 — Claude — "I don't see my business" in the search results does nothing for now (PM) — trial-dashboard.md, changelog.md
 - 2027-01-01 — Claude — Removed the line above the footer links on the dashboard cards (PM); pushed — trial-dashboard.md, changelog.md
 - 2027-01-01 — Claude — Dashboard Profile suggestions use the same cards as the side panel, with Not now / Apply on hover (PM) — trial-dashboard.md, changelog.md

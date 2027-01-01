@@ -7,7 +7,7 @@
 
   const CSS = `
 #publicData{margin-top:16px;background:#fff;border-radius:8px;padding:24px;font-size:14px;line-height:18px;color:#18181a}
-#publicData h2{margin:0 0 16px;font-weight:400}
+#publicData h2{margin:0 0 12px;font-size:16px;line-height:20px;font-weight:400}
 #publicData p{margin:4px 0 0;color:#5f6166}
 /* Cards, banner and hover note as in Reviews V2 onboarding when Google sign-in is skipped */
 #publicData .pd-card{background:#fff;border-radius:8px}

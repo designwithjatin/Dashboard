@@ -114,7 +114,11 @@ main{margin-left:90px;min-height:100vh;display:flex;flex-direction:column}
 /* design system Flat (tertiary) button, Md; pulled left so the label lines up with the card text */
 .greet{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 #content .greet h1{margin:0;font-size:18px;line-height:22px;font-weight:400}
-.airec h2{font-weight:400}
+/* one style for every dashboard card title (PM) */
+/* titles that sit on the page, above their card (PM) */
+.sec-title{margin:16px 0 0}
+.sec-title+.panelj{margin-top:8px}
+.sec-title,.airec h2,#publicData h2,.gs .between h3,.cx-card h2{font-size:16px;line-height:20px;font-weight:400}
 .pc-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
 .pc-split>section{margin:0!important}
 /* both cards: same height, the middle scrolls, the footer stays */
@@ -421,7 +425,7 @@ stage(saved?'Draft saved':skipped?'Review later':'Dashboard')
 const card=out.querySelector('.sk-below')&&out.querySelector('.gs')
 out.innerHTML=`
 <div class="greet"><h1>Hi John!</h1></div>${dismissed?'':setupCard()}
-<section class="panelj pc"><div class="pc-stats"><div><p class="pc-num">75%<span class="trackj" aria-hidden="true"><i style="width:75%"></i></span></p><p>Profile completeness</p></div><div><p class="pc-num">${biz.rating.toFixed(1)}<span class="pc-stars" aria-hidden="true">${[1,2,3,4,5].map(n=>`<img src="assets/review-star${n<=Math.round(biz.rating)?'':'-empty'}.svg" alt="">`).join('')}</span></p><p>Average rating</p></div><div><p class="pc-num">${biz.total}</p><p>Total reviews</p></div></div></section>
+<h2 class="sec-title">Locations overview</h2><section class="panelj pc"><div class="pc-stats"><div><p class="pc-num">75%<span class="trackj" aria-hidden="true"><i style="width:75%"></i></span></p><p>Profile completeness</p></div><div><p class="pc-num">${biz.rating.toFixed(1)}<span class="pc-stars" aria-hidden="true">${[1,2,3,4,5].map(n=>`<img src="assets/review-star${n<=Math.round(biz.rating)?'':'-empty'}.svg" alt="">`).join('')}</span></p><p>Average rating</p></div><div><p class="pc-num">${biz.total}</p><p>Total reviews</p></div></div></section>
 ${suggestCard()}`
 if(card)out.querySelector('.gs')?.replaceWith(card)
 publicData(out,biz)
@@ -651,4 +655,4 @@ pill.onclick=()=>{panel.hidden=!panel.hidden;pill.setAttribute('aria-expanded',S
 panel.querySelector('.sg-close').onclick=()=>{closeSuggestions();pill.focus()}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){closeSuggestions();pill.focus()}})}
 </script>
-<script src="public-data.js?v=20"></script><script src="manual-flow.js?v=10"></script></body></html>
+<script src="public-data.js?v=21"></script><script src="manual-flow.js?v=10"></script><script src="connect-google.js?v=1"></script><script src="connected.js?v=8"></script></body></html>

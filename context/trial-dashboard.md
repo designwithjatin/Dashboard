@@ -176,3 +176,16 @@ The detailed checklist, priority rules, limited-data cases and ongoing experienc
 - **Decided by the PM** (2027-01-01): the dashboard's Profile suggestions card uses the same suggestion cards as the side panel, including Not now / Apply on hover. This replaces the earlier flat list without actions.
 - **Decided by the PM** (2027-01-01): no divider above the footer link in either dashboard card.
 - **Decided by the PM** (2027-01-01): for now, "I don't see my business" does nothing when clicked. The add-a-new-business flow (manual-flow.js) is kept in the code.
+- **Decided by the PM** (2027-01-01): connecting Google does not remove any dashboard metric. It is the same dashboard, made better. Current scope is the moment the user authenticates; the later scenario (user already using the product, e.g. Feedback received, Live campaigns) comes later.
+- **Open**: how Google performance numbers appear without bloating the dashboard.
+- **Decided by the PM** (2027-01-01): Feedback received and Live campaigns get the same hierarchy as the Reviews and Profile suggestions cards (full cards, not count tiles). Empty states with an action are **Proposed**.
+- **Decided by the PM** (2027-01-01): connected dashboard order is overview cards, then Listing health below them. **Proposed**: Listing health holds the Google performance numbers (no separate card), followed by the four equal cards.
+- **Decided by the PM** (2027-01-01): on localhost, Connect Google opens a fake Google account screen (John Doe) and then the business profile picker, both copied from the AI Onboarding Reviews prototype; it ends on the connected dashboard. Connect Facebook is not built.
+- **Built, details Proposed** (`connected.js`, `connect-google.js`): connected dashboard = Getting started (next: Import contacts), overview strip with "12 unanswered" on the reviews tile, Listing health, then Profile suggestions, Reviews (Reply), Feedback received and Live campaigns (empty states). Listing numbers and the unanswered count are sample data.
+- **Open**: the profile picker is single-select as in onboarding; the PM mentioned selecting all business profiles.
+- **Decided by the PM** (2027-01-01): every dashboard card title uses the Profile suggestions title style (16/20, regular).
+- **Decided by the PM** (2027-01-01): the overview card is titled "Locations overview"; once connected, Unanswered reviews is its own metric; Listing health has no description line and has dividers between its metrics.
+- **Decided by the PM** (2027-01-01): the "Locations overview" and "Listing health" titles sit outside their cards.
+- **Decided by the PM** (2027-01-01): "Listing health" is renamed "Listings overview".
+- **Decided by the PM** (2027-01-01): the metric is labelled "Unreplied reviews" (not "Unanswered").
+- **Decided by the PM** (2027-01-01): the Listings overview section is removed for now (replaces the earlier order with it below the overview).
