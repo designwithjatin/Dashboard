@@ -158,3 +158,20 @@ The detailed checklist, priority rules, limited-data cases and ongoing experienc
 - **Decided by the PM** (2026-12-31): the dashboard suggestions card has no section containers, About/Category labels, intro line or Apply; a divider sits under the title and between items. Apply stays in the side panel. This replaces the card design above.
 - **Decided by the PM** (2026-12-31): the dashboard card is titled "Profile suggestions" and lists all suggestions, description and primary category first, with no "View more". **Open:** the card has no way to act on a suggestion since Apply was removed.
 - **Decided by the PM** (2026-12-31): the dashboard card has a "View all suggestions" link. **Proposed:** it opens Location Details with the suggestions panel showing, which answers the open point about applying from the card.
+- **Decided by the PM** (2026-12-31): remove the AI chat box from the dashboard for now. No clear idea of what users would ask, not enough data to answer, and answers would mostly repeat "connect Google". `V2Walkthrough/ask-bar.js` is kept but no longer loaded.
+- **Decided by the PM** (2026-12-31): the side panel has Apply and Not now on each suggestion and in bulk. **Proposed:** the bulk pair sits in a footer ("Apply all", "Not now"). Note: "Apply all" also applies Amenities (Free Wi-Fi), which the owner should confirm they offer.
+- **Proposed** (2026-12-31, from a recommendation the PM shared): both dashboard cards have the same maximum height, scrollable content and a persistent footer ("View all suggestions", "Connect Google to access N more reviews").
+- **Decided by the PM** (2026-12-31): each card shows only up to its third item (so Amenities is not visible at first), with the rest scrollable above the fixed footer.
+- **Decided by the PM** (2026-12-31): the reviews card footer is the earlier prompt with the Google icon, "Connect Google Account to see and reply to N more reviews", with no background.
+- **Decided by the PM** (2027-01-01): each side panel suggestion is its own card (label and Apply / Not now on top, divider, suggestion), with the actions shown on hover or focus; the footer has Not now next to a primary Apply all, both on the right.
+- **Decided by the PM** (2027-01-01): the three overview metrics stay in one card with dividers (separate cards were tried and reverted).
+- **Open** (2027-01-01): whether the side panel needs bulk buttons at all, and whether to show a "Listings found 1" metric again.
+- **Decided by the PM** (2027-01-01): the suggestions pill (not the suggestion cards) carries a very subtle version of the AI gradient border. The exact strength is Proposed.
+- **Decided by the PM** (2027-01-01): no divider between the About and Category groups in the side panel; the cards and headings separate them.
+- **Decided by the PM** (2027-01-01): a thin divider under the AI Suggestions title, so the title sits in its own area.
+- **Decided by the PM** (2027-01-01): side panel suggestion cards have a hover effect. The effect itself (the design system's small surface shadow) is Proposed.
+- **Decided by the PM** (2027-01-01): suggestion cards hover with a blue border (#89B9FF, as on the review cards) plus the small surface shadow. Note: the design system text says surface hover is shadow only.
+- **Decided by the PM** (2027-01-01): View all suggestions on the dashboard opens Location Details with the side panel closed; the suggestions pill opens it.
+- **Decided by the PM** (2027-01-01, from a reference image): side panel cards have a regular-weight label with Not now then Apply on the right, no divider inside the card, and the subtle #F2F2F2 border; the actions (with icons) show on hover. This replaces the divider layout of design screen 8.
+- **Decided by the PM** (2027-01-01): the dashboard's Profile suggestions card uses the same suggestion cards as the side panel, including Not now / Apply on hover. This replaces the earlier flat list without actions.
+- **Decided by the PM** (2027-01-01): no divider above the footer link in either dashboard card.

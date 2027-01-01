@@ -76,10 +76,10 @@ main{margin-left:90px;min-height:100vh;display:flex;flex-direction:column}
 @media(max-width:850px){.crumbs:has(#connect:not([hidden])) .pill,.crumbs:has(#connect:not([hidden])) .chev{display:none}}
 
 .pc-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
-@media(max-width:600px){.pc-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.pc-stats>div:nth-child(3){padding-left:0;border:0}}
-.pc-stats .trackj{flex:1;max-width:160px;margin:0}
-.pc-stats>div{padding:0 16px;border-left:1px solid #f2f2f2}
-.pc-stats>div:first-child{padding-left:0;border:0}
+@media(max-width:600px){.pc-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.pc-stats>div:nth-child(3){border:0}}
+.pc-stats .trackj{width:160px;max-width:100%;margin:0}
+.pc-stats>div{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px;border-left:1px solid #f2f2f2}
+.pc-stats>div:first-child{border:0}
 /* skeleton loader, shaped like the dashboard */
 .sk{display:block;height:16px;border-radius:4px;background:linear-gradient(90deg,#f2f2f2 25%,#f8f9fa 50%,#f2f2f2 75%) 0 0/200% 100%;animation:sk 1.2s linear infinite}
 .sk-stats .sk+.sk{margin-top:8px}
@@ -103,7 +103,7 @@ main{margin-left:90px;min-height:100vh;display:flex;flex-direction:column}
 /* the PM's internal link icon, on links that go to another page of the product */
 .int-link{width:16px;height:16px;flex:none}
 .pc-stats p{margin:0;font-size:12px;line-height:16px;color:#5f6166}
-.pc-stats p.pc-num{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-bottom:4px;font-size:18px;line-height:22px;color:#18181a}
+.pc-stats p.pc-num{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;justify-content:center;margin-bottom:4px;font-size:18px;line-height:22px;color:#18181a}
 .pc-stars{display:inline-flex;gap:4px}
 .pc-stars img{width:16px;height:16px}
 .rec-head{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:16px;line-height:20px}
@@ -117,6 +117,16 @@ main{margin-left:90px;min-height:100vh;display:flex;flex-direction:column}
 .airec h2{font-weight:400}
 .pc-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
 .pc-split>section{margin:0!important}
+/* both cards: same height, the middle scrolls, the footer stays */
+.pc-split>section{display:flex;flex-direction:column}
+.pc-split .sg-list,.pc-split .pd-list{flex:none;overflow-y:auto;scrollbar-width:thin}
+/* from the third review on, the hover note grows upward so the scroll area doesn't cut it */
+@media(min-width:761px){.pc-split #publicData .pd-card:nth-child(n+3):is(:hover,:focus-within){margin:-48px 0 0}}
+/* room for the scrollbar, and air between the last item and the footer line */
+.pc-split .sg-list{margin-left:-8px;padding:0 8px}
+.pc-split .sg-list,.pc-split .pd-list{margin-bottom:8px}
+.pc-split .pc-foot{flex:none;margin-top:auto;padding-top:8px}
+.pc-split .rec-cta .ms{width:16px;height:16px;margin-left:4px;vertical-align:-3px;font-family:"Material Symbols Rounded";font-size:16px;line-height:16px;overflow:hidden}
 @media(max-width:1100px){.pc-split{grid-template-columns:minmax(0,1fr)}}
 .rec-cta{margin:8px 0 0 -16px;height:32px;padding:0 16px;border:0;border-radius:2px;background:none;color:#0f67ea;font:400 14px/18px "Source Sans 3",sans-serif;cursor:pointer}
 .rec-cta:hover{background:#ecf3fd}
@@ -403,7 +413,9 @@ return '<section class="panelj gs"><div class="between"><h3>Getting started</h3>
 // once dismissed, the steps stay reachable from the floating Getting started pill
 function dismissSetup(){dismissed=true;out.querySelector('.gs').remove()}
 // The side panel's design on the dashboard. Nothing changes until it is applied.
-function suggestCard(){return '<section class="panelj airec"><h2 class="rec-head"><img src="assets/ai-badge.svg" alt="" width="28" height="28">Profile suggestions</h2><div class="sg-list"></div></section>'}
+function suggestCard(){return '<section class="panelj airec"><h2 class="rec-head"><img src="assets/ai-badge.svg" alt="" width="28" height="28">Profile suggestions</h2><div class="sg-list"></div><div class="pc-foot"><button type="button" class="rec-cta" onclick="allSuggestions()">View all suggestions<span class="ms" aria-hidden="true">arrow_forward</span></button></div></section>'}
+// the link goes where they can be applied: Location Details, panel closed (the pill opens it)
+function allSuggestions(){closeSuggestions();fixes()}
 function profile(){
 stage(saved?'Draft saved':skipped?'Review later':'Dashboard')
 const card=out.querySelector('.sk-below')&&out.querySelector('.gs')
@@ -455,10 +467,11 @@ return [...new Set(list.map(i=>i.section))].sort((a,b)=>rank(a)-rank(b)).map(nam
 const section=make('section');section.append(make('h3','',name))
 list.filter(i=>i.section===name).forEach(item=>{
 const row=make('div','sg-item'),acts=make('div','sg-acts')
-if(item.state)acts.append(make('span','',item.state==='Accepted'?'Applied.':'Rejected.'),press(item,'','sg-undo','','Undo'))
-else acts.append(press(item,'Accepted','sg-btn','check','Apply'))
+if(item.state)acts.append(make('span','',item.state==='Accepted'?'Applied.':'Skipped.'),press(item,'','sg-undo','','Undo'))
+else acts.append(press(item,'Rejected','sg-btn sg-btn--flat','close','Not now'),press(item,'Accepted','sg-btn','check','Apply'))
 // just the suggestion; what's on the profile now is visible on the page itself
-row.append(make('h4','',item.label),make('p','sg-value',item.value.startsWith('“')?item.value.slice(1,-1):item.value),acts);section.append(row)
+const top=make('div','sg-top');top.append(make('h4','',item.label),acts)
+row.append(top,make('p','sg-value',item.value.startsWith('“')?item.value.slice(1,-1):item.value));section.append(row)
 })
 return section})}
 // redraw a list without losing the keyboard's place
@@ -475,17 +488,25 @@ pill.hidden=!list.length
 if(!list.length){closeSuggestions();return}
 pill.querySelector('span').textContent=pending?pending+(pending===1?' suggestion':' suggestions'):'All reviewed'
 fill(panel.querySelector('.sg-body'),suggestionSections(list))
+// decide everything still open in one go; each one can still be undone on its own
+const foot=panel.querySelector('.sg-foot');foot.hidden=!pending
+foot.querySelectorAll('button').forEach(b=>{b.onclick=()=>list.filter(i=>!i.state).forEach(i=>frame.contentWindow.postMessage({type:'decide',id:i.id,state:b.dataset.state},'*'))})
 }
 // Every suggestion on the dashboard, description and primary category first
 function renderDashCard(){
 const box=out.querySelector('.airec .sg-list'),all=frames['#location-details']?.sg||[]
 if(!box||!all.length)return
 const main=i=>i.id==='note-desc'||i.id==='note-primary'
-// the link goes where they can be applied: Location Details with the panel open
-const b=document.createElement('button');b.type='button';b.className='rec-cta';b.dataset.id='all';b.textContent='View all suggestions'
-b.onclick=()=>{fixes();if(el('sg-panel').hidden)document.querySelector('.sg-pill').click()}
-fill(box,[...suggestionSections(all.filter(main)),...suggestionSections(all.filter(i=>!main(i))),b])
+fill(box,[...suggestionSections(all.filter(main)),...suggestionSections(all.filter(i=>!main(i)))])
+fitCards()
 }
+// Each list shows exactly its first three items; the rest scrolls. Re-measured when the page changes size.
+function fitCards(){
+[['.sg-list','.sg-item'],['#publicData .pd-list','.pd-card']].forEach(([list,item])=>{
+const box=out.querySelector('.pc-split '+list),third=box&&box.querySelectorAll(item)[2]
+if(third&&third.offsetParent)box.style.height=Math.ceil(third.getBoundingClientRect().bottom-box.getBoundingClientRect().top+box.scrollTop)+'px'
+})}
+new ResizeObserver(fitCards).observe(out);document.fonts.ready.then(fitCards)
 function closeSuggestions(){const panel=el('sg-panel');if(panel.hidden)return;panel.hidden=true;document.querySelector('.sg-pill').setAttribute('aria-expanded','false')}
 // Keep the dashboard card in step with what was accepted or rejected on Location Details
 function showDecisions({done}){
@@ -504,6 +525,7 @@ document.querySelectorAll('.side a,.tabs button').forEach(x=>x.onclick=e=>{e.pre
 </script>
 <!-- compact checklist -->
 <style>
+#content:has(.pc):not(:has(.gs)){padding-bottom:72px}
 #mini{position:fixed;bottom:16px;right:24px;width:244px;max-width:calc(100vw - 32px);background:white;border:1px solid var(--soft);border-radius:48px;box-shadow:0 2px 8px rgba(0,0,0,.12);z-index:20}
 #mini[open]{width:288px;border-radius:16px;padding:4px 0 12px}
 #mini summary{display:flex;align-items:center;gap:10px;padding:12px 16px;color:var(--ink);font-weight:600}
@@ -559,18 +581,15 @@ el('place').onclick=()=>area?openBox('Selected location','<p>'+esc([...new Set([
 document.querySelector('.guide').onclick=()=>openBox('Dashboard help',area&&biz.manual?'<p>Answer the questions, or select View profile to check your details.</p>':area?'<p>Review profile suggestions or open Getting started to see your remaining steps.</p>':'<p>Select Location to search for a business and add it to your dashboard.</p>')
 new MutationObserver(()=>{el('initial').textContent=el('brand').textContent[0]}).observe(el('brand'),{childList:true})
 </script><style>
-#content:has(.detailsj){padding-bottom:160px}
-@media(max-width:1460px){#mini{bottom:128px}#content:has(.detailsj){padding-bottom:208px}}
-@media(max-width:760px){#mini{bottom:144px}}
-</style><style>
 /* AI suggestions: top bar pill and side panel */
-.sg-pill{margin-left:auto;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 16px;border:1px solid #f2f2f2;border-radius:48px;background:#fff;color:#18181a;font:400 14px/18px "Source Sans 3",sans-serif;white-space:nowrap;cursor:pointer}
+.sg-pill{margin-left:auto;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 16px;border:1px solid transparent;border-radius:48px;background:linear-gradient(var(--pill),var(--pill)) padding-box,linear-gradient(90deg,rgba(255,203,0,.45),rgba(15,103,234,.3)) border-box;--pill:#fff;color:#18181a;font:400 14px/18px "Source Sans 3",sans-serif;white-space:nowrap;cursor:pointer}
 .sg-pill[hidden],#sg-panel[hidden]{display:none}
-.sg-pill:hover{background:#f5f5f5}
-.sg-pill[aria-expanded="true"]{border-color:#89b9ff;box-shadow:0 2px 9px rgba(37,50,69,.15)}
+/* the design system's AI border gradient (yellow to blue), faded so it stays quiet */
+.sg-pill:hover{--pill:#f5f5f5}
 .sg-pill:not([hidden])~.guide{margin-left:8px}
 #sg-panel{position:fixed;top:0;right:0;bottom:0;z-index:30;display:flex;flex-direction:column;width:min(405px,100vw);background:#fff;box-shadow:-8px 4px 8px rgba(0,0,0,.12)}
-.sg-head{display:flex;flex:none;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 8px 0 16px}
+.sg-head{display:flex;flex:none;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 8px 0 16px;border-bottom:1px solid #f2f2f2}
+#sg-panel .sg-body{padding-top:16px}
 .sg-head h2{display:flex;align-items:center;gap:4px;margin:0;font-size:14px;line-height:18px;font-weight:600;color:#18181a}
 .sg-close{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:2px;background:none;color:#5f6166;cursor:pointer}
 .sg-close:hover{background:#ecf3fd;color:#18181a}
@@ -583,7 +602,8 @@ new MutationObserver(()=>{el('initial').textContent=el('brand').textContent[0]})
 /* dashboard card: no containers, section labels or Apply; each item sits under a divider */
 .sg-list section{padding:0;border:0;border-radius:0}
 .sg-list h3{display:none}
-.sg-list .sg-btn,.sg-list .sg-acts:not(:has(.sg-undo)){display:none!important}
+.sg-list,.sg-list section{gap:8px}
+.sg-top h4{min-width:0}
 .sg-body section+section{position:relative;margin-top:20px}
 .sg-body section+section::before{content:"";position:absolute;left:-23px;right:-23px;top:-21px;height:4px;background:#f2f2f2}
 :is(.sg-body,.sg-list) h3{margin:0;font-size:12px;line-height:16px;font-weight:600;color:#5f6166}
@@ -593,16 +613,42 @@ new MutationObserver(()=>{el('initial').textContent=el('brand').textContent[0]})
 .sg-item h4{font-size:12px;line-height:16px;color:#5f6166}
 .sg-value{font-size:14px;line-height:18px;color:#18181a}
 :is(#sg-panel,.sg-list) .sg-acts{display:flex;align-items:center;gap:8px;margin:0;font-size:12px;line-height:16px;color:#5f6166}
-:is(#sg-panel,.sg-list) .sg-btn{display:inline-flex;align-items:center;gap:4px;height:16px;padding:0;border:0;border-radius:2px;background:none;color:#0f67ea;font:400 12px/16px "Source Sans 3",sans-serif;cursor:pointer}
-:is(#sg-panel,.sg-list) .sg-btn:hover{color:#004fd2}
+:is(#sg-panel,.sg-list) .sg-btn{display:inline-flex;align-items:center;gap:4px;height:24px;margin-left:-8px;padding:0 8px;border:0;border-radius:2px;background:none;color:#0f67ea;font:400 14px/18px "Source Sans 3",sans-serif;cursor:pointer}
+:is(#sg-panel,.sg-list) .sg-btn:hover{background:#ecf3fd}
 :is(#sg-panel,.sg-list) .sg-btn .ms{width:16px;height:16px;font-size:16px;line-height:16px;overflow:hidden}
+:is(#sg-panel,.sg-list) .sg-btn--flat{margin-left:0;color:#5f6166}
+#sg-panel .sg-foot{display:flex;flex:none;align-items:center;gap:8px;padding:8px 22px;border-top:1px solid #f2f2f2}
+#sg-panel .sg-foot[hidden]{display:none}
+/* each suggestion is its own card; Apply and Not now show on hover or focus */
+.sg-top{display:flex;align-items:center;gap:12px}
+.sg-top h4{flex:1;min-width:0}
+#sg-panel .sg-body section{gap:8px;padding:0;border:0;border-radius:0}
+#sg-panel .sg-body section+section{margin-top:8px}
+#sg-panel .sg-body section+section::before{display:none}
+#sg-panel .sg-body h3{font-size:14px;line-height:18px;font-weight:400;color:#18181a}
+:is(#sg-panel,.sg-list) .sg-item{align-items:stretch;padding:16px;border:1px solid #f2f2f2;border-radius:8px}
+:is(#sg-panel,.sg-list) .sg-item h4{font-weight:400}
+:is(#sg-panel,.sg-list) .sg-item .sg-acts:not(:has(.sg-undo)){margin-right:-8px}
+/* hover: the design system's surface shadow, with the same blue border as the review cards */
+:is(#sg-panel,.sg-list) .sg-item{transition:border-color .15s,box-shadow .15s}
+:is(#sg-panel,.sg-list) .sg-item:is(:hover,:focus-within){border-color:#89b9ff;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+:is(#sg-panel,.sg-list) .sg-top{min-height:24px}
+@media(hover:hover){
+:is(#sg-panel,.sg-list) .sg-item .sg-acts:not(:has(.sg-undo)){opacity:0;transition:opacity .15s}
+:is(#sg-panel,.sg-list) .sg-item:is(:hover,:focus-within) .sg-acts{opacity:1}
+}
+/* bulk actions together on the right: Not now, then Apply all as the primary button */
+#sg-panel .sg-foot{justify-content:flex-end}
+#sg-panel .sg-foot .sg-btn{height:32px;margin:0;padding:0 16px}
+#sg-panel .sg-foot .sg-btn:not(.sg-btn--flat){background:#0f67ea;color:#fff}
+#sg-panel .sg-foot .sg-btn:not(.sg-btn--flat):hover{background:#004fd2}
 :is(#sg-panel,.sg-list) .sg-undo{padding:0;border:0;background:none;color:#5f6166;font:400 12px/16px "Source Sans 3",sans-serif;text-decoration:underline;cursor:pointer}
 </style>
-<aside id="sg-panel" aria-label="Suggestions" hidden><div class="sg-head"><h2><img src="assets/ai-filled.svg" alt="" width="16" height="16">AI Suggestions</h2><button class="sg-close" type="button" aria-label="Close suggestions"><span class="ms" aria-hidden="true">close</span></button></div><div class="sg-body"></div></aside>
+<aside id="sg-panel" aria-label="Suggestions" hidden><div class="sg-head"><h2><img src="assets/ai-filled.svg" alt="" width="16" height="16">AI Suggestions</h2><button class="sg-close" type="button" aria-label="Close suggestions"><span class="ms" aria-hidden="true">close</span></button></div><div class="sg-body"></div><div class="sg-foot" hidden><button type="button" class="sg-btn sg-btn--flat" data-state="Rejected"><span class="ms" aria-hidden="true">close</span>Not now</button><button type="button" class="sg-btn" data-state="Accepted"><span class="ms" aria-hidden="true">check</span>Apply all</button></div></aside>
 <script>
 {const pill=document.querySelector('.sg-pill'),panel=el('sg-panel')
 pill.onclick=()=>{panel.hidden=!panel.hidden;pill.setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)panel.querySelector('.sg-close').focus()}
 panel.querySelector('.sg-close').onclick=()=>{closeSuggestions();pill.focus()}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){closeSuggestions();pill.focus()}})}
 </script>
-<script src="public-data.js?v=18"></script><script src="ask-bar.js?v=12"></script><script src="manual-flow.js?v=10"></script></body></html>
+<script src="public-data.js?v=20"></script><script src="manual-flow.js?v=10"></script></body></html>

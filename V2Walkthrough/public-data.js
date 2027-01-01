@@ -11,11 +11,11 @@
 #publicData p{margin:4px 0 0;color:#5f6166}
 /* Cards, banner and hover note as in Reviews V2 onboarding when Google sign-in is skipped */
 #publicData .pd-card{background:#fff;border-radius:8px}
-#publicData .pd-banner{background:#f8f9fa;border-radius:8px}
-#publicData .pd-banner{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:15px;margin:16px 0 0}
-#publicData .pd-banner img{margin-right:4px}
 #publicData .pd-link{border:0;background:none;padding:0;color:#0f67ea;font:inherit;cursor:pointer}
 #publicData .pd-link:hover{text-decoration:underline}
+/* footer: the earlier Google prompt, without its grey background */
+#publicData .pc-foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-height:41px}
+#publicData .pc-foot img{margin-right:4px}
 #publicData .pd-list{display:flex;flex-direction:column;gap:16px}
 #publicData .pd-card{position:relative;display:flex;flex-direction:column;gap:8px;padding:16px 15px;border:1px solid #f2f2f2;transition:border-color .15s,box-shadow .15s}
 #publicData .pd-card:hover,#publicData .pd-card:focus-within{z-index:3;margin-bottom:-48px;border-color:#89b9ff;box-shadow:0 8px 12px rgba(0,0,0,.12)}
@@ -72,7 +72,7 @@
     section.innerHTML = `
       <h2>Reviews</h2>
       <div class="pd-list">${reviews}</div>
-      <div class="pd-banner">
+      <div class="pc-foot">
         <img src="assets/google-g-mark.svg" alt="" width="16" height="16">
         <button type="button" class="pd-link">Connect Google Account</button>
         <span>to see and reply to ${biz.total - 5} more reviews</span>

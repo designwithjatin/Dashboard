@@ -3,6 +3,28 @@
 One line per session that changes the project or this folder. Newest at the top.
 Format: `YYYY-MM-DD — agent/person — what changed — context files touched`
 
+- 2027-01-01 — Claude — Removed the line above the footer links on the dashboard cards (PM); pushed — trial-dashboard.md, changelog.md
+- 2027-01-01 — Claude — Dashboard Profile suggestions use the same cards as the side panel, with Not now / Apply on hover (PM) — trial-dashboard.md, changelog.md
+- 2027-01-01 — Claude — Suggestion cards follow the PM's reference: no inner divider, Not now then Apply, shown on hover, secondary border — trial-dashboard.md, changelog.md
+- 2027-01-01 — Claude — View all suggestions opens Location Details without the side panel (PM) — trial-dashboard.md, changelog.md
+- 2027-01-01 — Claude — Side panel footer: Not now sits next to Apply all on the right (PM) — trial-dashboard.md, changelog.md
+- 2027-01-01 — Claude — Suggestion cards also get a blue border on hover, like the review cards (PM) — trial-dashboard.md, changelog.md
+- 2027-01-01 — Claude — Hover shadow on side panel suggestion cards (PM) — trial-dashboard.md, changelog.md
+- 2027-01-01 — Claude — Thin divider under the AI Suggestions title in the side panel (PM) — trial-dashboard.md, changelog.md
+- 2027-01-01 — Claude — Removed the divider above Category in the side panel (PM) — trial-dashboard.md, changelog.md
+- 2027-01-01 — Claude — Overview metrics are back in one card with dividers (PM reverted the separate cards) — trial-dashboard.md, changelog.md
+- 2027-01-01 — Claude — Faded AI gradient border is on the suggestions pill, not the side panel cards (PM) — trial-dashboard.md, changelog.md
+- 2027-01-01 — Claude — Side panel suggestions are cards with actions on hover (design screen 8), footer has Not now left and primary Apply all right, overview metrics are separate cards; added the "use more agents" rule (PM) — trial-dashboard.md, AGENTS.md, changelog.md
+- 2026-12-31 — Claude — Reviews card footer uses the earlier Google prompt (icon, "Connect Google Account to see and reply to N more reviews"), no background (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Dashboard cards end after the third suggestion and third review; the rest scrolls (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Suggestions and reviews cards share a fixed height with scrolling content and a footer link (PM shared the recommendation) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Claude design file "Dashboard checklist and business search": added "5. Location details" and "6. Suggestions panel" frames, fixed metric dividers in frame 4 — changelog.md
+- 2026-12-31 — Claude — Metric dividers sit evenly between centred metrics; suggestions pill has no selected state (PM) — changelog.md
+- 2026-12-31 — Claude — Side panel: "Not now" beside each "Apply", plus "Apply all" and "Not now" for everything open (PM) — trial-dashboard.md, changelog.md
+- 2026-12-31 — Claude — Side panel "Apply" matches the profile page button size (PM) — changelog.md
+- 2026-12-31 — Claude — "Reject" is now "Not now"; a skipped suggestion reads "Skipped." (PM asked for the button; "Skipped" proposed) — changelog.md
+- 2026-12-31 — Claude — Profile suggestion buttons say "Apply" instead of "Accept" (PM) — changelog.md
+- 2026-12-31 — Claude — Removed the "Ask about your business" chat box from the dashboard (PM) — trial-dashboard.md, changelog.md
 - 2026-12-31 — Claude — Moved the "Connect Google Account" banner below the reviews list (PM) — changelog.md
 - 2026-12-31 — Claude — Longer, more realistic description suggestion per business type (PM; sample text, not real business facts) — changelog.md
 - 2026-12-31 — Claude — Added "View all suggestions" on the dashboard card, opening Location Details with the panel — trial-dashboard.md, changelog.md

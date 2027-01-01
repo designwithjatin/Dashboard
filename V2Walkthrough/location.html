@@ -212,11 +212,11 @@ function suggest(id,value,reason,apply,worth=0){
  const decide=state=>{
   states[id]=state;apply(state==='Accepted');validate()
   if(!state)return offer()
-  const body=el('span','',state+'. ');body.append(action('sg-undo','',' Undo',()=>decide('')));p.replaceChildren(icon,body);report()
+  const body=el('span','',(state==='Accepted'?'Applied':'Skipped')+'. ');body.append(action('sg-undo','',' Undo',()=>decide('')));p.replaceChildren(icon,body);report()
  }
  const offer=()=>{
   const body=el('span'),acts=el('span','sg-acts')
-  acts.append(action('sg-btn','check','Accept',()=>decide('Accepted')),action('sg-btn sg-btn--flat','close','Reject',()=>decide('Rejected')))
+  acts.append(action('sg-btn','check','Apply',()=>decide('Accepted')),action('sg-btn sg-btn--flat','close','Not now',()=>decide('Rejected')))
   body.append(el('b','','Suggested: '+value),reason,acts);p.replaceChildren(icon,body);report()
  }
  items[id]={id,value,reason,decide,section:p.closest('.form-card').querySelector('h2').textContent,label:p.closest('.field').querySelector('.field__label').textContent.replace('*','').trim()}
@@ -240,11 +240,11 @@ if(!biz.manual){
  get('note-language').hidden=true
  if(!generic&&biz.listed!==biz.category)suggest('note-primary',biz.category,`8 of the 10 top-ranked ${noun} in ${city} use it instead of “${biz.listed}”, so it’s what nearby searches match first.`,field('primary-cat',biz.category,biz.listed))
  const extraCategory=generic?added:biz.listed
- suggest('note-additional',extraCategory,generic?'Another way for nearby searches to match you. Accept it only if it fits this location.':`Keeps you in “${biz.listed}” searches if you change your main category.`,chips('note-additional',[extraCategory],[]),5)
+ suggest('note-additional',extraCategory,generic?'Another way for nearby searches to match you. Apply it only if it fits this location.':`Keeps you in “${biz.listed}” searches if you change your main category.`,chips('note-additional',[extraCategory],[]),5)
  suggest('note-desc','“'+biz.description+'”',`Yours only says where you are. This one adds what you offer, which people look for when comparing ${noun} in ${city}.`,field('about-desc',biz.description,about),5)
  if(biz.short===line)keep('about-short',line,'note-short')
  else suggest('note-short','“'+biz.short+'”','Matches the suggested category, and stays short enough for Google to show in full.',field('about-short',biz.short,line),5)
- suggest('note-amenities',missing,`Many of the ${noun} near you list it too. Accept only if you offer it.`,chips('note-amenities',biz.amenities,[has]),5)
+ suggest('note-amenities',missing,`Many of the ${noun} near you list it too. Apply only if you offer it.`,chips('note-amenities',biz.amenities,[has]),5)
 }
 validate()
 </script></body></html>
