@@ -3,6 +3,7 @@
 One line per session that changes the project or this folder. Newest at the top.
 Format: `YYYY-MM-DD — agent/person — what changed — context files touched`
 
+- 2027-01-01 — Claude — "I don't see my business" in the search results does nothing for now (PM) — trial-dashboard.md, changelog.md
 - 2027-01-01 — Claude — Removed the line above the footer links on the dashboard cards (PM); pushed — trial-dashboard.md, changelog.md
 - 2027-01-01 — Claude — Dashboard Profile suggestions use the same cards as the side panel, with Not now / Apply on hover (PM) — trial-dashboard.md, changelog.md
 - 2027-01-01 — Claude — Suggestion cards follow the PM's reference: no inner divider, Not now then Apply, shown on hover, secondary border — trial-dashboard.md, changelog.md

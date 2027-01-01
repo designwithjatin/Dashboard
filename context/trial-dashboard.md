@@ -175,3 +175,4 @@ The detailed checklist, priority rules, limited-data cases and ongoing experienc
 - **Decided by the PM** (2027-01-01, from a reference image): side panel cards have a regular-weight label with Not now then Apply on the right, no divider inside the card, and the subtle #F2F2F2 border; the actions (with icons) show on hover. This replaces the divider layout of design screen 8.
 - **Decided by the PM** (2027-01-01): the dashboard's Profile suggestions card uses the same suggestion cards as the side panel, including Not now / Apply on hover. This replaces the earlier flat list without actions.
 - **Decided by the PM** (2027-01-01): no divider above the footer link in either dashboard card.
+- **Decided by the PM** (2027-01-01): for now, "I don't see my business" does nothing when clicked. The add-a-new-business flow (manual-flow.js) is kept in the code.
